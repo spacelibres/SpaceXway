@@ -1,5 +1,11 @@
 # Changelog
 
+## Rust 0.0.12 · 2026-12-31
+
+- EN · Balance star density by solid angle and perspective. Reduce constellation contrast, scale and overlap with line segments.
+- 中文 · 按等立体角和透视平衡星空密度，缩小星座名，调暗连线，文字避让线段并随视角淡化。
+- 日本語 · 等立体角と遠近感に応じて星の密度を調整。星座名を小さくし、星座線を淡くして文字との間隔を確保。
+
 ## Rust 0.0.11 · 2026-12-31
 
 - EN · Expand Gaia DR4 to 468,661 stars. Enlarge constellation names and avoid satellite tags. Add draggable panels and use Rust source downloads, Cargo demo setup and loopback-only pairing in 23 languages.

@@ -1,21 +1,23 @@
 /* SpaceXway.com, GPL-3.0-only. The sky is drawn in the same inertial
    frame as the stars and rotates with sidereal time, behind the Earth. */
 const sxSky = __SKY_JSON__;
+const skyOrder=atob('__ORDER__');
 const stars = (() => {
   const bytes = atob('__GAIA__'), byte = i => bytes.charCodeAt(i);
   const u24 = i => (byte(i) + 256 * byte(i+1) + 65536 * byte(i+2)) / 16777215;
-  const a = new Float32Array((bytes.length / 9 + 9096) * 7);
+  const a = new Float32Array((bytes.length / 9 + 9096) * 8);
   const hues = [[-.55,.58,.69,1],[0,.76,.86,1],[.65,.98,.98,1],[1,1,.92,.8],[1.65,1,.79,.6],[3.5,1,.55,.32]];
   let n = 0;
-  function point(ra, de, mag, bp) {
+  function point(ra, de, mag, bp, rank=0) {
     let k = 0;
     while (k < hues.length-2 && bp > hues[k+1][0]) k++;
     const l = hues[k], h = hues[k+1], f = clamp((bp-l[0])/(h[0]-l[0]),0,1);
     const b = clamp(0.68 * 10 ** (-.157 * (mag-1)), .016, 1.15);
-    const o = n++ * 7;
+    const o = n++ * 8;
     a.set(dir(de,ra),o);
     for(let c=1;c<4;c++) a[o+2+c] = lerp(l[c],h[c],f);
     a[o+6] = b;
+    a[o+7] = rank;
   }
   // Very bright stars can saturate Gaia. Include the bright catalogue
   // only where there is no DR4 match within 0.08 degrees.
@@ -23,7 +25,7 @@ const stars = (() => {
   for(let i=0;i<bytes.length;i+=9) {
     const ra=u24(i)*TAU, de=(u24(i+3)-.5)*PI;
     const mag=((byte(i+6) | byte(i+7)<<8)<<16>>16)/1000;
-    point(ra,de,mag,byte(i+8)===255 ? .65 : byte(i+8)/50-.6);
+    point(ra,de,mag,byte(i+8)===255 ? .65 : byte(i+8)/50-.6, skyOrder.charCodeAt(i/9));
     if(mag<5) bright.push(dir(de,ra));
   }
   const S=SEED.chart.stars, q=i=>CODE[S[i]], limit=cos(.08*D);
@@ -34,7 +36,7 @@ const stars = (() => {
     const p=dir(de,ra);
     if(!bright.some(b=>dot(p,b)>limit)) point(ra,de,mag,(q(i+5)/25-.4)*1.3);
   }
-  return Object.assign(mesh(a.subarray(0,n*7),7,[[0,3,0],[1,4,3]]),{n});
+  return Object.assign(mesh(a.subarray(0,n*8),8,[[0,3,0],[1,4,3],[2,1,7]]),{n});
 })();
 // Keep the first paint independent of the extra catalogue. Stream converted
 // vertices to a separate buffer in bounded batches between frames.
@@ -50,12 +52,12 @@ const faintField = (() => {
     if(bytes.byteLength!==count*9)throw Error('Gaia DR4 size');
     const src=new DataView(bytes);
     const fraction=i=>(src.getUint16(i,true)+65536*src.getUint8(i+2))/16777215;
-    const chunk=new Float32Array(12288*7);
-    field=mesh(count*7*4,7,[[0,3,0],[1,4,3]]);
+    const chunk=new Float32Array(12288*8);
+    field=mesh(count*8*4,8,[[0,3,0],[1,4,3],[2,1,7]]);
     function upload(){
-      const size=Math.min(chunk.length/7,count-ready);
+      const size=Math.min(chunk.length/8,count-ready);
       for(let i=0;i<size;i++){
-        const offset=9*(ready+i), p=i*7;
+        const offset=9*(ready+i), p=i*8;
         const ra=fraction(offset)*TAU, de=(fraction(offset+3)-.5)*PI;
         const color=src.getUint8(offset+8);
         const bp=color===255 ? .65 : color/50-.6;
@@ -68,8 +70,9 @@ const faintField = (() => {
         chunk[p+4]=clamp(.98-.14*abs(bp-.65),.61,.98);
         chunk[p+5]=clamp(1.22-.36*bp,.37,1);
         chunk[p+6]=.68*10**(-.157*(g-1));
+        chunk[p+7]=skyOrder.charCodeAt(skyOrder.length-count+ready+i);
       }
-      field.put(chunk,ready*28,size*7);
+      field.put(chunk,ready*32,size*8);
       ready+=size;
       if(ready<count)requestAnimationFrame(upload);
       else status.dataset.gaia=String(104343+count);
@@ -85,13 +88,15 @@ const faintField = (() => {
 const figures = (() => {
   const figure = program(`layout(location=0) in vec3 p;
     uniform float uSpin;
+    out float depthFade;
     void main() {
       float c=cos(uSpin),s=sin(uSpin);
       vec3 d=vec3(c*p.x+s*p.z,p.y,c*p.z-s*p.x);
       gl_Position=uVP*vec4(uEye+d*60.,1.);
       gl_Position.z=.99999*gl_Position.w;
-    }`, `uniform vec3 uHue; uniform float uStrength; out vec4 o;
-    void main(){o=vec4(uHue*uStrength,uStrength);}`);
+      depthFade=.58+.42*smoothstep(.45,.95,gl_Position.w/60.);
+    }`, `in float depthFade; uniform vec3 uHue; uniform float uStrength; out vec4 o;
+    void main(){o=vec4(uHue*uStrength,uStrength)*depthFade;}`);
   const paths = mesh(new Float32Array(sxSky.edges),3,[[0,3,0]]);
   const box=document.createElement('div');
   box.id='sx-sky'; box.setAttribute('aria-hidden','true');
@@ -115,7 +120,7 @@ const figures = (() => {
     vp.set(view.vp);
     for(let i=0;i<16;i+=4){vp[i]*=scale;vp[i+1]*=scale;}
     forward=norm([vp[3],vp[7],vp[11]]);
-    const strength=clamp(look.figures ?? .4,0,1) * .24 * (1-m);
+    const strength=clamp(look.figures ?? .4,0,1) * .115 * (1-m);
     if(strength>0){
       figure.set(F,{uVP:vp,uSpin:-spin,uHue:LINE.map(c=>.55+.45*c),uStrength:strength});
       gl.bindVertexArray(paths.vao);
@@ -132,6 +137,37 @@ const figures = (() => {
     const q=add(view.eye,d,60);
     return hidden(q) ? null : project(q);
   }
+  // Project the same line endpoints used by WebGL. The rectangle axes and
+  // segment normal give a separating-axis test for a padded label.
+  const lines=[];
+  function lineBounds(){
+    lines.length=0;
+    if(!(look.figures ?? .4))return;
+    const e=sxSky.edges;
+    const point=i=>{
+      const x=c*e[i]-s*e[i+2],y=e[i+1],z=c*e[i+2]+s*e[i];
+      const w=vp[3]*x+vp[7]*y+vp[11]*z;
+      if(w<=0)return null;
+      return [(1+(vp[0]*x+vp[4]*y+vp[8]*z)/w)*W/2,
+              (1-(vp[1]*x+vp[5]*y+vp[9]*z)/w)*H/2];
+    };
+    for(let i=0;i<e.length;i+=6){
+      const a=point(i),b=point(i+3);
+      if(!a||!b)continue;
+      const l=min(a[0],b[0]),r=max(a[0],b[0]),t=min(a[1],b[1]),u=max(a[1],b[1]);
+      if(r<0||l>W||u<0||t>H)continue;
+      lines.push({l,r,t,u,x:a[0],y:a[1],dx:b[0]-a[0],dy:b[1]-a[1]});
+    }
+  }
+  function nearLine(left,top,right,bottom,pad){
+    const x=(left+right)/2,y=(top+bottom)/2;
+    const w=(right-left)/2+pad,h=(bottom-top)/2+pad;
+    for(const b of lines){
+      if(x+w<b.l||x-w>b.r||y+h<b.t||y-h>b.u)continue;
+      if(abs((x-b.x)*b.dy-(y-b.y)*b.dx)<=w*abs(b.dy)+h*abs(b.dx))return true;
+    }
+    return false;
+  }
   const shifts=[[0,0],[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[1,-1],[-1,1],[1,1],[0,-2],[0,2]];
   // Layout runs AFTER station.js places the current frame's labels. Read all
   // measured rectangles before changing the DOM, including fading tags.
@@ -146,6 +182,7 @@ const figures = (() => {
       }
       measure=false;
     }
+    lineBounds();
     const taken=[];
     for(const el of document.querySelectorAll(obstacles)){
       if(el.hidden || !el.getClientRects().length)continue;
@@ -174,14 +211,22 @@ const figures = (() => {
           const right=left+w, bottom=top+h;
           if(left<margin || top<margin || right>W-margin || bottom>H-margin)continue;
           if(taken.some(b=>left<b.right+gap && b.left<right+gap && top<b.bottom+gap && b.top<bottom+gap))continue;
-          if(eclipsed(left,top)||eclipsed(right,top)||eclipsed(left,bottom)||eclipsed(right,bottom)||eclipsed(left+w/2,top+h/2))continue;
+          if(nearLine(left,top,right,bottom,small?5:8))continue;
+          const pad=small?8:14;
+          if(eclipsed(left-pad,top-pad)||eclipsed(right+pad,top-pad)||
+             eclipsed(left-pad,bottom+pad)||eclipsed(right+pad,bottom+pad)||
+             eclipsed(left+w/2,top+h/2))continue;
           place={left,top,right,bottom};
           item.last=choice; item.lastPoint=i;
           taken.push(place);
           break outer;
         }
       }
-      if(place)node.style.transform='translate3d('+Math.round(place.left)+'px,'+Math.round(place.top)+'px,0)';
+      if(place){
+        const distance=hypot((place.left+w/2-W/2)/W,(place.top+h/2-H/2)/H);
+        node.style.opacity=clamp(.89-distance*.35,.66,.84).toFixed(2);
+        node.style.transform='translate3d('+Math.round(place.left)+'px,'+Math.round(place.top)+'px,0)';
+      }
       const vis=place?'visible':'hidden';
       if(node.style.visibility!==vis)node.style.visibility=vis;
     }

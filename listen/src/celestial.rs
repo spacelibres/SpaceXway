@@ -13,6 +13,41 @@ const GAIA: &[u8] = include_bytes!("../sky/dr4.bin");
 const FIGURES: &str = include_str!("../sky/constellations.lines.json");
 const LABELS: &str = include_str!("../sky/constellations.json");
 
+// Equal steps in right ascension and sin(declination) enclose equal solid
+// angles. Rank only for display. Neither coordinate nor magnitude is changed.
+const COLUMNS: usize = 96;
+const ROWS: usize = 48;
+
+fn sky_cell(row: &[u8]) -> usize {
+    let fraction = |v: &[u8]| f64::from(u32::from_le_bytes([v[0], v[1], v[2], 0])) / 16_777_215.;
+    let x = (fraction(row) * COLUMNS as f64) as usize % COLUMNS;
+    let sin_dec = ((fraction(&row[3..]) - 0.5) * std::f64::consts::PI).sin();
+    let y = ((sin_dec + 1.) * 0.5 * ROWS as f64) as usize;
+    x + COLUMNS * y.min(ROWS - 1)
+}
+
+fn sky_order() -> Vec<u8> {
+    let mut cells = vec![Vec::new(); COLUMNS * ROWS];
+    for (index, row) in GAIA
+        .as_chunks::<9>()
+        .0
+        .iter()
+        .chain(FAINT.as_chunks::<9>().0.iter())
+        .enumerate()
+    {
+        let g = i16::from_le_bytes([row[6], row[7]]);
+        cells[sky_cell(row)].push((g, index));
+    }
+    let mut ranks = vec![0; (GAIA.len() + FAINT.len()) / 9];
+    for cell in &mut cells {
+        cell.sort_unstable();
+        for (rank, &(_, index)) in cell.iter().enumerate() {
+            ranks[index] = u8::try_from(rank).unwrap_or(u8::MAX);
+        }
+    }
+    ranks
+}
+
 fn unit(point: &Value) -> [f32; 3] {
     let ra = point[0].as_f64().unwrap().to_radians();
     let dec = point[1].as_f64().unwrap().to_radians();
@@ -94,12 +129,16 @@ fn figures() -> Value {
 
 #[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
 pub fn globe_script() -> String {
-    let src = include_str!("../site/app.js");
+    let mut src = include_str!("../site/app.js").to_owned();
+    let from = src.find("const STAR_V = `").unwrap() + "const STAR_V = `".len();
+    let to = from + src[from..].find('`').unwrap();
+    src.replace_range(from..to, include_str!("../sky/star.vert"));
     let first = src.find("/* the 9,096 stars").unwrap();
     let end = src.find("/* the dome:").unwrap();
     let layer = include_str!("../sky/render.js")
         .replace("__SKY_JSON__", &figures().to_string())
         .replace("__FAINT_COUNT__", &(FAINT.len() / 9).to_string())
+        .replace("__ORDER__", &STANDARD.encode(sky_order()))
         .replace("__GAIA__", &STANDARD.encode(GAIA));
     let rest = src[end..].replace("P.star.set(F, { uSpin: -spin });", "figures.draw(spin,m);");
     // In portrait leave enough sky above and below the globe. Keep the
@@ -124,6 +163,30 @@ pub fn globe_script() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn density_ranks_are_local_and_ordered() {
+        let ranks = sky_order();
+        let mut cells = vec![Vec::new(); COLUMNS * ROWS];
+        for (row, rank) in GAIA
+            .as_chunks::<9>()
+            .0
+            .iter()
+            .chain(FAINT.as_chunks::<9>().0.iter())
+            .zip(ranks)
+        {
+            cells[sky_cell(row)].push((i16::from_le_bytes([row[6], row[7]]), rank));
+        }
+        for cell in &mut cells {
+            cell.sort_unstable();
+            assert!(cell.len() >= 24);
+            assert_eq!(cell.iter().filter(|(_, rank)| *rank < 24).count(), 24);
+            for (index, (_, rank)) in cell.iter().enumerate() {
+                assert_eq!(usize::from(*rank), index.min(255));
+            }
+        }
+        assert_eq!(sky_cell(&[255; 9]), COLUMNS * (ROWS - 1));
+        assert_eq!(sky_cell(&[0; 9]), 0);
+    }
     #[test]
     fn celestial_coverage() {
         assert_eq!(GAIA.len(), 104343 * 9);

@@ -394,7 +394,7 @@ dependencies = [
 
 [[package]]
 name = "obs-core"
-version = "0.0.11"
+version = "0.0.12"
 dependencies = [
  "chrono",
  "crc32fast",
@@ -406,7 +406,7 @@ dependencies = [
 
 [[package]]
 name = "obs-ground"
-version = "0.0.11"
+version = "0.0.12"
 dependencies = [
  "num-complex",
  "obs-core",
@@ -417,7 +417,7 @@ dependencies = [
 
 [[package]]
 name = "obs-listen"
-version = "0.0.11"
+version = "0.0.12"
 dependencies = [
  "base64",
  "ring",
@@ -429,7 +429,7 @@ dependencies = [
 
 [[package]]
 name = "obs-nr"
-version = "0.0.11"
+version = "0.0.12"
 dependencies = [
  "num-complex",
  "obs-core",
@@ -439,7 +439,7 @@ dependencies = [
 
 [[package]]
 name = "obs-satellite"
-version = "0.0.11"
+version = "0.0.12"
 dependencies = [
  "crc32fast",
  "num-complex",
@@ -450,7 +450,7 @@ dependencies = [
 
 [[package]]
 name = "observatory"
-version = "0.0.11"
+version = "0.0.12"
 dependencies = [
  "chrono",
  "obs-core",
