@@ -11,7 +11,7 @@ const stars = (() => {
     let k = 0;
     while (k < hues.length-2 && bp > hues[k+1][0]) k++;
     const l = hues[k], h = hues[k+1], f = clamp((bp-l[0])/(h[0]-l[0]),0,1);
-    const b = clamp(0.57 * 10 ** (-.21 * (mag-1)), .009, 1.15);
+    const b = clamp(0.68 * 10 ** (-.157 * (mag-1)), .016, 1.15);
     const o = n++ * 7;
     a.set(dir(de,ra),o);
     for(let c=1;c<4;c++) a[o+2+c] = lerp(l[c],h[c],f);
@@ -36,7 +36,53 @@ const stars = (() => {
   }
   return Object.assign(mesh(a.subarray(0,n*7),7,[[0,3,0],[1,4,3]]),{n});
 })();
-const drawFigures = (() => {
+// Keep the first paint independent of the extra catalogue. Stream converted
+// vertices to a separate buffer in bounded batches between frames.
+const faintField = (() => {
+  const count=__FAINT_COUNT__;
+  let field=null, ready=0;
+  const status=document.getElementById('space');
+  status.dataset.gaia='104343';
+  fetch('dr4-faint.bin').then(response=>{
+    if(!response.ok)throw Error(String(response.status));
+    return response.arrayBuffer();
+  }).then(bytes=>{
+    if(bytes.byteLength!==count*9)throw Error('Gaia DR4 size');
+    const src=new DataView(bytes);
+    const fraction=i=>(src.getUint16(i,true)+65536*src.getUint8(i+2))/16777215;
+    const chunk=new Float32Array(12288*7);
+    field=mesh(count*7*4,7,[[0,3,0],[1,4,3]]);
+    function upload(){
+      const size=Math.min(chunk.length/7,count-ready);
+      for(let i=0;i<size;i++){
+        const offset=9*(ready+i), p=i*7;
+        const ra=fraction(offset)*TAU, de=(fraction(offset+3)-.5)*PI;
+        const color=src.getUint8(offset+8);
+        const bp=color===255 ? .65 : color/50-.6;
+        const g=src.getInt16(offset+6,true)/1000;
+        const cd=cos(de);
+        chunk[p]=cos(ra)*cd;
+        chunk[p+1]=sin(de);
+        chunk[p+2]=-sin(ra)*cd;
+        chunk[p+3]=clamp(.80+.28*bp,.60,1);
+        chunk[p+4]=clamp(.98-.14*abs(bp-.65),.61,.98);
+        chunk[p+5]=clamp(1.22-.36*bp,.37,1);
+        chunk[p+6]=.68*10**(-.157*(g-1));
+      }
+      field.put(chunk,ready*28,size*7);
+      ready+=size;
+      if(ready<count)requestAnimationFrame(upload);
+      else status.dataset.gaia=String(104343+count);
+    }
+    requestAnimationFrame(upload);
+  }).catch(()=>{status.dataset.skyFallback='true';});
+  return ()=>{
+    if(!ready)return;
+    gl.bindVertexArray(field.vao);
+    gl.drawArrays(gl.POINTS,0,ready);
+  };
+})();
+const figures = (() => {
   const figure = program(`layout(location=0) in vec3 p;
     uniform float uSpin;
     void main() {
@@ -51,20 +97,24 @@ const drawFigures = (() => {
   box.id='sx-sky'; box.setAttribute('aria-hidden','true');
   document.getElementById('space').after(box);
   const lang=document.documentElement.lang;
-  const labels=sxSky.names.map(([id,p,names])=>{
+  const labels=sxSky.names.map(([id,p,names,anchors])=>{
     const node=document.createElement('span');
     node.textContent=names[lang] || names.la;
     node.dataset.iau=id;
+    node.style.visibility='hidden';
     box.append(node);
-    return {p,node};
+    return {node,points:[p,...anchors],last:0,lastPoint:0};
   });
+  let measure=true, c=1, s=0, scale=1, forward;
+  document.fonts.ready.then(()=>{measure=true;});
+  addEventListener('resize',()=>{measure=true;});
   const vp=new Float32Array(16);
-  return (spin,m)=>{
+  function draw(spin,m){
     // Widen the celestial field only. All three sky layers share that scale.
-    const scale=W<640 ? .35 : .48;
+    scale=W<640 ? .35 : .48;
     vp.set(view.vp);
     for(let i=0;i<16;i+=4){vp[i]*=scale;vp[i+1]*=scale;}
-    const forward=norm([vp[3],vp[7],vp[11]]);
+    forward=norm([vp[3],vp[7],vp[11]]);
     const strength=clamp(look.figures ?? .4,0,1) * .24 * (1-m);
     if(strength>0){
       figure.set(F,{uVP:vp,uSpin:-spin,uHue:LINE.map(c=>.55+.45*c),uStrength:strength});
@@ -72,24 +122,69 @@ const drawFigures = (() => {
       gl.drawArrays(gl.LINES,0,sxSky.edges.length/3);
     }
     P.star.set(F,{uVP:vp,uSpin:-spin});
+    if(m<1 && look.faintStars!==false)faintField();
     box.hidden=m>.02 || look.figNames===false;
-    if(box.hidden)return;
-    const c=cos(spin), s=sin(spin), used=[];
-    for(const {p,node} of labels){
-      const v=[c*p[0]-s*p[2],p[1],c*p[2]+s*p[0]];
-      const ray=norm(add(mul(v,scale),forward,dot(forward,v)*(1-scale)));
-      const q=add(view.eye,ray,60), r=project(q);
-      let show=false;
-      if(r && r[0]>28 && r[0]<W-28 && r[1]>106 && r[1]<H-78 && !hidden(q)){
-        const x=r[0],y=r[1],half=Math.max(26,node.textContent.length*3.6);
-        const b=dot(view.eye,ray), limb=dot(view.eye,view.eye)-b*b;
-        if((b>=0 || limb>1.12) && !used.some(a=>abs(x-a[0])<a[2]+half && abs(y-a[1])<20)){
-          used.push([x,y,half]);
-          node.style.transform='translate3d('+x.toFixed(1)+'px,'+y.toFixed(1)+'px,0) translate(-50%,-50%)';
-          show=true;
+    c=cos(spin); s=sin(spin);
+  }
+  function projected(p){
+    const v=[c*p[0]-s*p[2],p[1],c*p[2]+s*p[0]];
+    const d=norm(add(mul(v,scale),forward,dot(forward,v)*(1-scale)));
+    const q=add(view.eye,d,60);
+    return hidden(q) ? null : project(q);
+  }
+  const shifts=[[0,0],[0,-1],[0,1],[-1,0],[1,0],[-1,-1],[1,-1],[-1,1],[1,1],[0,-2],[0,2]];
+  // Layout runs AFTER station.js places the current frame's labels. Read all
+  // measured rectangles before changing the DOM, including fading tags.
+  const obstacles=['#marks > div','.rx-mark:not([hidden]) > span','#tip','.panel',
+    'dialog[open]','#sx-menu','#focus','#zoom','#time','#credit','#dock','.bar'].join(',');
+  function layout(){
+    if(!forward || box.hidden)return;
+    if(measure){
+      for(const item of labels){
+        const r=item.node.getBoundingClientRect();
+        item.w=Math.ceil(r.width);item.h=Math.ceil(r.height);
+      }
+      measure=false;
+    }
+    const taken=[];
+    for(const el of document.querySelectorAll(obstacles)){
+      if(el.hidden || !el.getClientRects().length)continue;
+      const css=getComputedStyle(el);
+      if(css.visibility==='hidden' || (+css.opacity===0 && el.style.opacity!=='1'))continue;
+      const r=el.getBoundingClientRect();
+      if(r.width && r.height)taken.push(r);
+    }
+    const small=W<700, gap=small?6:9, margin=small?10:16;
+    const eclipsed=(x,y)=>hidden(add(view.eye,ray(x,y),60));
+    for(const item of labels){
+      const {w,h,node,points}=item;
+      let place=null;
+      // Prefer the centre, then a visible star in the same constellation.
+      outer: for(let i=0;i<points.length;i++){
+        const r=projected(points[i]);
+        if(!r || r[0]<0 || r[0]>W || r[1]<0 || r[1]>H)continue;
+        const x=r[0], y=r[1];
+        const previous=i===item.lastPoint ? item.last : 0;
+        for(let j=-1;j<shifts.length;j++){
+          if(j===previous)continue;
+          const choice=j<0 ? previous : j;
+          const [dx,dy]=shifts[choice];
+          const left=clamp(x-w/2+dx*(w/2+14),margin,W-w-margin);
+          const top=clamp(y-h/2+dy*(h+10),margin,H-h-margin);
+          const right=left+w, bottom=top+h;
+          if(left<margin || top<margin || right>W-margin || bottom>H-margin)continue;
+          if(taken.some(b=>left<b.right+gap && b.left<right+gap && top<b.bottom+gap && b.top<bottom+gap))continue;
+          if(eclipsed(left,top)||eclipsed(right,top)||eclipsed(left,bottom)||eclipsed(right,bottom)||eclipsed(left+w/2,top+h/2))continue;
+          place={left,top,right,bottom};
+          item.last=choice; item.lastPoint=i;
+          taken.push(place);
+          break outer;
         }
       }
-      if(node.hidden===show) node.hidden=!show;
+      if(place)node.style.transform='translate3d('+Math.round(place.left)+'px,'+Math.round(place.top)+'px,0)';
+      const vis=place?'visible':'hidden';
+      if(node.style.visibility!==vis)node.style.visibility=vis;
     }
-  };
+  }
+  return {draw,layout};
 })();

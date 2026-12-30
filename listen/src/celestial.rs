@@ -3,6 +3,12 @@ use base64::{Engine, engine::general_purpose::STANDARD};
 use serde_json::{Value, json};
 use std::collections::BTreeMap;
 
+pub const FAINT: &[u8] = include_bytes!("../sky/dr4-faint.bin");
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
+pub fn faint_catalogue() -> Vec<u8> {
+    FAINT.to_vec()
+}
+
 const GAIA: &[u8] = include_bytes!("../sky/dr4.bin");
 const FIGURES: &str = include_str!("../sky/constellations.lines.json");
 const LABELS: &str = include_str!("../sky/constellations.json");
@@ -37,7 +43,14 @@ fn figures() -> Value {
         .zip(pretty)
     {
         assert_eq!(shape["id"], title["id"]);
+        let mut points = Vec::new();
         for path in shape["geometry"]["coordinates"].as_array().unwrap() {
+            for coord in path.as_array().unwrap() {
+                let p = unit(coord);
+                if !points.contains(&p) {
+                    points.push(p);
+                }
+            }
             for pair in path.as_array().unwrap().windows(2) {
                 edges.extend(unit(&pair[0]));
                 edges.extend(unit(&pair[1]));
@@ -63,11 +76,17 @@ fn figures() -> Value {
         for (tag, fields) in &extra {
             words.insert(*tag, fields[names.len()]);
         }
-        names.push(json!([
-            title["id"],
-            unit(&title["geometry"]["coordinates"]),
-            words
-        ]));
+        let centre = unit(&title["geometry"]["coordinates"]);
+        points.sort_by(|a, b| {
+            let dist = |p: &[f32; 3]| {
+                p.iter()
+                    .zip(centre)
+                    .map(|(x, y)| (x - y).powi(2))
+                    .sum::<f32>()
+            };
+            dist(a).total_cmp(&dist(b))
+        });
+        names.push(json!([title["id"], centre, words, points]));
     }
     assert_eq!(names.len(), 89); // Serpens has two separate figures.
     json!({"edges": edges, "names": names})
@@ -80,11 +99,16 @@ pub fn globe_script() -> String {
     let end = src.find("/* the dome:").unwrap();
     let layer = include_str!("../sky/render.js")
         .replace("__SKY_JSON__", &figures().to_string())
+        .replace("__FAINT_COUNT__", &(FAINT.len() / 9).to_string())
         .replace("__GAIA__", &STANDARD.encode(GAIA));
-    let rest = src[end..].replace("P.star.set(F, { uSpin: -spin });", "drawFigures(spin,m);");
+    let rest = src[end..].replace("P.star.set(F, { uSpin: -spin });", "figures.draw(spin,m);");
     // In portrait leave enough sky above and below the globe. Keep the
     // ordinary zoom range when the user deliberately moves closer.
     let rest = rest
+        .replace(
+            "emit('frame', t, dt);",
+            "emit('frame', t, dt); figures.layout();",
+        )
         .replace(
             "START.z += .28; goal.z = START.z;",
             "START.z = log(max(4.3, 4.2 * H/W - 1)); goal.z = START.z;",
@@ -103,6 +127,9 @@ mod tests {
     #[test]
     fn celestial_coverage() {
         assert_eq!(GAIA.len(), 104343 * 9);
+        assert_eq!(FAINT.len(), 364318 * 9);
+        assert_eq!((GAIA.len() + FAINT.len()) / 9, 468661);
+        let mut faint_bins = [[0; 12]; 6];
         let mut bins = [[0; 12]; 6];
         let angle = |b: &[u8]| u32::from_le_bytes([b[0], b[1], b[2], 0]) as usize;
         for row in GAIA.as_chunks::<9>().0 {
@@ -110,6 +137,11 @@ mod tests {
             assert!(i16::from_le_bytes([row[6], row[7]]) <= 8500);
         }
         assert!(bins.iter().flatten().all(|n| *n > 0));
+        for row in FAINT.as_chunks::<9>().0 {
+            faint_bins[angle(&row[3..]) * 6 / 16777216][angle(row) * 12 / 16777216] += 1;
+            assert!((8500..=10000).contains(&i16::from_le_bytes([row[6], row[7]])));
+        }
+        assert!(faint_bins.iter().flatten().all(|n| *n > 0));
         let sky = figures();
         let labels = sky["names"].as_array().unwrap();
         assert_eq!(

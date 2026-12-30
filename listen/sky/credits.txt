@@ -3,5 +3,5 @@ Gaia Data Release 4, ESA / Gaia / DPAC
 https://www.cosmos.esa.int/gaia
 https://gea.esac.esa.int/archive/
 This work has made use of data from the European Space Agency (ESA) mission Gaia, processed by the Gaia Data Processing and Analysis Consortium (DPAC). Funding for the DPAC has been provided by national institutions, in particular the institutions participating in the Gaia Multilateral Agreement.
-104,343 sources with G < 8.5. Colours and brightness are illustrative. The background uses a wider field of view than the Earth camera. Bright Star Catalogue supplement credited in NOTICES.txt.
+468,661 unique sources with G < 10. Colours and brightness are illustrative. The background uses a wider field of view than the Earth camera. Bright Star Catalogue supplement credited in NOTICES.txt.
 Constellation paths and labels adapted from D3-Celestial by Olaf Frohn. See https://github.com/ofrohn/d3-celestial

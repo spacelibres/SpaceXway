@@ -30,10 +30,41 @@ pub fn station(lang: &str, online: bool) -> String {
             "companion ? '/api/state' : 'http://127.0.0.1:8080/api/state'",
             "'/api/state'",
         );
-    let start = script.find("$('pair-note').innerHTML").unwrap();
-    let end = script[start..].find("async function probe()").unwrap();
-    script.replace_range(start..start+end,
-        "$('pair-note').textContent = 'Local Rust companion. Read-only connection to your station.';\n");
+    // Only pair from the local viewer. Public pages link to the local UI.
+    let start = script.find("const HEX =").unwrap();
+    let end = script.find("async function probe()").unwrap();
+    script.replace_range(
+        start..end,
+        r#"
+const loopback = location.hostname === '127.0.0.1' && location.port === '8081';
+for(const node of document.querySelectorAll('.sx-loop'))node.hidden=!loopback;
+for(const node of document.querySelectorAll('.sx-web'))node.hidden=loopback;
+"#,
+    );
+    let start = script.find("/* ---------- get the software:").unwrap();
+    let end = script.find("/* ---------- the settings panel").unwrap();
+    script.replace_range(start..end, "");
+    script = script
+        .replace(
+            "show('get'); need('serial.js').catch(() => {});",
+            "show('get');",
+        )
+        .replace("$('get-pair').onclick = ", "")
+        .replace(
+            "const REPO = 'https://github.com/Keven-Crick/esp32-space-observatory', file =",
+            "const file =",
+        )
+        .replace("region(); software();", "region();")
+        .replace(
+            "const PAGES = {",
+            "const PAGES = { pair: () => show('pair'),",
+        )
+        .replace(
+            "async function probe() {",
+            "async function probe() { if(!loopback)return;",
+        );
+    script.push('\n');
+    script.push_str(include_str!("../vi/move.js"));
     format!(
         "/* SpaceXway.com adaptation 2026-12-31: loopback pairing, feed mode and language. GPL-3.0-only. */\n{}",
         locale::translate(&identity::station(script, lang), lang, true)

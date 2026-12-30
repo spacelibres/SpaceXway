@@ -1,5 +1,11 @@
 # Changelog
 
+## Rust 0.0.11 · 2026-12-31
+
+- EN · Expand Gaia DR4 to 468,661 stars. Enlarge constellation names and avoid satellite tags. Add draggable panels and use Rust source downloads, Cargo demo setup and loopback-only pairing in 23 languages.
+- 中文 · Gaia DR4 星空扩至 468,661 颗。放大星座名并避让卫星标签，支持窗口拖动，下载、创建演示接收站和本机只读连接改用 Rust 流程，覆盖 23 种语言。
+- 日本語 · Gaia DR4 を 468,661 天体に拡張。星座名を拡大して衛星ラベルとの重なりを回避。ウィンドウ移動に対応し、Rust ソースの取得、デモ局の作成とローカル接続を 23 言語で案内。
+
 ## Rust 0.0.10 · 2026-12-31
 
 - EN · Render Gaia DR4 and all 88 constellations, with subtle adjustable lines and names. Add the canonical site and a verified GitHub push webhook.

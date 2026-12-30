@@ -6,6 +6,8 @@
 Earth with satellites at their real positions. Drag to turn, scroll or pinch to zoom, click a satellite to follow it.	«Earth» · «Satellites» · «Zoom in» / «Zoom out» · «Follow»
 Recently received satellites on the map	«Received» · «Satellites»
 Founding Receiver: checking measurements	«Founding Receiver» · «wait»
+Watch live readings from Keven Crick’s receiver	«Founding Receiver»
+<button class="pill act" id="b-individual"	<button class="pill act" id="sx-pair" aria-haspopup="dialog" aria-label="Connect your own receiver"><svg aria-hidden="true"><use href="#i-link"/></svg>Connect</button><button class="pill act" id="b-individual"
 Station in focus	«Station card»
 &times; Clear	× «Close»
 "My sky"	"«My Sky Cone»"

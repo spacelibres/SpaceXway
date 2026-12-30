@@ -68,7 +68,7 @@ pub(super) fn globe(src: &str) -> String {
     for (start, end, template) in [
         (
             "<dialog id=\"get\"",
-            "<dialog id=\"pair\"",
+            "<dialog id=\"find\"",
             include_str!("../vi/panels.html"),
         ),
         (
@@ -108,7 +108,16 @@ fn render(src: &str, lang: &str) -> String {
     let mut out = String::from(segments.next().unwrap());
     for segment in segments {
         let (key, rest) = segment.split_once('»').expect("unclosed template field");
-        if key == "@places" {
+        if key == "@version" {
+            out.push_str(env!("CARGO_PKG_VERSION"));
+        } else if key == "@demo" {
+            out.push_str(match lang {
+                "zh-CN" | "ja" => lang,
+                _ => "en",
+            });
+        } else if key == "@lang" {
+            out.push_str(lang);
+        } else if key == "@places" {
             out.push_str(&place_names(lang));
         } else {
             out.push_str(words[key]);
@@ -137,27 +146,7 @@ pub(super) fn translate(src: &str, lang: &str, js: bool) -> String {
             );
     } else {
         let dir = if lang == "ar" { "rtl" } else { "ltr" };
-        // Keep the original English instructions in the snapshot. Localize the
-        // receiver permission explanation as a unit to avoid broken sentences.
-        let first = s.find("<p><b>Optional.</b> My Sky Cone").unwrap();
-        let end = first
-            + s[first..]
-                .find("<div class=\"row\"><button class=\"solid\" id=\"probe\"")
-                .unwrap();
-        s.replace_range(first..end, &format!("<p>{}</p>\n", t("pair_note")));
-        let start = s
-            .find("<p class=\"fine\"><b>Share your station:</b>")
-            .unwrap();
-        let end = start + s[start..].find("</p>").unwrap() + 4;
-        s.replace_range(
-            start..end,
-            &format!(
-                r##"<p class="fine"><a href="#join">{}</a></p>"##,
-                t("Join the ListenToSpace network")
-            ),
-        );
-        s=s.replace("Private &middot; this computer only","127.0.0.1")
-            .replace("No sign-up or receiver needed. See predicted satellite passes from a place you choose.",t("sky_help"))
+        s=s.replace("No sign-up or receiver needed. See predicted satellite passes from a place you choose.",t("sky_help"))
             .replace(" Precise coordinates are never saved or sent to a server.","")
             .replace("Kept in this browser only. A grid that you choose stays with this tab until you clear it or close the tab. An exact place is never stored.",t("settings_note"))
             .replace("Grid, e.g. FM18","Maidenhead · FM18")
@@ -226,7 +215,7 @@ mod tests {
             let fields: Vec<_> = line.split('\t').collect();
             assert!(fields.len() <= LANGUAGES.len() && !fields[1].is_empty());
         }
-        assert_eq!(keys.len(), 194);
+        assert_eq!(keys.len(), 193);
         let mut names = std::collections::HashSet::new();
         for &(tag, _) in LANGUAGES {
             assert!(names.insert(label(tag, "Autonym")));
@@ -254,6 +243,26 @@ mod tests {
             }
             assert!(html.contains(&format!(">{}<", label(tag, "Connect"))));
             let js = crate::station(tag, false);
+            let get = html
+                .split_once("<dialog id=\"get\"")
+                .unwrap()
+                .1
+                .split_once("</dialog>")
+                .unwrap()
+                .0;
+            assert!(
+                get.contains("SpaceXway/archive/refs/heads/main.zip")
+                    && get.contains(&format!(
+                        "cargo run --release --locked -p obs-listen -- --lang {tag}<"
+                    ))
+            );
+            assert!(
+                get.contains(env!("CARGO_PKG_VERSION")) && get.contains(label(tag, "sx_source"))
+            );
+            for leak in ["Keven-Crick", "Python", "ESP32", "US$", "server.py"] {
+                assert!(!get.contains(leak));
+            }
+            assert!(!js.contains("observatory/server.py") && js.contains(label(tag, "sx_move")));
             assert!(html.contains(label(tag, "sx_mine")) && html.contains(label(tag, "sx_adapt")));
             assert!(
                 html.contains("© 2026 Keven Crick")
@@ -264,6 +273,11 @@ mod tests {
             for leak in [
                 "Founding Receiver decoded this craft",
                 "What it costs",
+                "server.py",
+                "member_sender",
+                "--share-listentospace",
+                "--withdraw-listentospace",
+                "ESP.ESPLoader",
                 "Only aggregated cells",
                 "© · Built by",
                 "«",

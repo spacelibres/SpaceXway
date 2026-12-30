@@ -24,6 +24,7 @@ macro_rules! files {
                 $(concat!("/",$name)=>Some(($mime,include_bytes!(concat!("../site/",$name)))),)*
                 "/icon.svg"|"/favicon.ico"=>Some(("image/svg+xml",ICON.as_bytes())),
                 "/sky-credits.txt"=>Some(("text/plain; charset=utf-8",concat!(include_str!("../sky/credits.txt"),"\n",include_str!("../../LICENSES/BSD-3-Clause-d3-celestial.txt")).as_bytes())),
+                "/dr4-faint.bin"=>Some(("application/octet-stream",listen_globe::celestial::FAINT)),
                 "/app.js"=>Some((JS,GLOBE.as_bytes())),
                 "/language.js"=>Some((JS,include_bytes!("../vi/language.js"))),
                 "/sw.js"=>Some((JS,WORKER.as_bytes())),

@@ -37,7 +37,8 @@ const globe = require('../dist/nodejs/listen_globe.js');
 assert.ok(globe.page('en').includes('<title>SpaceXway.com</title>'));
 const skyScript = globe.globe_script();
 new (require('node:vm').Script)(skyScript);
-assert.ok(skyScript.includes('drawFigures(spin,m)') && skyScript.includes('猎户座'));
+assert.equal(globe.faint_catalogue().length,364318*9);
+assert.ok(skyScript.includes('figures.draw(spin,m)') && skyScript.includes('猎户座'));
 assert.ok(!skyScript.includes('const rnd = () => (r = r * 16807'));
 assert.equal(readFileSync('listen/sky/dr4.bin').length, 104343 * 9);
 const tags = require('node:fs').readdirSync('listen/i18n').filter(f=>f.endsWith('.txt'));
@@ -51,7 +52,7 @@ for (const file of tags) {
   const strings = Object.fromEntries(readFileSync('listen/i18n/' + file,'utf8').trim().split(/\r?\n/).map(line=>line.split('=')));
   const label = strings.Connect;
   const html = globe.page(lang);
-  for (const key of ['sx_how','sx_mine','sx_explain','sx_share','sx_public','sx_risk','sx_flash','sx_rights','sx_adapt']) {
+  for (const key of ['sx_how','sx_mine','sx_explain','sx_share','sx_public','sx_risk','sx_terminals','sx_rights','sx_adapt']) {
     assert.ok(html.includes(strings[key]), lang + ' ' + key);
   }
   assert.ok(html.includes('github.com/spacelibres/SpaceXway') && html.includes('© 2026 Keven Crick'));

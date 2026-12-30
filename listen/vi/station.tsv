@@ -100,23 +100,9 @@ none tracked above ${S.mask}\u00B0 at ${L.site.grid} now	«none» ≥ ${S.mask}�
 'From your own connected station'	'«Connect your own receiver»'
 'Generated in this page, not received'	'«Simulated»'
 ${state.mode}, from ${b.f0_mhz} MHz in steps of ${b.step_mhz} MHz, floor ${b.floor_db} dB. Now shown in the spectrum below.	«Spectrum» · ${state.mode === 'live' ? '«Measured»' : '«Simulated»'} · ${b.f0_mhz} MHz · Δf ${b.step_mhz} MHz · ${b.floor_db} dB
-'The flash tool did not load'	'WebSerial · «error»'
-Download for 	«Download» ·
-'Without a board'	'«without»'
-'With a board'	'«with»'
-'Full guide'	'«guide»'
-'Python 3.11 or newer, nothing else. All signals are synthetic. '	'Python ≥ 3.11 · «Simulated» · '
-'The live receiver runs on Linux, a Raspberry Pi or macOS; on Windows use WSL. '	'Linux / Raspberry Pi / macOS / Windows (WSL) · '
-'Needs gcc from Homebrew: brew install gcc. Its version goes into CC=gcc-16. '	'brew install gcc · CC=gcc-16 · '
-'Needs gcc, make and python3-venv. '	'gcc · make · python3-venv · '
-'This browser has no WebSerial. Use Chrome or Edge on a computer, or the command below.'	'WebSerial · «error» · Chrome / Edge'
-'Loading the image'	'«firmware» · «wait»'
-'The image is damaged. Nothing was written.'	'«firmware» · SHA-256 × · «Flash the board» ×'
-'Talking to the board'	'«board» · «wait»'
-This is an ${l.chip.CHIP_NAME}, not an ${want}. Nothing was written.	«board» · ${l.chip.CHIP_NAME} ≠ ${want} · «Flash the board» ×
-'Done. Unplug the board and plug it in again.'	'«ready» · «reset»'
-'No port chosen'	'USB · «none»'
 'Your place'	'«place»'
+$('b-pair').onclick = () => show('pair');	$('sx-pair').onclick = $('b-pair').onclick = () => show('pair');
+const w = wide(cls, text, sub); if (cls === 'big' && x < innerWidth) x = min(x, innerWidth - w - 6);	const boxed = BOXED[cls] || cls === 'big'; const w = boxed ? m.e.offsetWidth + 6 : wide(cls, text, sub); if (boxed && x > -w && x < innerWidth) x = clamp(x, 8, innerWidth - w - 4);
 Founding Receiver: ${detail}	«Founding Receiver» · ${detail}
 Founding Receiver · ${detail}	«Founding Receiver» · ${detail}
 'recent'	'«new»'
@@ -226,7 +212,8 @@ and ${both.length - 6} more spacecraft	+${both.length - 6} «Satellites»
 'Public station readings are temporarily unavailable.'	'«Public station readings» · «error»'
 'No recent public station readings.'	'«Public station readings» · «empty»'
  was decoded by ${both[0].all.length} of them.	 · «Decoded by» ${both[0].all.length} «Public stations»
-'Public stations are shown on ListenToSpace.com.'	'«Public stations» · ListenToSpace.com'
+'Public stations are shown on ListenToSpace.com.'	'«Public stations» · www.spacexway.com'
+/* what a station is made of. Only an ESP32-C6 can share today: the observatory refuses every other board (member_sender.py). A report that names its own parts is taken at its word, and nothing is guessed */	/* External station reports may include hardware metadata. */
 'Checking for public stations…'	'«wait»'
 NOAA SWPC: planetary Kp	NOAA SWPC · Kp
 , solar flux 	 · F10.7
@@ -249,6 +236,6 @@ const marks = new Map()	const sxPlaces = «@places», sxCity = new Map(SEED.plac
 const b = el('button', name); b.onclick = () => { const c = L.cellOf(g);	const b = el('button', sxExample(g, name)); b.onclick = () => { const c = L.cellOf(g);
 set($('s-name'), s.name ||	set($('s-name'), (s.how === 'example' ? sxExample(s.grid, s.name) : s.name) ||
 name.title = q.label;	name.title = '«station» ' + q.id;
-spin: true, units:	spin: true, figures: .4, figNames: true, units:
-'spin', 'mask'	'spin', 'figures', 'figNames', 'mask'
-head('Earth');	head('«constellations» · Gaia DR4'); slide('«lines»', 'figures', 0, 1); flip('«labels»', 'figNames'); head('Earth');
+spin: true, units:	spin: true, figures: .4, figNames: true, faintStars: true, units:
+'spin', 'mask'	'spin', 'figures', 'figNames', 'faintStars', 'mask'
+head('Earth');	head('«constellations» · Gaia DR4'); slide('«lines»', 'figures', 0, 1); flip('«labels»', 'figNames'); flip('«faint»', 'faintStars'); head('Earth');
