@@ -189,3 +189,6 @@ sx_stop=De kaart verdwijnt 15 minuten na de laatste melding. Gebruik de opdracht
 sx_flash=De firmware wordt overschreven. We hebben WebSerial niet op hardware getest. Controleer het model en maak een reservekopie.
 sx_limit=We tonen een selectie satellieten en historische wolken. De referentiefrequentie bewijst geen ontvangst.
 sx_scope=Het spectrum toont relatieve niveaus. Een piek alleen identificeert geen satelliet.
+sx_constellations=Sterrenbeelden
+sx_lines=Verbindingslijnen
+sx_labels=Namen van sterrenbeelden

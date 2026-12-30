@@ -199,3 +199,7 @@ dialog::backdrop { background: color-mix(in srgb, var(--on) 56%, transparent); }
 #about details p, #about .sx-rights p, dialog .caution, dialog code { overflow-wrap: anywhere; }
 #about summary { line-height: 1.5; }
 dialog .code pre { text-align: left; direction: ltr; }
+
+#sx-sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+#sx-sky span { position: absolute; top: 0; left: 0; font: 500 12px/1.3 var(--sans); white-space: nowrap; color: color-mix(in srgb, var(--ice) 68%, #cad7e4); opacity: .76; letter-spacing: .04em; text-shadow: 0 1px 4px black; }
+@media(max-width: 640px) { #sx-sky span { font-size: 11px; } }

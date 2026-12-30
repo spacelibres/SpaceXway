@@ -189,3 +189,6 @@ sx_stop=Thẻ biến mất 15 phút sau báo cáo cuối. Dùng lệnh dưới �
 sx_flash=Thao tác ghi sẽ thay phần mềm nhúng. Chúng tôi chưa thử WebSerial trên bo thật. Kiểm tra mẫu và sao lưu trước.
 sx_limit=Chúng tôi hiển thị một số vệ tinh và ảnh mây cũ. Tần số tham chiếu không xác nhận thu được tín hiệu.
 sx_scope=Phổ thể hiện mức tương đối. Một đỉnh không đủ để xác định vệ tinh.
+sx_constellations=Chòm sao
+sx_lines=Đường nối
+sx_labels=Tên chòm sao

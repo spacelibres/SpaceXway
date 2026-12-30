@@ -1,5 +1,6 @@
 use listen_globe::{identity, locale, page, public_feed, station};
 use std::sync::LazyLock;
+static GLOBE: LazyLock<String> = LazyLock::new(listen_globe::celestial::globe_script);
 static ICON: LazyLock<String> = LazyLock::new(identity::default_icon);
 static WORKER: LazyLock<String> = LazyLock::new(identity::worker);
 use std::{
@@ -22,6 +23,8 @@ macro_rules! files {
             match path {
                 $(concat!("/",$name)=>Some(($mime,include_bytes!(concat!("../site/",$name)))),)*
                 "/icon.svg"|"/favicon.ico"=>Some(("image/svg+xml",ICON.as_bytes())),
+                "/sky-credits.txt"=>Some(("text/plain; charset=utf-8",concat!(include_str!("../sky/credits.txt"),"\n",include_str!("../../LICENSES/BSD-3-Clause-d3-celestial.txt")).as_bytes())),
+                "/app.js"=>Some((JS,GLOBE.as_bytes())),
                 "/language.js"=>Some((JS,include_bytes!("../vi/language.js"))),
                 "/sw.js"=>Some((JS,WORKER.as_bytes())),
                 "/style.css"=>Some(("text/css; charset=utf-8",concat!(include_str!("../site/style.css"),"\n",include_str!("../vi/space.css")).as_bytes())),
@@ -33,7 +36,7 @@ macro_rules! files {
     }
 }
 files!(
-    "app.js"=>JS,"satellite.min.js"=>JS,"seed.js"=>JS,
+    "satellite.min.js"=>JS,"seed.js"=>JS,
     "marble.js"=>JS,"serial.js"=>JS,
     "NOTICES.txt"=>"text/plain; charset=utf-8",
 
@@ -133,6 +136,9 @@ impl Site {
             return send(req, 200, kind, data);
         }
         let url = if path == "/api/state" {
+            if std::env::var_os("SPACEXWAY_PUBLIC").is_some() {
+                return send(req, 404, JSON, br#"{"error":"local only"}"#);
+            }
             RECEIVER.to_owned()
         } else if self.online && public_feed(&path) {
             format!("https://listentospace.com{path}")

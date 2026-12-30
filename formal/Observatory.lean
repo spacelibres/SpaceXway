@@ -82,7 +82,16 @@ theorem public_window (closed expires now : ℕ) (stamp : expires = closed + 900
     (closed ≤ now ∧ now < expires) ↔
     (closed ≤ now ∧ now - closed < 15 * 60 * 1000) := by omega
 
+-- Each Gaia record stores two 24-bit coordinates, an i16 magnitude and a colour.
+theorem gaia_record_bounds (i n : ℕ) (valid : i < n) :
+    9 * i + 8 < 9 * n ∧ (9 * i + 8) / 9 = i := by omega
+
+theorem gaia_u24 (lo mid hi : ℕ) (a : lo < 256) (b : mid < 256) (c : hi < 256) :
+    lo + 256 * mid + 65536 * hi ≤ 16777215 := by omega
+
 end Observatory
+#print axioms Observatory.gaia_record_bounds
+#print axioms Observatory.gaia_u24
 #print axioms Observatory.even_after_wrap
 #print axioms Observatory.next_even
 #print axioms Observatory.period_split

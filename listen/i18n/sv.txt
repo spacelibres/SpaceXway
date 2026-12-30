@@ -189,3 +189,6 @@ sx_stop=Kortet försvinner 15 minuter efter sista rapporten. Återkalla med komm
 sx_flash=Skrivningen ersätter programvaran. Vi har inte testat WebSerial på hårdvara. Kontrollera modellen och säkerhetskopiera.
 sx_limit=Vi visar ett urval satelliter och äldre molnbilder. Referensfrekvensen bekräftar inte mottagning.
 sx_scope=Spektrumet visar relativa nivåer. En topp räcker inte för att identifiera en satellit.
+sx_constellations=Stjärnbilder
+sx_lines=Linjer
+sx_labels=Namn på stjärnbilder

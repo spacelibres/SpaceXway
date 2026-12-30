@@ -1,0 +1,20 @@
+[Unit]
+Description=Build and publish SpaceXway main
+After=network-online.target
+
+[Service]
+User=sxbuild
+Group=sxbuild
+Type=oneshot
+EnvironmentFile=/opt/spacexway/build-env
+ExecStart=/opt/spacexway/deploy.sh
+ExecStartPost=+/usr/bin/systemctl restart spacexway.service
+TimeoutStartSec=20min
+UMask=0022
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/var/lib/sxbuild /var/lib/spacexway /var/lib/sxhook/queue
+NoNewPrivileges=yes
+MemoryMax=1350M
+Nice=10

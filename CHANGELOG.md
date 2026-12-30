@@ -1,5 +1,11 @@
 # Changelog
 
+## Rust 0.0.10 · 2026-12-31
+
+- EN · Render Gaia DR4 and all 88 constellations, with subtle adjustable lines and names. Add the canonical site and a verified GitHub push webhook.
+- 中文 · 引入 Gaia DR4 与 88 星座、低亮度可调连线和星座名。设置正式域名及带验签的 GitHub 推送钩子。
+- 日本語 · Gaia DR4、全88星座と明るさを調節できる星座線・星座名を追加。正式ドメインと署名検証付きの GitHub Webhook に対応。
+
 ## Rust 0.0.9 · 2026-12-31
 
 - EN · Localize the globe, receiver, station comparisons, setup, privacy and SpaceXway questions and credits in 23 languages. Keep upstream licences separate.

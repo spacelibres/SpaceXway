@@ -1,0 +1,22 @@
+[Unit]
+Description=SpaceXway GitHub signature receiver
+After=network.target
+
+[Service]
+User=sxhook
+Group=sxhook
+LoadCredential=hook:/etc/spacexway/hook
+ExecStart=/opt/spacexway/sx-hook
+Restart=on-failure
+RestartSec=5s
+NoNewPrivileges=yes
+PrivateTmp=yes
+PrivateDevices=yes
+ProtectSystem=strict
+ProtectHome=yes
+ReadWritePaths=/var/lib/sxhook/queue
+CapabilityBoundingSet=
+MemoryMax=80M
+
+[Install]
+WantedBy=multi-user.target

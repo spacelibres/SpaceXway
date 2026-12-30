@@ -189,3 +189,6 @@ sx_stop=Stop reporting and the card disappears 15 minutes after the last report.
 sx_flash=Writing replaces the firmware. We have not verified WebSerial on hardware. Check the board and back up first.
 sx_limit=We show a sample of satellites. Cloud imagery is historical. Our reference frequencies do not confirm a signal.
 sx_scope=The spectrum shows relative levels. A peak alone cannot identify a satellite.
+sx_constellations=Constellations
+sx_lines=Connecting lines
+sx_labels=Constellation names

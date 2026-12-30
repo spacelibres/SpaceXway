@@ -35,6 +35,11 @@ console.log('PASS demo, orbit and invalid capture');
 
 const globe = require('../dist/nodejs/listen_globe.js');
 assert.ok(globe.page('en').includes('<title>SpaceXway.com</title>'));
+const skyScript = globe.globe_script();
+new (require('node:vm').Script)(skyScript);
+assert.ok(skyScript.includes('drawFigures(spin,m)') && skyScript.includes('猎户座'));
+assert.ok(!skyScript.includes('const rnd = () => (r = r * 16807'));
+assert.equal(readFileSync('listen/sky/dr4.bin').length, 104343 * 9);
 const tags = require('node:fs').readdirSync('listen/i18n').filter(f=>f.endsWith('.txt'));
 assert.equal(tags.length,23);
 const cityRows = readFileSync('listen/vi/places.tsv','utf8').trim().split(/\r?\n/).slice(1).map(row=>row.split('\t')[0]);

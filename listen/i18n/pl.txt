@@ -189,3 +189,6 @@ sx_stop=Karta znika 15 minut po ostatnim raporcie. Aby ją wycofać, użyj poni�
 sx_flash=Zapis zastąpi oprogramowanie. Nie testowaliśmy WebSerial na sprzęcie. Sprawdź model i zrób kopię zapasową.
 sx_limit=Pokazujemy wybrane satelity i archiwalne chmury. Częstotliwość odniesienia nie potwierdza odbioru.
 sx_scope=Widmo pokazuje poziomy względne. Sam szczyt nie wystarczy do identyfikacji satelity.
+sx_constellations=Gwiazdozbiory
+sx_lines=Linie gwiazdozbiorów
+sx_labels=Nazwy gwiazdozbiorów

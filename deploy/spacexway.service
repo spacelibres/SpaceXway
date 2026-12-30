@@ -1,0 +1,22 @@
+[Unit]
+Description=SpaceXway public globe
+After=network-online.target
+
+[Service]
+User=sxweb
+Group=sxweb
+Environment=SPACEXWAY_PUBLIC=1
+ExecStart=/var/lib/spacexway/obs-listen --lang zh-CN
+Restart=on-failure
+RestartSec=4s
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+NoNewPrivileges=yes
+PrivateDevices=yes
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX AF_NETLINK
+MemoryMax=400M
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,29 @@
+spacexway.com {
+    redir https://www.spacexway.com{uri} permanent
+}
+
+www.spacexway.com {
+    encode zstd gzip
+    header X-Content-Type-Options nosniff
+    header Referrer-Policy no-referrer
+    handle /hooks/github {
+        request_body {
+            max_size 2MB
+        }
+        reverse_proxy 127.0.0.1:18091
+    }
+    handle /api/state* {
+        respond 404
+    }
+    handle /version.json {
+        root * /var/lib/spacexway
+        header Cache-Control no-store
+        file_server
+    }
+    handle {
+        reverse_proxy 127.0.0.1:8081 {
+            header_up Host 127.0.0.1:8081
+            header_up -Origin
+        }
+    }
+}

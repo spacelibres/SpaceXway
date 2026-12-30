@@ -189,3 +189,6 @@ sx_stop=La fiche disparaît 15 minutes après le dernier rapport. Pour la retire
 sx_flash=Le micrologiciel sera écrasé. Nous n’avons pas testé WebSerial sur carte réelle. Vérifiez le modèle et faites une sauvegarde.
 sx_limit=Nous affichons une sélection de satellites et des nuages d’archives. La fréquence de référence ne prouve pas la réception.
 sx_scope=Le spectre indique des niveaux relatifs. Un pic ne suffit pas à identifier un satellite.
+sx_constellations=Constellations
+sx_lines=Lignes
+sx_labels=Noms des constellations

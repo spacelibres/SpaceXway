@@ -189,3 +189,6 @@ sx_stop=Karta zmizí 15 minut po poslední zprávě. Pro odvolání použijte p�
 sx_flash=Zápis přepíše firmware. WebSerial jsme na desce neověřili. Zkontrolujte model a zálohujte data.
 sx_limit=Ukazujeme výběr družic a archivní oblačnost. Referenční frekvence nepotvrzuje příjem.
 sx_scope=Spektrum ukazuje relativní úrovně. Jediný vrchol družici neurčí.
+sx_constellations=Souhvězdí
+sx_lines=Spojnice
+sx_labels=Názvy souhvězdí

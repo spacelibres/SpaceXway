@@ -189,3 +189,6 @@ sx_stop=La tarjeta desaparece 15 minutos después del último informe. Para reti
 sx_flash=Se sobrescribe el firmware. No hemos probado WebSerial en una placa real. Comprueba el modelo y haz una copia.
 sx_limit=Mostramos una selección de satélites y nubes históricas. La frecuencia de referencia no confirma la recepción.
 sx_scope=El espectro muestra niveles relativos. Un pico no identifica el satélite.
+sx_constellations=Constelaciones
+sx_lines=Líneas
+sx_labels=Nombres de constelaciones

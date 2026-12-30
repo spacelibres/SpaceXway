@@ -189,3 +189,6 @@ sx_stop=Kartu hilang 15 menit setelah laporan terakhir. Gunakan perintah di bawa
 sx_flash=Penulisan menimpa firmware. Kami belum menguji WebSerial pada papan fisik. Periksa model dan buat cadangan.
 sx_limit=Kami menampilkan sebagian satelit dan arsip awan. Frekuensi acuan tidak memastikan penerimaan.
 sx_scope=Spektrum menunjukkan tingkat relatif. Satu puncak tidak dapat mengenali satelit.
+sx_constellations=Rasi bintang
+sx_lines=Garis penghubung
+sx_labels=Nama rasi

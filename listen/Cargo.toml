@@ -1,4 +1,5 @@
 [package]
+default-run = "obs-listen"
 name = "obs-listen"
 edition.workspace = true
 version.workspace = true
@@ -10,9 +11,11 @@ crate-type = ["rlib", "cdylib"]
 
 [dependencies]
 serde_json.workspace = true
+base64 = "0.22"
 
 [target.'cfg(not(target_arch = "wasm32"))'.dependencies]
 tiny_http = "0.12"
+ring = "0.17"
 ureq = { version = "2.12.1", default-features = false, features = ["tls", "gzip"] }
 
 [target.'cfg(target_arch = "wasm32")'.dependencies]

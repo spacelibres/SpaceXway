@@ -1,5 +1,7 @@
 # SpaceXway.com · Rust Space Observatory
 
+[https://www.spacexway.com](https://www.spacexway.com)
+
 [SpaceXway](https://github.com/spacelibres/SpaceXway) · [3D globe / 三维地球 / 地球儀](listen/README.md) · [GPL-3.0-only](LICENSE)
 
 ```sh

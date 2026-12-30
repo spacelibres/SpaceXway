@@ -1,0 +1,143 @@
+//! Convert equatorial line endpoints to the engine's right-handed unit sphere.
+use base64::{Engine, engine::general_purpose::STANDARD};
+use serde_json::{Value, json};
+use std::collections::BTreeMap;
+
+const GAIA: &[u8] = include_bytes!("../sky/dr4.bin");
+const FIGURES: &str = include_str!("../sky/constellations.lines.json");
+const LABELS: &str = include_str!("../sky/constellations.json");
+
+fn unit(point: &Value) -> [f32; 3] {
+    let ra = point[0].as_f64().unwrap().to_radians();
+    let dec = point[1].as_f64().unwrap().to_radians();
+    let (s, c) = dec.sin_cos();
+    [(c * ra.cos()) as f32, s as f32, (-c * ra.sin()) as f32]
+}
+
+fn figures() -> Value {
+    let paths = serde_json::from_str::<Value>(FIGURES).unwrap();
+    let labels = serde_json::from_str::<Value>(LABELS).unwrap();
+    let pretty = include_str!("../sky/zh.txt").split_whitespace();
+    let extra: Vec<_> = include_str!("../sky/names.tsv")
+        .lines()
+        .map(|line| {
+            let (tag, names) = line.split_once('\t').unwrap();
+            let fields: Vec<_> = names.split('\t').collect();
+            assert_eq!(fields.len(), 89);
+            (tag, fields)
+        })
+        .collect();
+    let mut edges = Vec::new();
+    let mut names = Vec::new();
+    for ((shape, title), zh) in paths["features"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .zip(labels["features"].as_array().unwrap())
+        .zip(pretty)
+    {
+        assert_eq!(shape["id"], title["id"]);
+        for path in shape["geometry"]["coordinates"].as_array().unwrap() {
+            for pair in path.as_array().unwrap().windows(2) {
+                edges.extend(unit(&pair[0]));
+                edges.extend(unit(&pair[1]));
+            }
+        }
+        let props = &title["properties"];
+        let mut words = BTreeMap::from([("la", props["name"].as_str().unwrap())]);
+        for &(lang, _) in crate::locale::LANGUAGES {
+            let key = match lang {
+                "cs" => "cz",
+                "pt-BR" => "pt",
+                other => other,
+            };
+            let value = if lang == "zh-CN" {
+                Some(zh)
+            } else {
+                props[key].as_str()
+            };
+            if let Some(name) = value.filter(|s| !s.is_empty()) {
+                words.insert(lang, name);
+            }
+        }
+        for (tag, fields) in &extra {
+            words.insert(*tag, fields[names.len()]);
+        }
+        names.push(json!([
+            title["id"],
+            unit(&title["geometry"]["coordinates"]),
+            words
+        ]));
+    }
+    assert_eq!(names.len(), 89); // Serpens has two separate figures.
+    json!({"edges": edges, "names": names})
+}
+
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
+pub fn globe_script() -> String {
+    let src = include_str!("../site/app.js");
+    let first = src.find("/* the 9,096 stars").unwrap();
+    let end = src.find("/* the dome:").unwrap();
+    let layer = include_str!("../sky/render.js")
+        .replace("__SKY_JSON__", &figures().to_string())
+        .replace("__GAIA__", &STANDARD.encode(GAIA));
+    let rest = src[end..].replace("P.star.set(F, { uSpin: -spin });", "drawFigures(spin,m);");
+    // In portrait leave enough sky above and below the globe. Keep the
+    // ordinary zoom range when the user deliberately moves closer.
+    let rest = rest
+        .replace(
+            "START.z += .28; goal.z = START.z;",
+            "START.z = log(max(4.3, 4.2 * H/W - 1)); goal.z = START.z;",
+        )
+        .replace("START.z + (W < 700 ? .28 : 0)", "START.z");
+    format!(
+        "/* SpaceXway.com Gaia DR4 adaptation · 2026-12-31 · GPL-3.0-only */\n{}{}\n{rest}",
+        &src[..first],
+        layer
+    )
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn celestial_coverage() {
+        assert_eq!(GAIA.len(), 104343 * 9);
+        let mut bins = [[0; 12]; 6];
+        let angle = |b: &[u8]| u32::from_le_bytes([b[0], b[1], b[2], 0]) as usize;
+        for row in GAIA.as_chunks::<9>().0 {
+            bins[angle(&row[3..]) * 6 / 16777216][angle(row) * 12 / 16777216] += 1;
+            assert!(i16::from_le_bytes([row[6], row[7]]) <= 8500);
+        }
+        assert!(bins.iter().flatten().all(|n| *n > 0));
+        let sky = figures();
+        let labels = sky["names"].as_array().unwrap();
+        assert_eq!(
+            labels
+                .iter()
+                .map(|n| n[0].as_str().unwrap())
+                .collect::<std::collections::HashSet<_>>()
+                .len(),
+            88
+        );
+        assert!(
+            labels
+                .iter()
+                .any(|n| n[0] == "Ori" && n[2]["zh-CN"] == "猎户座")
+        );
+        for &(tag, _) in crate::locale::LANGUAGES {
+            assert!(
+                labels
+                    .iter()
+                    .all(|n| n[2][tag].as_str().is_some_and(|s| !s.trim().is_empty())),
+                "{tag}"
+            );
+        }
+        let edges = sky["edges"].as_array().unwrap();
+        assert!(edges.len() > 2000 && edges.len().is_multiple_of(6));
+        for v in edges.as_chunks::<3>().0 {
+            let sq: f64 = v.iter().map(|n| n.as_f64().unwrap().powi(2)).sum();
+            assert!((sq - 1.).abs() < 1e-6);
+        }
+    }
+}

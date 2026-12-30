@@ -189,3 +189,6 @@ sx_stop=Fișa dispare la 15 minute după ultimul raport. Pentru retragere folose
 sx_flash=Scrierea înlocuiește firmware-ul. Nu am verificat WebSerial pe o placă reală. Verifică modelul și fă o copie de siguranță.
 sx_limit=Arătăm o selecție de sateliți și nori din arhivă. Frecvența de referință nu confirmă recepția.
 sx_scope=Spectrul arată niveluri relative. Un vârf nu identifică un satelit.
+sx_constellations=Constelații
+sx_lines=Linii de legătură
+sx_labels=Numele constelațiilor

@@ -1,5 +1,6 @@
 //! Local presentation layer shared with the WASM build. Keep the GPL snapshot pristine.
 #![forbid(unsafe_code)]
+pub mod celestial;
 pub mod identity;
 pub mod locale;
 

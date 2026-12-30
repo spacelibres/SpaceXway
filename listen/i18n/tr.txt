@@ -189,3 +189,6 @@ sx_stop=Kart son rapordan 15 dakika sonra kaybolur. Geri çekmek için aşağıd
 sx_flash=Aygıt yazılımı değişir. WebSerial gerçek cihazda sınanmadı. Modeli kontrol edip yedek alın.
 sx_limit=Bazı uyduları ve eski bulut görüntülerini gösteririz. Referans frekansı alımı doğrulamaz.
 sx_scope=Spektrum göreli seviyeleri gösterir. Tek bir tepe uyduyu belirlemez.
+sx_constellations=Takımyıldızlar
+sx_lines=Bağlantı çizgileri
+sx_labels=Takımyıldız adları

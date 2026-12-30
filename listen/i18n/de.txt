@@ -189,3 +189,6 @@ sx_stop=Die Karte verschwindet 15 Minuten nach der letzten Meldung. Mit dem folg
 sx_flash=Die Firmware wird überschrieben. Wir haben WebSerial nicht am Gerät geprüft. Prüfe das Modell und sichere die Daten.
 sx_limit=Wir zeigen ausgewählte Satelliten und ältere Wolkenbilder. Referenzfrequenzen belegen keinen Empfang.
 sx_scope=Das Spektrum zeigt relative Pegel. Eine Spitze allein identifiziert keinen Satelliten.
+sx_constellations=Sternbilder
+sx_lines=Verbindungslinien
+sx_labels=Sternbildnamen
