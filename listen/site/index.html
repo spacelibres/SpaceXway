@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en" data-paint="space">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000">
+<meta name="description" content="Explore predicted satellite passes and the sky above you. Example receiver parts: about $7.20 before shipping and tax.">
+<title>ListenToSpace.com</title>
+<link rel="icon" href="192.png"><link rel="apple-touch-icon" href="192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-logo" viewBox="0 0 32 32"><path d="M27.3 11.2A12.4 12.4 0 1 1 20.8 4.7"/><path class="w" d="M16 9.6a6.4 6.4 0 0 1 6.4 6.4"/><circle class="d" cx="16" cy="16" r="2.3"/><circle class="s" cx="25.2" cy="6.8" r="2.6"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24"><path class="f" d="M12 1.8a10.4 10.4 0 0 0-3.3 20.3c.5.1.7-.2.7-.5v-1.9c-2.9.6-3.5-1.2-3.5-1.2-.5-1.2-1.2-1.5-1.2-1.5-.9-.7.1-.6.1-.6 1 .1 1.6 1.1 1.6 1.1.9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.7-1.4-2.3-.3-4.7-1.2-4.7-5.1 0-1.1.4-2.1 1.1-2.8-.1-.3-.5-1.3.1-2.8 0 0 .9-.3 2.9 1.1a10 10 0 0 1 5.2 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.5.1 2.8.7.7 1.1 1.7 1.1 2.8 0 3.9-2.4 4.8-4.7 5.1.4.3.7 1 .7 1.9v2.9c0 .3.2.6.7.5A10.4 10.4 0 0 0 12 1.8z"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path class="f" d="M17.7 3.2h3.2l-7 8 8.2 10.8h-6.4l-5-6.6-5.8 6.6H1.7l7.5-8.5L1.3 3.2h6.6l4.6 6zm-1.1 16.9h1.8L7 5H5.1z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 16 16"><circle cx="8" cy="8" r="5.6"/><path d="M2.4 8h11.2M8 2.4c2 1.7 2 9.5 0 11.2M8 2.4c-2 1.7-2 9.5 0 11.2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 16 16"><path d="M8 2.4v7.8M4.8 7.2 8 10.4l3.2-3.2M2.8 13.4h10.4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 16 16"><path d="M2 4.6h6.6M12.6 4.6H14M2 11.4h1.4M7.4 11.4H14"/><circle cx="10.6" cy="4.6" r="1.9"/><circle cx="5.4" cy="11.4" r="1.9"/></symbol>
+  <symbol id="i-find" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.4"/><path d="m10.4 10.4 3.4 3.4"/></symbol>
+  <symbol id="i-link" viewBox="0 0 16 16"><path d="M3.6 12.4a6.2 6.2 0 0 1 0-8.8M12.4 3.6a6.2 6.2 0 0 1 0 8.8M5.7 10.3a3.2 3.2 0 0 1 0-4.6M10.3 5.7a3.2 3.2 0 0 1 0 4.6"/><circle cx="8" cy="8" r=".9"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 16 16"><path d="M9 1.8 3.4 9H8l-1 5.2L12.6 7H8z"/></symbol>
+  <symbol id="i-out" viewBox="0 0 16 16"><path d="M6 3.2H3.2v9.6h9.6V10M9 3h4v4M13 3 7.4 8.6"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 16 16"><path d="M4.4 7.2V5.4a3.6 3.6 0 0 1 7.2 0v1.8M3.4 7.2h9.2v6.2H3.4z"/></symbol>
+  <symbol id="i-ear" viewBox="0 0 16 16"><path d="M8 13.6V7.4M5.2 4.6a4 4 0 0 1 5.6 0M3 2.6a7 7 0 0 1 10 0M5.4 13.6h5.2"/><circle cx="8" cy="6.6" r="1"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 16 16"><path d="M8 14.4S3.2 10 3.2 6.4a4.8 4.8 0 0 1 9.6 0C12.8 10 8 14.4 8 14.4z"/><circle cx="8" cy="6.4" r="1.7"/></symbol>
+  <symbol id="i-unpin" viewBox="0 0 16 16"><path d="M8 14.4S3.2 10 3.2 6.4a4.8 4.8 0 0 1 9.6 0C12.8 10 8 14.4 8 14.4zM6.3 4.7l3.4 3.4M9.7 4.7 6.3 8.1"/></symbol>
+  <symbol id="i-aim" viewBox="0 0 16 16"><circle cx="8" cy="8" r="4.6"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></symbol>
+  <symbol id="i-add" viewBox="0 0 16 16"><path d="M8 3.2v9.6M3.2 8h9.6"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 16 16"><path d="M5.8 5.8h7.4v7.4H5.8zM3 10.2V3h7.2"/></symbol>
+  <symbol id="i-done" viewBox="0 0 16 16"><path d="m3.2 8.6 3.1 3.1 6.5-7.2"/></symbol>
+  <symbol id="g-ground" viewBox="-8 -8 16 16"><circle r="2" class="f"/><circle r="5.4"/></symbol>
+  <symbol id="g-starlink" viewBox="-14 -14 28 28"><path class="f" d="M-3-2.6h6v5.2h-6zM-13-2h9v4h-9zM4-2h9v4H4z"/></symbol>
+  <symbol id="g-geo" viewBox="-14 -14 28 28"><circle r="4.2" stroke-width="2"/><circle r="1.5" class="f"/><path class="f" d="M-13.4-3.2h7.2v6.4h-7.2zM6.2-3.2h7.2v6.4H6.2z"/></symbol>
+  <symbol id="g-wx" viewBox="-14 -14 28 28"><path class="f" d="M-13-.9h26v1.8h-26zM-2-6h4V6h-4zM-12.6-9h3.2v7h-3.2zM-8.4-9h3.2v7h-3.2zM-12.6 2h3.2v7h-3.2zM-8.4 2h3.2v7h-3.2zM5.2-9h3.2v7H5.2zM9.4-9h3.2v7H9.4zM5.2 2h3.2v7H5.2zM9.4 2h3.2v7H9.4z"/></symbol>
+  <symbol id="g-cubesat" viewBox="-11 -11 22 22"><path d="M0-6.4 6.4 0 0 6.4-6.4 0zM3.9-3.9l3.4-3.4M3.9 3.9l3.4 3.4M-3.9-3.9l-3.4-3.4M-3.9 3.9l-3.4 3.4"/><circle r="1.6" class="f"/></symbol>
+  <symbol id="g-sky" viewBox="0 0 16 16"><path d="M1.8 11.5a6.2 6.2 0 0 1 12.4 0M4.9 11.5a3.1 5.9 0 0 1 6.2 0M1 13.6h14"/></symbol>
+</defs></svg>
+
+<canvas id="space" tabindex="0" role="application" aria-label="Earth with satellites at their real positions. Drag to turn, scroll or pinch to zoom, click a satellite to follow it."></canvas>
+<div id="decoded-marks" role="group" aria-label="Recently received satellites on the map"></div>
+<div id="marks" aria-hidden="true"></div>
+<div id="tip" role="tooltip"></div>
+<div id="boot"><svg aria-hidden="true"><use href="#i-logo"/></svg></div>
+
+<header class="bar hud">
+  <a class="brand" href="#about" id="brand" aria-label="ListenToSpace.com, about"><svg aria-hidden="true"><use href="#i-logo"/></svg><b>ListenToSpace<span>.com</span></b></a>
+  <nav id="layers" aria-label="Stations and layers"><button class="pill act" id="b-join" aria-haspopup="dialog" title="Share your station"><svg aria-hidden="true"><use href="#i-add"/></svg>Join</button><button class="pill act" id="b-individual" aria-haspopup="dialog" title="What public stations report"><svg aria-hidden="true"><use href="#i-ear"/></svg>Public stations</button></nav>
+  <div class="acts">
+    <div class="seg" id="proj" role="group" aria-label="View"><button data-v="3" aria-pressed="true">3D</button><button data-v="2" aria-pressed="false">2D</button></div>
+    <button class="ghost" id="b-founding" aria-label="Founding Receiver: checking measurements" title="Watch live readings from Keven Crick’s receiver"><i aria-hidden="true"></i><span>Founding Receiver</span></button>
+    <button class="ghost" id="b-pair" title="Connect your own receiver" aria-label="Connect your own receiver"><svg><use href="#i-link"/></svg><span>Connect</span></button>
+    <button class="solid" id="b-get"><svg><use href="#i-down"/></svg><span>Get software</span></button>
+    <button class="ghost icon" id="b-set" aria-label="Settings" title="Settings"><svg><use href="#i-gear"/></svg></button>
+    <button class="ghost icon" id="b-about" aria-label="About" title="About">?</button>
+  </div>
+</header>
+
+<section id="focus" class="hud" hidden aria-label="Station in focus">
+  <div role="status"><p><b class="cell" id="f-cell"></b><span id="f-name"></span><span id="f-hw"></span></p><p><span id="f-sum"></span><span id="f-when"></span></p></div>
+  <div class="row"><button class="ghost" id="f-compare">Compare stations</button><button class="ghost" id="f-card">Station card</button><button class="ghost" id="f-clear">&times; Clear</button></div>
+</section>
+
+<aside id="sky" class="panel hud" hidden aria-label="My sky">
+  <header><h2>My Sky Visibility Cone</h2><button class="x" data-close="sky" aria-label="Close my sky"></button></header>
+  <div class="where" data-placed hidden><p><b id="s-grid"></b><span id="s-name"></span></p><div class="row"><button class="ghost" id="s-move" aria-pressed="false">Change place</button><button class="ghost" id="s-clear"><svg aria-hidden="true"><use href="#i-unpin"/></svg>Clear location</button></div></div>
+  <div id="sky-ask">
+    <p><b>Explore the sky.</b> No sign-up or receiver needed. See predicted satellite passes from a place you choose.</p>
+    <button class="solid wide" id="locate"><svg><use href="#i-pin"/></svg>Use my location</button>
+    <p class="safe"><svg><use href="#i-lock"/></svg><span><b>Your location stays in this tab.</b> Precise coordinates are never saved or sent to a server.</span></p>
+    <h3>Or choose a place</h3>
+    <form id="grid-form"><input id="grid-in" maxlength="4" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Grid, e.g. FM18" aria-label="Four character Maidenhead grid"><button class="ghost">Go</button></form>
+    <button class="ghost wide" id="pick"><svg><use href="#i-aim"/></svg><span>Click any spot on Earth</span></button>
+    <p id="sky-note" class="warn" hidden></p>
+    <div class="chips" id="samples" aria-label="Examples"></div>
+  </div>
+  <div id="sky-now" hidden>
+    <p class="fine" id="s-how"></p>
+    <div class="radar"><canvas id="plot" width="300" height="300" aria-label="The sky seen from below, north up"></canvas><div><b id="up-n">0</b><span id="up-t">overhead now</span><p id="up-hint"></p></div></div>
+    <div id="s-rx" class="key" role="note"><p><b>Predicted sightlines:</b> thin, from your place. Not reception.</p><p id="k-public" hidden><b>Public stations:</b> cyan, from a reporting cell to each Starlink decoded there.</p><p id="k-rx" hidden><b>Received:</b> <span></span></p></div>
+    <p id="d2c-now" role="note" hidden></p>
+    <ol id="up-list" class="rows"></ol>
+    <h3>Next predicted passes</h3>
+    <ol id="pass-list" class="rows"></ol>
+    <p class="fine">Predicted from public orbits, above <span id="s-mask">10</span>&deg;. Counts the <span id="s-pick">53</span> craft tracked here, not every satellite; the <span id="s-d2c">36</span> Direct to Cell Starlinks are a sample, not the full constellation. Sightlines and plain halos show predicted visibility from your chosen place, not radio reception. A green Received ring or a cyan line marks a craft that a receiver somewhere else decoded, wherever that craft is now. Private measured signals appear in Spectrum when you connect your own station.</p>
+  </div>
+</aside>
+
+<aside id="card" class="panel hud" hidden aria-label="Selected object">
+  <header><div><small id="c-kind"></small><h2 id="c-name"></h2></div><button class="x" data-close="card" aria-label="Close"></button></header>
+  <dl id="c-data"></dl>
+  <div id="c-sky"><h3 id="c-dop-t"></h3><canvas id="c-dop" width="560" height="150"></canvas></div>
+  <div class="row"><button class="solid" id="c-follow">Follow</button><button class="ghost" id="c-tune">Tune spectrum</button></div>
+  <p class="fine" id="c-note"></p>
+</aside>
+
+<aside id="set" class="panel hud" hidden aria-label="Settings">
+  <header><h2>Settings</h2><button class="x" data-close="set" aria-label="Close settings"></button></header>
+  <div id="set-body"></div>
+  <div class="row"><button class="ghost" id="set-cinema">Hide interface <kbd>H</kbd></button><button class="ghost" id="set-full">Full screen</button></div>
+  <button class="link" id="set-reset">Reset to defaults</button>
+  <p class="fine">Kept in this browser only. A grid that you choose stays with this tab until you clear it or close the tab. An exact place is never stored.</p>
+</aside>
+
+<section id="time" class="hud" aria-label="Time">
+  <div class="now"><time id="utc">00:00:00</time><span id="day"></span></div>
+  <div class="row"><button id="live" class="live"><i></i><span></span><u id="go" hidden>Go live</u></button><div class="seg" id="warp" role="group" aria-label="Speed of time"><button data-v="1">1&times;</button><button data-v="10">10&times;</button><button data-v="60">60&times;</button></div></div>
+  <p id="wx" class="fine"></p>
+</section>
+
+<section id="zoom" class="hud" aria-label="Camera">
+  <div id="ladder" role="slider" tabindex="0" aria-label="Camera height" aria-valuemin="0" aria-valuemax="100"><i id="rung"><span id="alt"></span></i></div>
+  <div class="keys"><button id="z-in" aria-label="Zoom in" data-t="Zoom in"><svg viewBox="0 0 16 16"><path d="M8 3v10M3 8h10"/></svg></button><button id="z-out" aria-label="Zoom out" data-t="Zoom out"><svg viewBox="0 0 16 16"><path d="M3 8h10"/></svg></button><button id="z-home" aria-label="Reset view" data-t="Whole Earth"><svg><use href="#i-globe"/></svg></button><button id="z-north" aria-label="North up" data-t="North up"><svg viewBox="0 0 16 16"><path class="n" d="M8 2.2 10.3 8H5.7z"/><path d="M8 13.8 5.7 8h4.6z"/></svg></button></div>
+</section>
+
+<p id="credit" class="hud credit">ListenToSpace.com · Built by <a href="https://kevencrick.com" target="_blank" rel="me noopener">Keven Crick</a> · <a href="https://x.com/keven_ink" target="_blank" rel="me noopener">@keven_ink</a> · <a href="https://github.com/Keven-Crick/esp32-space-observatory" target="_blank" rel="noopener">GitHub</a></p>
+
+<section id="dock" class="hud" aria-label="Spectrum">
+  <canvas id="scope"></canvas>
+  <div class="head"><button id="d-open" aria-expanded="false" aria-label="Open or close the spectrum"><svg viewBox="0 0 16 16"><path d="m4 10 4-4 4 4"/></svg></button><h2>Spectrum</h2><span class="tag" id="d-src">Simulated</span><b id="d-band"></b><span id="d-peak"></span><div id="bands" class="chips"></div><button class="ghost mini" id="d-hold">Pause</button></div>
+  <div class="axis" id="axis"></div>
+</section>
+
+<dialog id="get" class="wide" aria-labelledby="get-t">
+  <button class="x" data-close="get" aria-label="Close"></button>
+  <small>Free &middot; GPL-3.0 &middot; receive only</small><h2 id="get-t" tabindex="-1" autofocus>Turn a $6 board into a space radio</h2>
+  <div class="cards"><a class="cardlink" href="https://github.com/Keven-Crick/esp32-space-observatory" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg><span><b>esp32-space-observatory</b><em>Source, guides and issues on GitHub</em></span><svg class="go"><use href="#i-out"/></svg></a><a class="cardlink" href="https://github.com/Keven-Crick/esp32-space-observatory/releases/latest" target="_blank" rel="noopener"><svg><use href="#i-down"/></svg><span><b>Firmware releases</b><em>Firmware, checksums and notes</em></span><svg class="go"><use href="#i-out"/></svg></a></div>
+  <div class="cols">
+    <section>
+      <h3><i>1</i>Flash the board</h3>
+      <div class="boards" id="boards" role="radiogroup" aria-label="Board"><button role="radio" aria-checked="true" data-i="0"><b>ESP32-C6</b><span>Seeed XIAO. Decodes Starlink Direct to Cell</span></button><button role="radio" aria-checked="false" data-i="1"><b>ESP32-S3</b><span>One native-USB board with 8 MB PSRAM was tested. Bluetooth decoded; no satellite decode observed indoors.</span></button></div>
+      <button class="solid wide" id="write"><svg><use href="#i-bolt"/></svg>WebSerial flasher — preview</button>
+      <div class="meter" id="f-meter" hidden><i></i></div><p id="f-state" class="fine"></p>
+      <p class="fine">Published C6 and S3 images ran on real boards. This site’s WebSerial write has not been tried on a physical board. The command-line route is the tested option. Writing at <code>0x0</code> replaces the board’s firmware.</p>
+      <div class="files" id="files"></div>
+      <div class="code"><div class="cap"><div class="tabs" id="os" role="tablist" aria-label="Your computer"></div><button data-copy="f-cli" aria-label="Copy the flash commands">Copy</button></div><pre id="f-cli"></pre></div>
+    </section>
+    <section>
+      <h3><i>2</i>Start the receiver</h3>
+      <div class="opt" id="area-row"><span id="area-t">Radio region</span><div class="seg" id="area" role="group" aria-labelledby="area-t"></div></div>
+      <div class="code"><div class="cap"><div class="tabs" id="how" role="tablist" aria-label="With or without a board"></div><button data-copy="run-cli" aria-label="Copy the setup commands">Copy</button></div><pre id="run-cli"></pre></div>
+      <div id="go-box"><p class="fine">Open <code>.env</code> and set <code>SERIAL_PORT</code>, <code>LAT</code> and <code>LON</code>. Then start it:</p>
+      <div class="code"><div class="cap"><span>Start</span><button data-copy="go-cli" aria-label="Copy the start command">Copy</button></div><pre id="go-cli"></pre></div></div>
+      <p class="fine" id="run-note"></p>
+      <h3><i>3</i>Listen</h3>
+      <p class="fine">Your own page runs at <a href="http://127.0.0.1:8080/" target="_blank" rel="noopener">127.0.0.1:8080</a>. This site can show its spectrum too, if you allow it. Others see what you hear only if you <a href="#join">share your station</a>.</p>
+      <button class="ghost wide" id="get-pair"><svg><use href="#i-link"/></svg>Connect this page to my station</button>
+    </section>
+  </div>
+  <div class="cols foot">
+    <section>
+      <h3 class="plain">What it costs</h3>
+      <p class="fine"><b>About $7.20 in example receiver parts, before shipping and tax.</b> $5.20 for a XIAO ESP32-C6 from Seeed and about $2 per sticker antenna from a $9.29 five-pack. This is a per-antenna estimate, not a checkout total. Prices checked 26 December 2026.</p>
+    </section>
+    <section>
+      <h3 class="plain">Optional companions</h3>
+      <p class="fine"><b>RTL-SDR</b> adds aircraft, weather satellites and sensors below 1.77 GHz. <b>Flipper Zero</b> adds levels and carriers around 403 and 436 MHz with its stock firmware. <a href="https://github.com/Keven-Crick/esp32-space-observatory/blob/main/docs/OPTIONAL_HARDWARE.md" target="_blank" rel="noopener">What each one adds</a></p>
+    </section>
+  </div>
+</dialog>
+
+<dialog id="individual" class="about" aria-labelledby="individual-title">
+  <button class="x" data-close="individual" aria-label="Close"></button>
+  <small>Shared by individual operators</small><h2 id="individual-title" tabindex="-1" autofocus>Public station readings</h2>
+  <p>Individual opt-in summaries, separate from pooled Network coverage and the Founding Receiver. A reported decode is not a prediction or a receiver location. Stations that show a cell are on the globe, with a line to each satellite decoded there.</p>
+  <div class="views"><p id="individual-status" class="state" role="status">Checking for public stations…</p><div class="seg" id="individual-view" role="group" aria-label="How the stations are shown" hidden><button type="button" data-v="cards" aria-pressed="true">Cards</button><button type="button" data-v="compare" aria-pressed="false">Compare</button></div></div>
+  <section id="individual-copass" class="copass" aria-labelledby="copass-title" hidden>
+    <h3 id="copass-title">Multi-Station Observation</h3>
+    <ul id="copass-list"></ul>
+    <p class="fine">Separate public stations report that they decoded the same spacecraft in the same ten-minute window.</p>
+  </section>
+  <div id="individual-list" class="stations"></div>
+  <p class="fine" id="compare-key" hidden>Newest window (UTC) first, then the highest value at 45° and above, until you choose a column. Scans, detections and decoded satellites are of one ten-minute window. The other numbers cover 24 hours: dB is the median signal to noise of decoded satellites with the distance taken out, by elevation from the middle of the cell. Ant dB is an indicator of the signal strength in nearby cellular bands, not a calibrated antenna gain. The dot below a value shows where it lies between the lowest and the highest one here. The antenna, its view of the sky and the latitude all play a part. — stands for fewer than 12 decodes, or for a number that a station does not send.</p>
+  <div class="row pager"><button class="ghost" id="individual-newest" hidden>Newest stations</button><button class="ghost" id="individual-more" hidden>More stations</button></div>
+  <p class="fine" id="individual-key">Counts are rounded. A summary and the names of its decoded satellites show for 15 minutes after the window ends. A cell such as FM18 is a coarse reporting cell that the operator chose to show, not a receiver position. <a href="#join">Share your station</a></p>
+  <a class="cardlink more" href="#privacy"><svg aria-hidden="true"><use href="#i-lock"/></svg><span><b>Your data, your observatory</b><em>What stays on your computer, and what you can share</em></span></a>
+</dialog>
+
+<dialog id="join" class="about" aria-labelledby="join-title">
+  <button class="x" data-close="join" aria-label="Close"></button>
+  <small>Opt-in &middot; off by default</small><h2 id="join-title" tabindex="-1" autofocus>Join the ListenToSpace network</h2>
+  <p><strong>Contributions are public.</strong> Browsing and using your own receiver locally never requires contributing.</p>
+  <p><b>Why share?</b> With a grid cell your station lights up on this globe for everybody, with a line to each satellite that it decoded, and you can <a href="#compare">compare its reception</a> with other stations.</p>
+  <p class="caution"><b>Which satellites your station heard, and when, says where you are.</b> Even without sharing an area, somebody reading the public page over time — or combining it with nearby receivers — can narrow your location much more precisely than the area on the map (in our full-window simulation estimates, within roughly 10 to 50 km in a week passively, or about 5 km in a day with nearby receivers). The generic label stays the same while your station keeps reporting.</p>
+  <ol class="steps">
+    <li><h3>Have a working station</h3><p>A live receive-only ESP32-C6 with v1.5.0 or newer. An ESP32-S3 cannot share yet. <a href="#get">Get software</a></p></li>
+    <li><h3>Start it with one more option</h3>
+      <div class="code"><div class="cap"><span>Start sharing</span><button data-copy="join-cli" aria-label="Copy the command that starts sharing">Copy</button></div><pre id="join-cli">python3 observatory/server.py --share-listentospace-public</pre></div>
+      <p>This opts you in and enrolls your station automatically. It shares only while it runs with this option.</p></li>
+    <li><h3>Find it under Public stations</h3><p>It can appear after its first complete ten-minute window. <a href="#stations">Open Public stations</a></p></li>
+  </ol>
+  <div class="ledger">
+    <section><h3>Everybody can see</h3><ul><li>Rounded scan and detection counts of a ten-minute window</li><li>Satellites your station decoded in that window</li><li>A generic station label</li><li>A coarse reporting cell, only with separate consent: <code>--share-coarse-grid</code>. The globe then marks that cell and draws a line from it to each of those satellites</li><li>With <code>--share-coarse-grid</code>, how well your station receives: satellite signal strength by elevation and per complete 4-hour UTC block, decodes per scan, an antenna signal-strength indicator (whole dB in nearby cellular bands), and whether the clock is calibrated (4-hour UTC block labels and report expiry are visible; individual reception timestamps and Doppler are not shared)</li></ul></section>
+    <section class="no"><h3>Never shown</h3><ul><li>Your antenna’s coordinates</li><li>Credentials or device IDs</li><li>Raw data</li><li>Your internet address. The server sees it, as with any website</li></ul></section>
+  </div>
+  <a class="cardlink more" href="#privacy"><svg aria-hidden="true"><use href="#i-lock"/></svg><span><b>Your data, your observatory</b><em>What stays on your computer, and what you can share</em></span></a>
+  <section class="leave"><h3>Stop, or take it back</h3>
+    <p>To stop, end the observatory. The last summary leaves the public page 15 minutes after its window closed, and its satellites leave with it. To take it back sooner, stop the observatory, then run:</p>
+    <div class="code"><div class="cap"><span>Withdraw</span><button data-copy="leave-cli" aria-label="Copy the command that withdraws your station">Copy</button></div><pre id="leave-cli">python3 observatory/server.py --withdraw-listentospace-public</pre></div>
+    <p class="fine">Copies that visitors already made cannot be recalled.</p></section>
+  <p class="fine">Anonymous pooled results are separate: only they need five eligible independent stations. Older private reports stay private. <a href="https://github.com/Keven-Crick/esp32-space-observatory/blob/main/docs/JOIN_LISTENTOSPACE.md" target="_blank" rel="noopener">Read the setup and privacy instructions</a></p>
+  <p class="credit">ListenToSpace.com · Built by <a href="https://kevencrick.com" target="_blank" rel="me noopener">Keven Crick</a> · <a href="https://x.com/keven_ink" target="_blank" rel="me noopener">@keven_ink</a> · <a href="https://github.com/Keven-Crick/esp32-space-observatory" target="_blank" rel="noopener">GitHub</a></p>
+</dialog>
+
+<dialog id="privacy" class="about" aria-labelledby="privacy-title">
+  <button class="x" data-close="privacy" aria-label="Close"></button>
+  <small>Local only, or shared on ListenToSpace.com</small><h2 id="privacy-title" tabindex="-1" autofocus>Your data, your observatory</h2>
+  <p>Your observatory keeps what it hears on your own computer. Sharing is off until you start it with a sharing option. Even then only the short list below becomes public.</p>
+  <div class="ledger sides">
+    <section><h3><svg aria-hidden="true"><use href="#i-lock"/></svg>Stays on your computer</h3>
+      <p>You keep all of this. Alone or together it can lead to your home, so no public report has a field for any of it.</p>
+      <dl>
+        <dt>Raw Doppler shift and signal delay</dt><dd>They depend on where the antenna stands. In our own test, 20 hours of raw log placed a receiver to within about 20 km, starting from the whole globe.</dd>
+        <dt>Exact times and frame numbers (SFN)</dt><dd>Anything finer than ten minutes shows when a satellite rose and set for you. A report does tell this server which of its satellites were heard in the last two minutes; the server neither keeps nor shows that.</dd>
+        <dt>Azimuth and elevation of a satellite</dt><dd>Where it stands in your sky says where you stand below it.</dd>
+        <dt>Cell IDs and area codes (ECI, PCI, TAC)</dt><dd>Public maps list where phone towers are, and the area code of a satellite names the region that it was serving.</dd>
+        <dt>Wi-Fi names and addresses (SSID, BSSID), Bluetooth addresses (MAC)</dt><dd>Public databases tie them to a street.</dd>
+        <dt>Sensor IDs around your home</dt><dd>Many weather, door and tyre sensors below 1 GHz send a fixed number that can be recognised again.</dd>
+        <dt>Your exact LAT and LON</dt><dd>Your computer uses them to check which satellites were above you. They are not sent.</dd>
+        <dt>Passwords and keys</dt><dd>With one exception: when you share, your station’s own key goes to this site over HTTPS, to prove that a report is yours. It is never shown, and the server stores only a fingerprint of it.</dd>
+      </dl></section>
+    <section class="out"><h3><svg aria-hidden="true"><use href="#i-globe"/></svg>Public, only when you opt in</h3>
+      <p>With <code>--share-listentospace-public</code></p>
+      <ul><li>A random station label. It stays the same while your station keeps reporting</li><li>The ten-minute window, in UTC</li><li>How many scans and detections it had, rounded to fives</li><li>Satellites that your station decoded in it and identified with the highest confidence, by catalog number. Your own page can show more</li></ul>
+      <p>Only if you add <code>--share-coarse-grid</code></p>
+      <ul><li>Your grid cell of 4 characters. It is 2° × 1° in size, about 173 × 111 km at 39° north</li><li>How well your station receives: satellite signal strength by elevation and per complete 4-hour UTC block, decodes per scan, an antenna signal-strength indicator (whole dB in nearby cellular bands), and whether the clock is calibrated (4-hour UTC block labels and report expiry are visible; individual reception timestamps and Doppler are not shared). Elevations are those at the middle of the cell</li></ul>
+      <p class="fine">This server sees your internet address when you report or visit, as every website does. It is not on the public page. The site sets no cookies and has no trackers. It counts visits by the hour: for that, the server holds addresses and browser names in its memory for about an hour, never on its disk. Then it keeps only the counts and the names of linking sites.</p></section>
+  </div>
+  <p class="caution"><b>What this cannot promise.</b> A 4-character cell and ten-minute windows substantially reduce exposure. They do not make you anonymous: the satellites that a station names, pass after pass, can narrow down where it is, even without a cell, and an unusual combination of hardware or reception numbers can be recognised again. If that is too much for you, keep your station local. Everything else works without sharing.</p>
+  <div class="ledger choices">
+    <section><h3>Share without a location</h3><p><code>--share-listentospace-public</code> alone publishes no cell. Your station is in the list, but not on the globe.</p></section>
+    <section><h3>Stop, or take it back</h3><p>End the observatory to stop. <code>--withdraw-listentospace-public</code> takes your public card and its numbers off the server at once. Open pages follow with their next update, usually within half a minute. Copies that visitors made cannot be recalled.</p></section>
+    <section><h3>15 to 20 minutes, then gone</h3><p>A card leaves the page 15 minutes after its window ended, and the server deletes it within 20. Private records against duplicates and of withdrawals stay for 7 days.</p></section>
+  </div>
+  <p class="fine">Check it yourself: everything that leaves a station is put together in <a href="https://github.com/Keven-Crick/esp32-space-observatory/blob/main/observatory/member_sender.py" target="_blank" rel="noopener">one short file</a>. <a href="https://github.com/Keven-Crick/esp32-space-observatory/blob/main/docs/JOIN_LISTENTOSPACE.md" target="_blank" rel="noopener">Setup and privacy instructions</a> · <a href="#join">Share your station</a></p>
+</dialog>
+
+<dialog id="founding" class="about" aria-labelledby="founding-title">
+  <button class="x" data-close="founding" aria-label="Close"></button>
+  <small>Founding Receiver: Keven Crick</small><h2 id="founding-title" tabindex="-1" autofocus>Watch live readings from Keven Crick’s receiver</h2>
+  <p>Anyone can view this feed. It isn’t a sign-up or a connection to your own station. Keven chose to share readings from his receiver.</p>
+  <p class="fine">These measured band floors do not identify individual spacecraft. The receiver’s coordinates are not published, though live decoded satellite sightings can indicate its approximate area.</p>
+  <p id="founding-status" class="fine" role="status">Checking measurement freshness…</p>
+  <dl class="facts" id="founding-bands"></dl>
+  <section id="decoded-section" aria-labelledby="decoded-heading">
+    <h3 id="decoded-heading">Decoded satellites</h3>
+    <p class="fine">Recent receive-only SIB1 decodes attributed to a CelesTrak catalog ID. A Received badge is evidence of a recent decode, not a reception claim at the spacecraft’s current position.</p>
+    <p class="fine" id="decoded-status">Checking for recent decoded satellites…</p>
+    <div class="chips" id="decoded-list"></div>
+  </section>
+  <p class="fine">Rounded receiver-relative dB, not calibrated power. No coordinates, raw recordings or station controls are published.</p>
+</dialog>
+
+<dialog id="pair" aria-labelledby="pair-t">
+  <button class="x" data-close="pair" aria-label="Close"></button>
+  <small>Private &middot; this computer only</small><h2 id="pair-t" tabindex="-1" autofocus>Connect your own receiver</h2>
+  <p><b>Optional.</b> My Sky Cone and its predicted passes work without a receiver. Connecting adds radio measured by your own station.</p>
+  <p>Shows the live spectrum of your own <a href="https://github.com/Keven-Crick/esp32-space-observatory" target="_blank" rel="noopener">esp32-space-observatory</a> at <code>127.0.0.1:8080</code> on this page. If you opt in, this page can read station data, including exact antenna coordinates. It cannot control your receiver. Connecting does not send a contribution.</p>
+  <div class="row"><button class="solid" id="probe">Connect to 127.0.0.1:8080</button><span id="pair-state" class="tag">Not connected</span></div>
+  <p id="pair-note" class="fine"></p>
+  <div id="pair-live" hidden><label class="field">Band<select id="p-band"></select></label><p id="p-info" class="fine"></p></div>
+  <p class="fine"><b>Share your station:</b> <a href="#join">See automatic sharing setup</a>. Connecting here does not share your receiver publicly.</p>
+</dialog>
+
+<dialog id="find" aria-label="Find a satellite"><label class="search"><svg><use href="#i-find"/></svg><input id="find-in" placeholder="Find a satellite" autocomplete="off" spellcheck="false" aria-label="Find a satellite"></label><ol id="find-list" class="rows"></ol></dialog>
+
+<dialog id="about" class="about" aria-labelledby="about-t">
+  <button class="x" data-close="about" aria-label="Close"></button>
+  <svg class="mark" aria-hidden="true"><use href="#i-logo"/></svg>
+  <h2 id="about-t" tabindex="-1" autofocus>What’s above your roof? <span>Example receiver parts: about $7.20 before shipping and tax.</span></h2>
+  <p>A small radio chip, a sticker antenna and a window are enough to decode a broadcast from space. This site shows what is up there, and gives you the software to listen.</p>
+  <div class="cards three"><a class="cardlink" href="https://github.com/Keven-Crick/esp32-space-observatory" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg><span><b>GitHub</b><em>esp32-space-observatory</em></span></a><a class="cardlink" href="https://x.com/keven_ink" target="_blank" rel="me noopener"><svg><use href="#i-x"/></svg><span><b>Keven Crick</b><em>@keven_ink</em></span></a><a class="cardlink" href="https://kevencrick.com" target="_blank" rel="me noopener"><svg><use href="#i-globe"/></svg><span><b>Research and blog</b><em>kevencrick.com</em></span></a></div>
+  <ul class="points"><li><svg><use href="#i-ear"/></svg><span><b>It only listens.</b> The firmware contains no function that sends a frame. After start it refuses and counts every attempt, and the software stops if the count moves.</span></li><li><svg><use href="#i-lock"/></svg><span><b>Sky Cone runs in your browser.</b> Optional local station access can read exact antenna coordinates. Public contribution is a separate opt-in.</span></li><li><svg><use href="#i-globe"/></svg><span><b>Real orbits, real Earth.</b> Positions from CelesTrak elements in every frame; Earth, clouds and the space station from NASA. The spectrum is simulated until you connect a station.</span></li></ul>
+  <a class="cardlink more" href="#privacy"><svg aria-hidden="true"><use href="#i-lock"/></svg><span><b>Your data, your observatory</b><em>What stays on your computer, and what you can share</em></span></a>
+  <details><summary>Sources and limits</summary><dl class="facts"><dt>Positions</dt><dd>SGP4 in every frame, from CelesTrak orbital elements (<span id="a-tle"></span>). Orbits, heights and distances are to scale; the spacecraft are drawn larger. A selection, not every satellite: <span id="a-pick"></span>. A predicted position is not a reception.</dd><dt>Earth</dt><dd>NASA Blue Marble Next Generation and Black Marble 2016, graded. Day and night follow the real Sun. The clouds are real, too, but of one day: 21 September 2025, seen by VIIRS on three satellites, with typhoon Ragasa and hurricane Gabrielle. Not today's weather.</dd><dt>Spacecraft</dt><dd>International Space Station, Suomi NPP and CubeSat: NASA 3D Resources, reduced. NPP stands for all weather satellites. Starlink and SiriusXM: built from published pictures.</dd><dt>Frequencies</dt><dd>Reference downlinks of each service, not proof that a craft is transmitting now.</dd><dt>Spectrum</dt><dd>Simulated until you connect your own station.</dd><dt>Ground stations</dt><dd id="a-ground"></dd><dt>Space weather</dt><dd id="a-wx"></dd><dt>Charts and stars</dt><dd>Natural Earth; Yale Bright Star Catalogue. The faintest stars follow the Milky Way but are not catalogued ones.</dd></dl></details>
+  <p class="fine">Founded by Keven Crick. Public station readings are shared by operators who choose to contribute.</p>
+  <p class="fine">Copyright &copy; 2026 Keven Crick, GPL-3.0. <a href="NOTICES.txt" target="_blank">Notices</a>. NASA, NOAA, CelesTrak, SpaceX and SiriusXM do not endorse this page.</p>
+  <p class="credit">ListenToSpace.com · Built by <a href="https://kevencrick.com" target="_blank" rel="me noopener">Keven Crick</a> · <a href="https://x.com/keven_ink" target="_blank" rel="me noopener">@keven_ink</a> · <a href="https://github.com/Keven-Crick/esp32-space-observatory" target="_blank" rel="noopener">GitHub</a></p>
+</dialog>
+
+<p id="nogl">This page needs WebGL2. Please use a current Chrome, Safari, Edge or Firefox.</p>
+<script src="seed.js"></script>
+<script src="satellite.min.js"></script>
+<script src="app.js"></script>
+<script src="station.js"></script>
+</body>
+</html>

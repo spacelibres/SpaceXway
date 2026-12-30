@@ -1,0 +1,97 @@
+ESP32 Space Observatory|ESP32 空间观测站|ESP32 宇宙観測所
+Sky|天空|天空
+Dome|天穹|天球
+Globe|地球|地球
+Overhead|上空卫星|上空の衛星
+Spectrum|频谱|スペクトル
+Receiver|接收机|受信機
+Listen first to |优先接收 |優先受信
+Pause|暂停|一時停止
+Resume|继续|再開
+RECEIVE ONLY|仅接收|受信専用
+DEMO, SYNTHETIC SIGNALS|演示 · 合成信号|デモ・合成信号
+Both only choose what to listen to. A band is released after 10 minutes. Pause finishes the current step, then frees the serial port.|优先频段保持 10 分钟。暂停会在当前步骤完成后释放串口。|優先受信は10分です。一時停止すると現在の処理を終えてシリアルポートを解放します。
+LTE cells on the satellite frequency, |卫星频率上的 LTE 小区 · |衛星周波数の LTE セル ·
+LTE and 5G cells|LTE 与 5G 小区|LTE と 5G のセル
+Satellite radio, 2.33 GHz|卫星广播 · 2.33 GHz|衛星ラジオ 2.33 GHz
+level over the empty band edges|相对空闲带边的电平|帯域端からの相対レベル
+Bluetooth LE advertising|低功耗蓝牙广播|BLE 広告
+counted by maker, addresses are never read out|按厂商统计，不读取地址|メーカー別に集計し、アドレスは読み取りません
+Stations of the network|联网观测站|ネットワーク観測局
+Show on globe|在地球上显示|地球上に表示
+Photo frame / kiosk|相框与全屏展示|フォトフレームと全画面表示
+an old tablet, a photo frame or a small display as a window on this sky|在平板、相框或小屏幕上查看星空|タブレットや小型画面で空を表示
+Layout|布局|レイアウト
+Split|分栏|分割
+Sky dome|天穹|天球
+Radar|雷达|レーダー
+Decodes|解码结果|復号結果
+Colours|颜色|配色
+AMOLED dark|深色|ダーク
+E-ink|电子墨水|電子ペーパー
+Turned by|旋转|回転
+Picture size|图像尺寸|画像サイズ
+New picture every|刷新间隔|更新間隔
+Show|显示|表示
+Bands|频段|周波数帯
+Title|标题|タイトル
+Add-ons|扩展设备|拡張機器
+Close|关闭|閉じる
+Satellite|卫星|衛星
+Up|仰角|仰角
+Toward|方向|方角
+Status|状态|状態
+heard, SIB1|已接收 SIB1|SIB1 受信
+number fits|编号匹配|番号一致
+band heard|检测到载波|搬送波検出
+predicted|预测|予測
+Waiting for orbital elements|等待轨道根数|軌道要素を待機中
+Cell|小区|セル
+Doppler Hz|多普勒 Hz|ドップラー Hz
+Frame|帧号|フレーム
+Craft|航天器|衛星
+Network|网络|ネットワーク
+Age|距今|経過
+Type|类型|種類
+Width|带宽|帯域幅
+Maker number|厂商编号|メーカー番号
+Packets|数据包|パケット
+satellites named|已识别卫星|識別済み衛星
+cells|小区|セル
+now|当前|現在
+State|状态|状態
+Listening to|正在接收|受信中
+Board|设备|ボード
+Chip temperature|芯片温度|チップ温度
+Crystal error|晶振误差|発振器誤差
+Transmit audit|发射审计|送信監査
+Calibration at boot|启动校准|起動時校正
+Reports to a network|联网报告|ネットワーク報告
+Public on ListenToSpace|公开共享|公開共有
+all bands in turn|轮询全部频段|全帯域を巡回
+Station|观测站|観測局
+Grid cell|网格坐标|グリッド
+Cells|小区数|セル数
+Best|最佳|最良
+Seen|最近接收|最終受信
+SIB1 not decoded|未解出 SIB1|SIB1 未復号
+MIB only|仅 MIB|MIB のみ
+sync only|仅同步|同期のみ
+SERVER NOT REACHABLE|无法连接服务器|接続できません
+DEMO|演示|デモ
+RX ONLY|仅接收|受信専用
+PAUSED|已暂停|停止中
+STOPPED|已停止|停止
+Recent decodes|最近解码|最近の復号
+Band activity|频段活动|帯域の状況
+height, side|仰角与方向|仰角と方角
+strength · age|强度与时间|強度と経過
+MHz, last sweep|上次扫描 · MHz|前回の走査 · MHz
+synthetic signals|合成信号|合成信号
+connecting|连接中|接続中
+decoded|已解码|復号済み
+overhead|上空|上空
+tower cells|地面小区|地上セル
+SIB1 decoded|SIB1 已解码|SIB1 復号済み
+MIB decoded|MIB 已解码|MIB 復号済み
+What the frames show now|当前相框预览|現在のプレビュー

@@ -1,0 +1,228 @@
+use listen_globe::{identity, locale, page, public_feed, station};
+use std::sync::LazyLock;
+static ICON: LazyLock<String> = LazyLock::new(identity::default_icon);
+static WORKER: LazyLock<String> = LazyLock::new(identity::worker);
+use std::{
+    io::{Cursor, Read},
+    sync::Arc,
+    thread,
+    time::Duration,
+};
+use tiny_http::{Header, Request, Response, Server};
+
+const JSON: &str = "application/json; charset=utf-8";
+const JS: &str = "text/javascript; charset=utf-8";
+const ADDRESS: &str = "127.0.0.1:8081";
+const RECEIVER: &str = "http://127.0.0.1:8080/api/state";
+const LIMIT: u64 = 2 * 1024 * 1024;
+
+macro_rules! files {
+    ($($name:literal => $mime:expr),* $(,)?) => {
+        fn asset(path:&str)->Option<(&'static str,&'static [u8])> {
+            match path {
+                $(concat!("/",$name)=>Some(($mime,include_bytes!(concat!("../site/",$name)))),)*
+                "/icon.svg"|"/favicon.ico"=>Some(("image/svg+xml",ICON.as_bytes())),
+                "/language.js"=>Some((JS,include_bytes!("../vi/language.js"))),
+                "/sw.js"=>Some((JS,WORKER.as_bytes())),
+                "/style.css"=>Some(("text/css; charset=utf-8",concat!(include_str!("../site/style.css"),"\n",include_str!("../vi/space.css")).as_bytes())),
+                "/manifest.webmanifest"=>Some(("application/manifest+json",include_bytes!("../vi/manifest.webmanifest"))),
+                "/LICENSE"=>Some(("text/plain; charset=utf-8",include_bytes!("../../LICENSE"))),
+                _=>None,
+            }
+        }
+    }
+}
+files!(
+    "app.js"=>JS,"satellite.min.js"=>JS,"seed.js"=>JS,
+    "marble.js"=>JS,"serial.js"=>JS,
+    "NOTICES.txt"=>"text/plain; charset=utf-8",
+
+    "esp32c6-space-observatory-v1.2.0-rx-only-merged.bin"=>"application/octet-stream",
+    "esp32s3-space-observatory-v1.3.0-rx-only-merged.bin"=>"application/octet-stream",
+);
+
+struct Site {
+    lang: String,
+    agent: ureq::Agent,
+    online: bool,
+}
+
+fn send(req: Request, code: u16, kind: &str, data: &[u8]) {
+    let mut res = Response::new(
+        tiny_http::StatusCode(code),
+        vec![],
+        Cursor::new(data),
+        Some(data.len()),
+        None,
+    );
+    for (name, value) in [
+        ("Content-Type", kind),
+        ("Cache-Control", "no-store"),
+        ("X-Content-Type-Options", "nosniff"),
+        ("Referrer-Policy", "no-referrer"),
+        (
+            "Content-Security-Policy",
+            "default-src 'none'; script-src 'self'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' blob: data:; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
+        ),
+    ] {
+        res.add_header(Header::from_bytes(name, value).unwrap());
+    }
+    let _ = req.respond(res);
+}
+
+impl Site {
+    fn read_json(&self, url: &str) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
+        // Construct a fresh GET. Never forward browser headers, credentials or redirects.
+        let res = self
+            .agent
+            .get(url)
+            .set("Accept", "application/json")
+            .call()?;
+        if res.status() != 200 {
+            return Err("unexpected upstream status".into());
+        }
+        let mut data = Vec::new();
+        res.into_reader().take(LIMIT + 1).read_to_end(&mut data)?;
+        if data.len() as u64 > LIMIT {
+            return Err("feed too large".into());
+        }
+        serde_json::from_slice::<serde_json::Value>(&data)?;
+        Ok(data)
+    }
+    fn handle(&self, req: Request) {
+        let header = |name: &'static str| {
+            req.headers()
+                .iter()
+                .find(|h| h.field.equiv(name))
+                .map(|h| h.value.as_str())
+                .unwrap_or("")
+        };
+        let path = req.url().to_owned();
+        if header("Host") != ADDRESS
+            || !matches!(header("Origin"), "" | "http://127.0.0.1:8081")
+            || (path.starts_with("/api/")
+                && !matches!(header("Sec-Fetch-Site"), "" | "same-origin"))
+        {
+            return send(req, 403, JSON, br#"{"error":"origin"}"#);
+        }
+        if !matches!(req.method().as_str(), "GET" | "HEAD") {
+            return send(req, 405, JSON, br#"{"error":"read only"}"#);
+        }
+        let (route, query) = path.split_once('?').unwrap_or((&path, ""));
+        let explicit = query
+            .split('&')
+            .find_map(|field| field.strip_prefix("lang="))
+            .filter(|lang| locale::supported(lang));
+        let lang = explicit.unwrap_or(&self.lang);
+        match route {
+            "/" | "/index.html" => {
+                let mut html = page(lang);
+                if explicit.is_some() {
+                    html = html.replace(
+                        "src=\"station.js\"",
+                        &format!("src=\"station.js?lang={lang}\""),
+                    );
+                }
+                return send(req, 200, "text/html; charset=utf-8", html.as_bytes());
+            }
+            "/station.js" => return send(req, 200, JS, station(lang, self.online).as_bytes()),
+
+            _ => {}
+        }
+        if let Some((kind, data)) = asset(route) {
+            return send(req, 200, kind, data);
+        }
+        let url = if path == "/api/state" {
+            RECEIVER.to_owned()
+        } else if self.online && public_feed(&path) {
+            format!("https://listentospace.com{path}")
+        } else {
+            return send(req, 404, JSON, br#"{"error":"not found"}"#);
+        };
+        match self.read_json(&url) {
+            Ok(data) => send(req, 200, JSON, &data),
+            Err(err) => {
+                eprintln!("Failed to read feed: {err}");
+                send(req, 502, JSON, br#"{"error":"feed unavailable"}"#)
+            }
+        }
+    }
+}
+
+pub fn run() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
+    const USAGE: &str = "obs-listen [--offline] [--lang CODE] [--languages]";
+    let mut args = std::env::args().skip(1);
+    let mut lang = String::from("en");
+    let mut online = true;
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "--lang" => lang = args.next().ok_or(USAGE)?,
+            "--offline" => online = false,
+            "--languages" => {
+                for &(tag, _) in locale::LANGUAGES {
+                    println!("{tag}\t{}", locale::label(tag, "Autonym"));
+                }
+                return Ok(());
+            }
+            "-h" | "--help" => {
+                println!("{USAGE}");
+                return Ok(());
+            }
+            _ => return Err(USAGE.into()),
+        }
+    }
+    if !locale::supported(&lang) {
+        return Err(USAGE.into());
+    }
+    let site = Site {
+        lang: lang.clone(),
+        online,
+        agent: ureq::AgentBuilder::new()
+            .try_proxy_from_env(false)
+            .redirects(0)
+            .timeout(Duration::from_secs(6))
+            .build(),
+    };
+    let server = Arc::new(Server::http(ADDRESS)?);
+    println!(
+        "SpaceXway.com {} http://{ADDRESS}/ ({lang}, online={online})",
+        env!("CARGO_PKG_VERSION")
+    );
+    thread::scope(|pool| {
+        for _ in 0..8 {
+            let s = server.clone();
+            let site = &site;
+            pool.spawn(move || {
+                for req in s.incoming_requests() {
+                    site.handle(req)
+                }
+            });
+        }
+    });
+    Ok(())
+}
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn worker_cache_and_lazy_assets_exist() {
+        let sw = std::str::from_utf8(asset("/sw.js").unwrap().1).unwrap();
+        let raw = sw
+            .split_once("const shell = ")
+            .unwrap()
+            .1
+            .split_once(", cache =")
+            .unwrap()
+            .0;
+        let paths: Vec<&str> = serde_json::from_str(raw).unwrap();
+        assert!(!paths.is_empty());
+        for path in paths.into_iter().chain(["/marble.js", "/serial.js"]) {
+            assert!(
+                matches!(path, "/" | "/index.html" | "/station.js")
+                    || asset(path).is_some_and(|(_, b)| !b.is_empty()),
+                "{path}"
+            );
+        }
+        assert!(asset("/../Cargo.toml").is_none());
+    }
+}

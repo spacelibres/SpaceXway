@@ -1,0 +1,16 @@
+<meta name="description" content="Explore predicted satellite passes and the sky above you. Example receiver parts: about $7.20 before shipping and tax.">	<meta name="description" content="SpaceXway.com · «how»">
+<div id="s-rx" class="key" role="note"><p><b>Predicted sightlines:</b> thin, from your place. Not reception.</p><p id="k-public" hidden><b>Public stations:</b> cyan, from a reporting cell to each Starlink decoded there.</p><p id="k-rx" hidden><b>Received:</b> <span></span></p></div>	<div id="s-rx" class="key" role="note"><p><b>«pred»</b> · «place»</p><p id="k-public" hidden><b>«Public stations»</b> · «reporting cell» → Starlink D2C</p><p id="k-rx" hidden><b>«Received»</b> · <span></span></p></div>
+<p class="fine">Predicted from public orbits, above <span id="s-mask">10</span>&deg;. Counts the <span id="s-pick">53</span> craft tracked here, not every satellite; the <span id="s-d2c">36</span> Direct to Cell Starlinks are a sample, not the full constellation. Sightlines and plain halos show predicted visibility from your chosen place, not radio reception. A green Received ring or a cyan line marks a craft that a receiver somewhere else decoded, wherever that craft is now. Private measured signals appear in Spectrum when you connect your own station.</p>	<p class="fine">«Lowest elevation» <span id="s-mask">10</span>° · «Satellites» <span id="s-pick">53</span> · Starlink D2C <span id="s-d2c">36</span>. «limit»</p>
+<p id="credit" class="hud credit">ListenToSpace.com · Built by <a href="https://kevencrick.com" target="_blank" rel="me noopener">Keven Crick</a> · <a href="https://x.com/keven_ink" target="_blank" rel="me noopener">@keven_ink</a> · <a href="https://github.com/Keven-Crick/esp32-space-observatory" target="_blank" rel="noopener">GitHub</a></p>	<p id="credit" class="hud credit">© 2026 <bdi>SpaceXway.com</bdi> · <a href="#about">«rights»</a></p>
+<p id="nogl">This page needs WebGL2. Please use a current Chrome, Safari, Edge or Firefox.</p>	<p id="nogl">WebGL2 · «error» · Chrome / Safari / Edge / Firefox</p>
+Earth with satellites at their real positions. Drag to turn, scroll or pinch to zoom, click a satellite to follow it.	«Earth» · «Satellites» · «Zoom in» / «Zoom out» · «Follow»
+Recently received satellites on the map	«Received» · «Satellites»
+Founding Receiver: checking measurements	«Founding Receiver» · «wait»
+Station in focus	«Station card»
+&times; Clear	× «Close»
+"My sky"	"«My Sky Cone»"
+"Examples"	"«Or choose a place»"
+The sky seen from below, north up	«My Sky Cone» · «North up»
+Selected object	«View»
+Camera height	«Camera» · «Altitude»
+Whole Earth	«Earth»

@@ -1,0 +1,93 @@
+<dialog id="get" class="wide" aria-labelledby="get-t">
+  <button class="x" data-close="get" aria-label="Close"></button>
+<small>«origin» · ESP32 · GPL-3.0</small><h2 id="get-t" tabindex="-1" autofocus>Get software</h2>
+  <div class="cards"><a class="cardlink" href="https://github.com/Keven-Crick/esp32-space-observatory" target="_blank" rel="noopener"><svg><use href="#i-github"/></svg><span><b>esp32-space-observatory</b><em>GitHub · «guide»</em></span><svg class="go"><use href="#i-out"/></svg></a><a class="cardlink" href="https://github.com/Keven-Crick/esp32-space-observatory/releases/latest" target="_blank" rel="noopener"><svg><use href="#i-down"/></svg><span><b>«firmware»</b><em>«Download» · SHA-256</em></span><svg class="go"><use href="#i-out"/></svg></a></div>
+  <div class="cols">
+    <section>
+      <h3><i>1</i>Flash the board</h3>
+      <div class="boards" id="boards" role="radiogroup" aria-label="«board»"><button role="radio" aria-checked="true" data-i="0"><b>ESP32-C6</b><span>Seeed XIAO · Starlink D2C</span></button><button role="radio" aria-checked="false" data-i="1"><b>ESP32-S3</b><span>USB · 8 MB PSRAM · Bluetooth ✓ · «Satellites» —</span></button></div>
+<button class="solid wide" id="write"><svg><use href="#i-bolt"/></svg>WebSerial · β</button>
+      <div class="meter" id="f-meter" hidden><i></i></div><p id="f-state" class="fine"></p>
+<p class="caution">«flash»</p>
+      <div class="files" id="files"></div>
+      <div class="code"><div class="cap"><div class="tabs" id="os" role="tablist" aria-label="OS"></div><button data-copy="f-cli" aria-label="Copy">Copy</button></div><pre id="f-cli"></pre></div>
+    </section>
+    <section>
+      <h3><i>2</i>Start the receiver</h3>
+      <div class="opt" id="area-row"><span id="area-t">Radio region</span><div class="seg" id="area" role="group" aria-labelledby="area-t"></div></div>
+      <div class="code"><div class="cap"><div class="tabs" id="how" role="tablist" aria-label="«mode»"></div><button data-copy="run-cli" aria-label="Copy">Copy</button></div><pre id="run-cli"></pre></div>
+<div id="go-box"><p class="fine">«Settings» · <code>.env</code> → <code>SERIAL_PORT</code>, <code>LAT</code>, <code>LON</code></p>
+      <div class="code"><div class="cap"><span>Start</span><button data-copy="go-cli" aria-label="Copy">Copy</button></div><pre id="go-cli"></pre></div></div>
+      <p class="fine" id="run-note"></p>
+<h3><i>3</i>Connect</h3>
+<p class="fine"><a href="http://127.0.0.1:8080/" target="_blank" rel="noopener">http://127.0.0.1:8080/</a></p>
+<button class="ghost wide" id="get-pair"><svg><use href="#i-link"/></svg>Connect your own receiver</button>
+    </section>
+  </div>
+  <div class="cols foot">
+    <section>
+<h3 class="plain">«cost»</h3>
+<p class="fine">2026-12-26 · XIAO ESP32-C6 US$5.20 + «ant» ≈ US$2.00 ≈ US$7.20</p>
+    </section>
+    <section>
+<h3 class="plain">«hw»</h3>
+<p class="fine">RTL-SDR &lt; 1.77 GHz · Flipper Zero 403 / 436 MHz · <a href="https://github.com/Keven-Crick/esp32-space-observatory/blob/main/docs/OPTIONAL_HARDWARE.md" target="_blank" rel="noopener">«guide»</a></p>
+    </section>
+  </div>
+</dialog>
+
+<dialog id="individual" class="about" aria-labelledby="individual-title">
+  <button class="x" data-close="individual" aria-label="Close"></button>
+<small>SpaceXway.com · «Network»</small><h2 id="individual-title" tabindex="-1" autofocus>Public station readings</h2>
+<p>«public»</p>
+  <div class="views"><p id="individual-status" class="state" role="status">«wait»</p><div class="seg" id="individual-view" role="group" aria-label="«View»" hidden><button type="button" data-v="cards" aria-pressed="true">Cards</button><button type="button" data-v="compare" aria-pressed="false">Compare</button></div></div>
+  <section id="individual-copass" class="copass" aria-labelledby="copass-title" hidden>
+<h3 id="copass-title">«joint»</h3>
+    <ul id="copass-list"></ul>
+<p class="fine">«Satellites» × «Public stations» · «window» 10 min</p>
+  </section>
+  <div id="individual-list" class="stations"></div>
+<p class="fine" id="compare-key" hidden>UTC ↓ · «Compare» ↕ · SNR (dB)</p>
+  <div class="row pager"><button class="ghost" id="individual-newest" hidden>Newest stations</button><button class="ghost" id="individual-more" hidden>More stations</button></div>
+<p class="fine" id="individual-key">«window» 10 min · «until» +15 min</p>
+<a class="cardlink more" href="#privacy"><span><b>«share»</b><em>«Your data, your observatory»</em></span><svg class="go"><use href="#i-out"/></svg></a>
+</dialog>
+
+<dialog id="join" class="about" aria-labelledby="join-title">
+  <button class="x" data-close="join" aria-label="Close"></button>
+<small>SpaceXway.com · «private»</small><h2 id="join-title" tabindex="-1" autofocus>Join the ListenToSpace network</h2>
+<p>«local»</p><p>«public»</p><p class="caution">«risk»</p>
+<h3>«origin» · ESP32-C6 ≥ v1.5.0</h3>
+      <div class="code"><div class="cap"><span>Start sharing</span><button data-copy="join-cli" aria-label="Copy">Copy</button></div><pre id="join-cli">python3 observatory/server.py --share-listentospace-public</pre></div>
+<a class="cardlink more" href="#privacy"><span><b>«share»</b><em>«Your data, your observatory»</em></span><svg class="go"><use href="#i-out"/></svg></a>
+<section class="leave"><h3>Withdraw</h3><p>«stop»</p>
+    <div class="code"><div class="cap"><span>Withdraw</span><button data-copy="leave-cli" aria-label="Copy">Copy</button></div><pre id="leave-cli">python3 observatory/server.py --withdraw-listentospace-public</pre></div>
+</section>
+</dialog>
+
+<dialog id="privacy" class="about" aria-labelledby="privacy-title">
+  <button class="x" data-close="privacy" aria-label="Close"></button>
+<small>SpaceXway.com · «Your data, your observatory»</small><h2 id="privacy-title" tabindex="-1" autofocus>«share»</h2>
+<p>«local»</p>
+<div class="ledger sides">
+<section><h3>«private»</h3>
+<ul><li>«place» · LAT / LON</li><li>«Azimuth» · «Elevation» · «dop»</li><li>SFN · ECI · PCI · TAC</li><li>SSID · BSSID · MAC</li></ul></section>
+<section class="out"><h3>«Public stations»</h3>
+<p>«public»</p><p><code>--share-listentospace-public</code></p>
+<p>+ <code>--share-coarse-grid</code> → 2° × 1°</p></section></div>
+<p class="caution">«risk»</p>
+  <p class="fine"><a href="https://github.com/Keven-Crick/esp32-space-observatory/blob/main/observatory/member_sender.py" target="_blank" rel="noopener">member_sender.py</a>. <a href="https://github.com/Keven-Crick/esp32-space-observatory/blob/main/docs/JOIN_LISTENTOSPACE.md" target="_blank" rel="noopener">«guide»</a> · <a href="#join">«Join»</a></p>
+</dialog>
+
+<dialog id="founding" class="about" aria-labelledby="founding-title">
+  <button class="x" data-close="founding" aria-label="Close"></button>
+<small>«Founding Receiver» · Keven Crick</small><h2 id="founding-title" tabindex="-1" autofocus>Watch live readings from Keven Crick’s receiver</h2>
+<p>«scope»</p>
+<p id="founding-status" class="fine" role="status">«wait»</p>
+  <dl class="facts" id="founding-bands"></dl>
+  <section id="decoded-section" aria-labelledby="decoded-heading">
+<h3 id="decoded-heading">«decoded» · SIB1</h3><p class="fine">«explain»</p>
+<p class="fine" id="decoded-status">«wait»</p>
+    <div class="chips" id="decoded-list"></div>
+  </section>
+</dialog>

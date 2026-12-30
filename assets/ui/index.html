@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="Observatory">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon.png">
+<title>ESP32 Space Observatory</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+<script src="three.min.js" defer></script><script src="sky3d.js" defer></script><script src="app.js" defer></script>
+</head>
+<body>
+<header class="bar">
+  <h1>ESP32 Space Observatory</h1><span class="tag" id="mode">…</span><span class="tag rx" id="rx" title="The firmware has no command that transmits. The receiver checks the transmit counters during scans and checks the blocked count at the end of each completed timed capture.">RECEIVE ONLY</span>
+  <div class="figs" id="figs" role="status"></div><time id="clock"></time>
+</header>
+<p class="notice" id="notice" hidden></p>
+<main>
+  <section class="sky" id="p-sky"><header><h2>Sky</h2><span class="cap" id="sky-cap"></span>
+    <div class="seg" id="sky-mode" role="group" aria-label="View"><button data-v="dome" aria-pressed="true">Dome</button><button data-v="globe" aria-pressed="false">Globe</button></div>
+    <div class="seg" id="sky-zoom" role="group" aria-label="Zoom to"><button data-v="leo">LEO</button><button data-v="meo">MEO</button><button data-v="geo">GEO</button></div></header>
+    <div id="sky3d"></div></section>
+  <section class="list" id="p-up"><header><h2>Overhead</h2><span class="cap" id="up-cap"></span></header><div class="scroll"><table id="t-up"></table></div></section>
+  <section class="spec" id="p-spec"><header><h2>Spectrum</h2><span class="cap" id="spec-cap"></span><div class="seg" id="spec-band" role="group" aria-label="Band"></div></header>
+    <canvas id="spectrum" aria-label="Level over frequency, with the antenna and, if the board has a switch, with the antenna switched off"></canvas><canvas id="fall" aria-label="Waterfall, newest sweep on top"></canvas>
+    <p class="key"><i class="em"></i>antenna <i class="pk"></i>highest look <i class="ct"></i><span id="ctl-key">control: antenna switch released</span> <span id="spec-note"></span></p></section>
+  <section class="ctl" id="p-ctl"><header><h2>Receiver</h2></header><dl id="facts"></dl>
+    <form id="orders"><label>Listen first to <select id="focus"></select></label><button type="button" id="pause" aria-pressed="false">Pause</button></form><p class="cap">Both only choose what to listen to. A band is released after 10 minutes. Pause finishes the current step, then frees the serial port.</p></section>
+  <section class="det" id="p-det"><header><h2>LTE cells on the satellite frequency, <span id="sat-mhz">1992.5</span> MHz</h2><span class="cap" id="det-cap"></span></header><div class="scroll"><table id="t-det"></table></div></section>
+  <section class="cells" id="p-cell"><header><h2>LTE and 5G cells</h2><span class="cap" id="cell-cap"></span></header><div class="scroll"><table id="t-cell"></table></div></section>
+  <section class="sx" id="p-sx"><header><h2>Satellite radio, 2.33 GHz</h2><span class="cap">level over the empty band edges</span></header><div id="sx"></div></section>
+  <section class="ble" id="p-ble"><header><h2>Bluetooth LE advertising</h2><span class="cap">counted by maker, addresses are never read out</span></header><div class="scroll"><table id="t-ble"></table></div></section>
+  <section class="net" id="p-net"><header><h2>Stations of the network</h2><span class="cap" id="net-cap"></span><button type="button" id="net-show">Show on globe</button></header><div class="scroll"><table id="t-net"></table></div></section>
+  <section class="frame" id="p-frame"><details id="frame"><summary><h2>Photo frame / kiosk</h2><span class="cap">an old tablet, a photo frame or a small display as a window on this sky</span></summary>
+    <div class="look"><a id="fr-open" href="kiosk" target="_blank" rel="noopener"><img id="fr-img" alt="What the frames show now" width="800" height="480"></a>
+      <form id="fr-form"><p class="cap">Every connected frame and kiosk screen follows these settings.</p>
+        <div class="opt"><span>Layout</span><div class="seg" data-k="view" role="group" aria-label="Layout"><button type="button" data-v="split">Split</button><button type="button" data-v="sky">Sky dome</button><button type="button" data-v="radar">Radar</button><button type="button" data-v="decodes">Decodes</button></div></div>
+        <div class="opt"><span>Colours</span><div class="seg" data-k="palette" role="group" aria-label="Colours"><button type="button" data-v="dark">AMOLED dark</button><button type="button" data-v="eink">E-ink</button></div></div>
+        <div class="opt"><span>Turned by</span><div class="seg" data-k="rotate" role="group" aria-label="Turned by"><button type="button" data-v="0">0°</button><button type="button" data-v="90">90°</button><button type="button" data-v="180">180°</button><button type="button" data-v="270">270°</button></div></div>
+        <div class="opt"><span>Picture size</span><div class="seg" data-k="preset" role="group" aria-label="Picture size"><button type="button" data-v="800x480">800×480</button><button type="button" data-v="480x320">480×320</button><button type="button" data-v="1024x600">1024×600</button><button type="button" data-v="1280x800">1280×800</button></div></div>
+        <div class="opt"><label for="fr-pace">New picture every</label><input type="range" id="fr-pace" min="5" max="300" step="5"><output id="fr-pace-o" for="fr-pace"></output></div>
+        <div class="opt"><span>Show</span><div class="seg" role="group" aria-label="Show"><button type="button" data-k="show_decodes">Decodes</button><button type="button" data-k="show_bands">Bands</button></div></div>
+        <div class="opt"><label for="fr-title">Title</label><input type="text" id="fr-title" maxlength="32" pattern="[A-Za-z0-9 .,:+#\(\)\/_\-]*" placeholder="ESP32 Space Observatory" autocomplete="off" title="plain letters, figures, spaces and . , : + # ( ) / _ -"></div>
+        <p class="cap" id="fr-note" role="status"></p></form>
+      <ul id="fr-urls"></ul></div></details></section>
+  <section class="add" id="p-add" hidden><header><h2>Add-ons</h2><span class="cap">optional external hardware</span></header><div class="scroll"><table id="t-add"></table></div></section>
+</main>
+<dialog id="detail"><form method="dialog"><button aria-label="Close">Close</button></form><h2></h2><pre></pre></dialog>
+<footer>Copyright © 2026 Keven Crick, GPL-3.0. The raw I/Q path is ESP-SDR by Florian Euchner / ESPARGOS.</footer>
+</body>
+</html>

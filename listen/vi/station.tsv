@@ -1,0 +1,251 @@
+'under 1m'	'< 1 min'
+'Find a satellite ( / )'	'«Find a satellite» ( / )'
+'Selected'	'«Copy»'
+'Copied'	'«copied»'
+'The command is selected, copy it now'	'«Copy»'
+'No craft of that name is shown here'	'«No results»'
+ and ${who.length - 1} more	 +${who.length - 1}
+' and '	' · '
+also ${by.length > 2	«also» · ${by.length > 2
+${by.length} more	+${by.length}
+${s.name} reporting cell	${s.name} «reporting cell»
+${all.length} public stations	${all.length} «Public stations»
+Station ${	«station» ${
+${q.dwells} scans	${q.dwells} «scan»
+${q.detections} detections	${q.detections} «hit»
+Starlink${n > 1 ? 's' : ''} decoded	Starlink · «decoded»
+'No satellite named'	'«empty»'
+Founding Receiver, ${heardAgo(s).slice(7)}	«Founding Receiver» · ${heardAgo(s)}
+and ${by.who}	+ ${by.who}
+Median ${s.value} per look	«median» ${s.value}
+${n} in view	${n} «Satellites»
+!Decoded by ${by.who}	!«Decoded by» ${by.who}
+Predicted sightline, 	«pred» ·
+Overhead in 	«pass» +
+'Below your horizon'	'«below»'
+'No pass in 12h'	'12 h · «none»'
+over ${geoText	«over» ${geoText
+'This browser has no location service. Type your grid or click the map.'	'«place» · «error» · «Click any spot on Earth»'
+'Location is blocked for this page. Type your grid or click the map instead.'	'«place» · «error» · «Click any spot on Earth»'
+'No position from the browser. Type your grid or click the map instead.'	'«place» · «error» · «Click any spot on Earth»'
+'Your location'	'«place»'
+'A grid has two letters A to R and two digits, for example FM18.'	'«grid»'
+'Now click your place'	'«Click any spot on Earth»'
+'overhead right now'	'«overhead now»'
+'overhead at that time'	'«pred» · «Satellites»'
+Next rises in 	«pass» +
+'No more in 12 h'	'12 h · «none»'
+'Working out passes\u2026'	'«wait»'
+None of the ${d2c.length} tracked Direct to Cell Starlinks is above ${S.mask}\u00B0 here ${live ? 'now' : 'at that time'}. 	Starlink D2C · 0/${d2c.length} ≥ ${S.mask}° ·
+Next: ${soon.s.name} in ${short(soon.rise - now)}, up to 	«pass» · ${soon.s.name} +${short(soon.rise - now)} · ↑
+'No tracked pass in the next 12 hours.'	'12 h · «none»'
+'Working out the next pass\u2026'	'«wait»'
+Nothing above ${S.mask}\u00B0 at this moment	«none» ≥ ${S.mask}°
+and ${up.length - cap + 1} more	+${up.length - cap + 1}
+max ${round(p.top	↑ ${round(p.top
+'None in the next 12 hours'	'12 h · «none»'
+'Your browser location. It stays in this tab.'	'«Your location stays in this tab.»'
+'Virtual view from a place you picked.'	'«pred» · «place»'
+'Published aggregate of at least five contributors'	'«Network areas» · ≥ 5 «station»'
+'Centre'	'«center»'
+'Cell size'	'«cell»'
+'Detections per look'	'«hit» / «scan»'
+Satellites above 	«Satellites» ≥
+'Only aggregated cells with at least five contributors in a closed hour are shown.'	'«Network areas» · ≥ 5 «station» / 1 h UTC · «cell» 2° × 1°'
+'Height'	'«Altitude»'
+'Over'	'«over»'
+'Period'	'«period»'
+'Inclination'	'«incl»'
+'Reference downlink'	'«link»'
+'Elements'	'«elements»'
+${age < 48 ? round(age) + ' h' : round(age / 24) + ' days'} old	Δt ${age < 48 ? round(age) + ' h' : round(age / 24) + ' d'}
+', stale'	' · «stale»'
+'In the window'	'«window»'
+From ${L.site.grid}	«place» · ${L.site.grid}
+\u00B0 up, 	° ↑
+'below horizon'	'«below»'
+'Doppler'	'«dop»'
+'Next pass'	'«pass»'
+'always up'	'↑ ∞'
+'none in 12 h'	'12 h · «none»'
+now, ${mmss(p.set - now)} left	↓ −${mmss(p.set - now)}
+in ${short(p.rise - now)}, 	+${short(p.rise - now)} ·
+'Transmits at 7812 MHz, far above what an ESP32 can tune to.'	'7812 MHz · ESP32 ×'
+'A public station decoded it in that window. Where it is now is predicted from public orbits.'	'«explain»'
+'Predicted from orbital elements. A position is not a reception.'	'«pred» · SGP4 · «limit»'
+Doppler, ${p.rise <= now ? 'this' : 'next'} pass, 	«dop» · ${p.rise <= now ? '«window»' : '«pass»'} ·
+'Doppler, five minutes around now'	'«dop» ±5 min'
+, ${short(c.off)} ahead	 +${short(c.off)}
+'preview'	'«preview»'
+'time lapse'	'«Speed of time»'
+'Show a gentle 15\u00D7 preview'	'«preview» 15×'
+'Back to real time'	'«Back to now»'
+'Meteor-M, 137 MHz, needs an RTL-SDR'	'Meteor-M · 137 MHz · RTL-SDR'
+'UHF CubeSats, 435 to 438 MHz, needs an RTL-SDR'	'UHF CubeSat · 435–438 MHz · RTL-SDR'
+'Starlink Direct to Cell on 1992.5 MHz, satellite radio on 2.33 GHz, LTE and 5G towers.'	'Starlink D2C 1992.5 MHz · SiriusXM 2.33 GHz · LTE / 5G'
+'LTE and 5G towers in Bands 1, 3 and 7. A Direct to Cell frequency is not confirmed here: set SAT_FREQ_MHZ and report what you find.'	'LTE / 5G B1, B3, B7 · D2C ?'
+'LTE and 5G in Bands 1, 3, 40 and 41. A Direct to Cell signal was reported on 2112.55 MHz in Japan, not confirmed by us.'	'LTE / 5G B1, B3, B40, B41 · JP D2C 2112.55 MHz ?'
+'LTE and 5G towers in Bands 1, 3 and 7.'	'LTE / 5G B1, B3, B7'
+'Starlink Direct to Cell on Band 7, 2622.5 MHz, then 2627.5 MHz. Nobody has reported a satellite there with this project yet. Ground towers in New South Wales, Victoria and Queensland share these channels. Needs v1.6.0 or newer.'	'Starlink D2C B7 · 2622.5 / 2627.5 MHz ? · ≥ v1.6.0 · LTE NSW / VIC / QLD'
+LTE and 5G towers, 	LTE / 5G ·
+LTE and 5G Band 	LTE / 5G B
+LTE Band 	LTE B
+Band 40, 	B40 ·
+Band 41, 	B41 ·
+ to 2	–2
+1805 to 1880	1805–1880
+'Experimental, not verified on the air:'	'β · «Simulated»'
+${top.name} at 	${top.name} ·
+none tracked above ${S.mask}\u00B0 at ${L.site.grid} now	«none» ≥ ${S.mask}° · ${L.site.grid}
+'From your own connected station'	'«Connect your own receiver»'
+'Generated in this page, not received'	'«Simulated»'
+${state.mode}, from ${b.f0_mhz} MHz in steps of ${b.step_mhz} MHz, floor ${b.floor_db} dB. Now shown in the spectrum below.	«Spectrum» · ${state.mode === 'live' ? '«Measured»' : '«Simulated»'} · ${b.f0_mhz} MHz · Δf ${b.step_mhz} MHz · ${b.floor_db} dB
+'The flash tool did not load'	'WebSerial · «error»'
+Download for 	«Download» ·
+'Without a board'	'«without»'
+'With a board'	'«with»'
+'Full guide'	'«guide»'
+'Python 3.11 or newer, nothing else. All signals are synthetic. '	'Python ≥ 3.11 · «Simulated» · '
+'The live receiver runs on Linux, a Raspberry Pi or macOS; on Windows use WSL. '	'Linux / Raspberry Pi / macOS / Windows (WSL) · '
+'Needs gcc from Homebrew: brew install gcc. Its version goes into CC=gcc-16. '	'brew install gcc · CC=gcc-16 · '
+'Needs gcc, make and python3-venv. '	'gcc · make · python3-venv · '
+'This browser has no WebSerial. Use Chrome or Edge on a computer, or the command below.'	'WebSerial · «error» · Chrome / Edge'
+'Loading the image'	'«firmware» · «wait»'
+'The image is damaged. Nothing was written.'	'«firmware» · SHA-256 × · «Flash the board» ×'
+'Talking to the board'	'«board» · «wait»'
+This is an ${l.chip.CHIP_NAME}, not an ${want}. Nothing was written.	«board» · ${l.chip.CHIP_NAME} ≠ ${want} · «Flash the board» ×
+'Done. Unplug the board and plug it in again.'	'«ready» · «reset»'
+'No port chosen'	'USB · «none»'
+'Your place'	'«place»'
+Founding Receiver: ${detail}	«Founding Receiver» · ${detail}
+Founding Receiver · ${detail}	«Founding Receiver» · ${detail}
+'recent'	'«new»'
+'stale'	'«stale»'
+ measurements at 	 ·
+'Recent measurement'	'«new»'
+'Stale measurement'	'«stale»'
+'no recent measurements'	'«empty»'
+'Receiver feed unavailable or offline · no recent measurements.'	'«Founding Receiver» · «error» · «empty»'
+in the last ${clamp	≤ ${clamp
+'Choose a place to see if it is above you'	'«Choose a place»'
+Predicted ${round	«pred» ${round
+ of your place	 · «place»
+Below your ${S.mask}\u00B0 cutoff	«Elevation» < ${S.mask}°
+'Received \u00B7 SIB1 decoded by Founding Receiver'	'«Received» · SIB1 · «Founding Receiver»'
+'Decoded'	'«decoded»'
+'Also decoded by'	'«also»'
+'Shown until'	'«until»'
+'From your place'	'«place»'
+'choose a place'	'«Choose a place»'
+'Now over'	'«over»'
+'System'	'«system»'
+'Starlink Direct to Cell'	'Starlink D2C'
+'Orbit'	'«orbit»'
+'The Founding Receiver decoded this craft; its coordinates are not published. Position, elevation and any line from your place are predicted from public orbits, and do not mean you received it.'	'«explain»'
+'Received recently by the Founding Receiver. View a craft on the live globe.'	'«Founding Receiver» · «new» · «globe»'
+'No recent catalog-matched decodes to show.'	'«empty»'
+'Received badges are hidden during time preview. Return to 1× real time to see recent evidence.'	'«preview» · «Back to now» → 1×'
+${q.orbit.name} · Received	${q.orbit.name} · «Received»
+Line: predicted from your place, 	«pred» · «place» ·
+'Received by Founding Receiver'	'«Received» · «Founding Receiver»'
+, received: decoded by the Founding Receiver 	 · «Decoded by» «Founding Receiver»
+. Show details	 · «globe»
+decoded by the Founding Receiver, not by you. ${n ? 	«Founding Receiver» · «pred» · ${n ?
+ above ${S.mask}\u00B0 here now, with a predicted green line.	 ≥ ${S.mask}°
+None is above ${S.mask}\u00B0 here now.	0 ≥ ${S.mask}°
+Show ${c.name} on the globe	«globe» · ${c.name}
+', show on the globe'	' · «globe»'
+Show ${q.grid} on the globe. A coarse reporting cell, 2\u00B0 \u00D7 1\u00B0, not a receiver position	«globe» · «reporting cell» ${q.grid} · 2° × 1°
+'A station that shows no cell'	'«cell» · «private»'
+' reporting cell, show on the globe'	' «reporting cell» · «globe»'
+', a station without a cell'	' · «cell» «private»'
+${all.length} stations	${all.length} «Public stations»
+} scans \u00B7 	} «scan» ·
+} detections \u00B7 	} «hit» ·
+${plural(craft.size, 'satellite')} decoded	${craft.size} «decoded»
+'no satellite named'	'«empty»'
+'External antenna'	'«ant» · «external»'
+'Ceramic antenna'	'«ant» · «ceramic»'
+'Reflector'	'«reflect»'
+'Antenna signal-strength indicator (whole dB excess in nearby cellular bands), not a calibrated antenna gain or binary connection check'	'«ant» · LTE ΔdB · «scope»'
+'Reception'	'«signal»'
+24 h to 	24 h →
+'Median signal to noise of decoded satellites, distance taken out, by elevation seen from the middle of the reporting cell. \u2014 stands for fewer than 12 decodes'	'«median» · SNR (dB) · «Elevation»'
+The same above 45\u00B0 in each 4-hour block from 	≥ 45° · 4 h ·
+'Decoded satellite broadcasts (SIB1) per scan'	'SIB1 / «scan»'
+SIB1/dwell	SIB1/«scan»
+ dB ant	 dB · «ant»
+'Clock cal'	'«clock» ✓'
+'Clock uncal'	'«clock» ×'
+'Crystal error measured on a cell tower or set by the operator'	'«clock» · «cal»'
+'Crystal error not measured yet'	'«clock» · «uncal»'
+Floor ${r.floor_deg}	«Lowest elevation» ${r.floor_deg}
+'Horizon floor: the lowest band with enough decodes begins here'	'«Lowest elevation»'
+'Station '	'«station» '
+Ten-minute window that ended 	«window» · 10 min →
+'scans'	'«scan»'
+q.detections, 'detections'	q.detections, '«hit»'
+'No satellite named right now'	'«empty»'
+'next one overdue, '	'«stale» · '
+expires in 	«until» +
+'Station'	'«station»'
+'The random label of a station'	'«station» ID'
+'Cell'	'«cell»'
+'The coarse reporting cell, 2\u00B0 \u00D7 1\u00B0'	'«reporting cell» · 2° × 1°'
+'HW'	'«hw»'
+'Hardware'	'«hw»'
+'Scans'	'«scan»'
+'Scans in the ten-minute window, rounded'	'«scan» ≈ / 10 min'
+'Det.'	'«hit»'
+'Detections in the ten-minute window, rounded'	'«hit» ≈ / 10 min'
+Median signal to noise of decoded satellites at ${b} elevation, distance taken out	«median» · SNR · «Elevation» ${b}
+'Ant dB'	'«ant» dB'
+'Floor\u00B0'	'«Horizon» °'
+'Clock'	'«clock»'
+'Whether the crystal error is known, measured on a cell tower or set by the operator'	'«clock» · «cal» ?'
+'Satellites named in the ten-minute window'	'«Satellites» · 10 min'
+'not shared'	'«private»'
+'Fewer than 12 decodes'	'«decoded» < 12'
+'Not measured'	'«empty»'
+'Needs a shared cell'	'«cell» · «private»'
+'1st 4h block pending'	'«wait» · 4 h'
+'Needs v1.6.0 or newer'	'≥ v1.6.0'
+'Not loaded'	'«error»'
+'Loading\u2026'	'«wait»'
+'Public stations side by side. A press on a column head sorts by it'	'«Compare stations» · ↕'
+'Comparison of stations, scrolls sideways'	'«Compare stations» · ↔'
+'Share your station'	'«Join»'
+'The station list did not load'	'«Public stations» · «error»'
+'No public station is reporting right now'	'«Public stations» · «empty»'
+'This page asks again every 30 seconds.'	'↻ 30 s'
+'A station appears after its first complete ten-minute window, and leaves 15 minutes after its last one.'	'«window» 10 min · «until» +15 min'
+Reception metrics appear after the first complete 4-hour UTC block	«signal» · 4 h UTC
+' (v1.6.0 or newer)'	' (≥ v1.6.0)'
+and ${all.length - 8} more	+${all.length - 8}
+and ${both.length - 6} more spacecraft	+${both.length - 6} «Satellites»
+'Public station readings are temporarily unavailable.'	'«Public station readings» · «error»'
+'No recent public station readings.'	'«Public station readings» · «empty»'
+ was decoded by ${both[0].all.length} of them.	 · «Decoded by» ${both[0].all.length} «Public stations»
+'Public stations are shown on ListenToSpace.com.'	'«Public stations» · ListenToSpace.com'
+'Checking for public stations…'	'«wait»'
+NOAA SWPC: planetary Kp	NOAA SWPC · Kp
+, solar flux 	 · F10.7
+', bundled values'	' · «stale»'
+${L.sats.length} craft, ${L.source}, newest 	${L.sats.length} · ${L.source === 'bundled' ? 'TLE' : 'CelesTrak'} ·
+ Direct to Cell Starlinks, 	 Starlink D2C ·
+} others	} «Satellites»
+'Coarse areas with reports from at least five opt-in contributors in the latest closed UTC hour. These are reporting areas, not reception ranges.'	'«Network areas» · ≥ 5 «station» / 1 h UTC'
+'No anonymous network areas have been published. Founding Receiver measurements are separate and carry no coordinates.'	'«Network areas» · «empty»'
+' A cyan beacon marks the coarse cell that a public station reports, not its place. Its lines lead to the Starlinks decoded there in the last ten-minute window.'	' · «reporting cell» 2° × 1° · Starlink D2C · 10 min'
+${rows.length} ${rows.length === 1 ? 'station' : 'stations'} ${individualCursor || individualPage ? 'on this page ' : ''}reported in the last 15 minutes.	«Public stations» · ${rows.length} / 15 min
+const LAYERS =	L.GROUPS.stations.tag = '«space»'; L.GROUPS.weather.tag = '«weather»'; L.GROUPS.geo.tag = '«geo»'; L.GROUPS.starlink.tag = 'Starlink D2C'; const LAYERS =
+dialog a[href^="#"]	dialog a[href^="#"], #credit a[href="#about"]
+${m}m`	${m} min`
+${m % 60}m`	${m % 60} min`
+Intl.DateTimeFormat('en-GB'	Intl.DateTimeFormat(document.documentElement.lang
+Intl.DateTimeFormat('en-US'	Intl.DateTimeFormat(document.documentElement.lang
+const marks = new Map()	const sxPlaces = «@places», sxCity = new Map(SEED.places.map((p, i) => [p, sxPlaces[i] || p[0]])), sxExample = (grid, name) => sxPlaces[({FM18:1128, JO62:50, PM95:0, QF56:21})[grid]] || name; const marks = new Map()
+'city', c[0],	'city', sxCity.get(c),
+const b = el('button', name); b.onclick = () => { const c = L.cellOf(g);	const b = el('button', sxExample(g, name)); b.onclick = () => { const c = L.cellOf(g);
+set($('s-name'), s.name ||	set($('s-name'), (s.how === 'example' ? sxExample(s.grid, s.name) : s.name) ||
+name.title = q.label;	name.title = '«station» ' + q.id;

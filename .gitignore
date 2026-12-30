@@ -1,0 +1,7 @@
+/target/
+/dist/
+/formal/.lake/
+/formal/lake-manifest.json
+/.env
+/*.bin
+/data/

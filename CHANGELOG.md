@@ -1,0 +1,61 @@
+# Changelog
+
+## Rust 0.0.9 · 2026-12-31
+
+- EN · Localize the globe, receiver, station comparisons, setup, privacy and SpaceXway questions and credits in 23 languages. Keep upstream licences separate.
+- 中文 · 为 23 种语言补齐地球、接收机、站点对比、安装与隐私提示，以 SpaceXway 的口吻重写问答并分列版权和上游许可。
+- 日本語 · 地球画面、受信機、局の比較、設定、プライバシーと SpaceXway の質問・回答を23言語に対応し、原作と改変の権利表示を分けました。
+
+## Rust 0.0.8 · 2026-12-30
+
+- EN · Add 23 local UI catalogues, a language selector, Arabic RTL layout and native/WASM coverage for all languages.
+- 中文 · 新增 23 种本地界面语言、语言选择器、阿拉伯语从右向左布局及全语言原生与 WASM 验证。
+- 日本語 · 23 言語の UI 辞書、言語選択、アラビア語の右から左への表示、全言語のネイティブと WASM テストを追加。
+
+## Rust 0.0.7 · 2026-12-30
+
+- EN · Brand the local globe as SpaceXway.com and add six persistent spacelibre VI themes for the interface, orbit paths, spectrum and icon.
+- 中文 · 本地地球仪更名为 SpaceXway.com，新增六套可记忆的 spacelibre VI 配色，联动界面、轨迹、频谱与图标。
+- 日本語 · 地球儀を SpaceXway.com に変更。画面、軌道、スペクトル、アイコンに連動する 6 種類の spacelibre VI テーマと自動保存を追加。
+
+## Rust 0.0.6 · 2026-12-30
+
+- EN · Add the GPL Listen to Space globe with a Rust loopback service, read-only feeds, local receiver pairing and an offline mode.
+- 中文 · 新增 GPL 版 Listen to Space 地球仪与 Rust 本地服务，支持只读公开数据、接收机连接和离线模式。
+- 日本語 · GPL 版 Listen to Space 地球儀と Rust ローカルサービスを追加。公開データの読み取り、受信機への接続とオフライン表示に対応。
+
+## Rust 0.0.5 · 2026-12-30
+
+- EN · Verify source packages against the Git tree using LF, localize kiosk labels and tighten native/WASM comparisons.
+- 中文 · 统一 LF 换行并按 Git 树校验独立源码包，补全全屏页标签，收紧 WASM 数值对照。
+- 日本語 · LF に統一し Git ツリーで配布物を照合。全画面表示の翻訳と WASM 比較を改善。
+
+## Rust 0.0.4 · 2026-12-30
+
+- EN · Isolate the Rust workspace with its own assets, fixtures and proofs. Decode 5G PBCH, DCI and SIB1. Render PNG and BMP frames.
+- 中文 · 独立 Rust 工作区与资源、测试数据、证明。增加 5G PBCH、DCI 和 SIB1 解码以及 PNG、BMP 相框输出。
+- 日本語 · Rust と原版を分離し、素材とテストデータ、証明を同梱。5G PBCH・DCI・SIB1 復号と PNG・BMP 出力を追加。
+
+## Rust 0.0.3 · 2026-12-30
+
+- EN · Add RX-only USB captures, clock normalization, SIB1 timing, proof checks and JSON/CSV survey exports.
+- 中文 · 增加仅接收串口采集、时钟归一化、SIB1 定时、形式化检查及 JSON 与 CSV 导出。
+- 日本語 · 受信専用 USB 収録、時刻補正、SIB1 の同期、形式検証と JSON・CSV 出力を追加。
+
+## Rust 0.0.2 · 2026-12-30
+
+- EN · Add terrestrial LTE, shared native and WebAssembly interfaces, synthetic replay, orbit projection, localized dashboard and CLI.
+- 中文 · 增加地面 LTE、原生与 WebAssembly 共用接口、合成回放、轨道投影、多语言仪表盘和命令行。
+- 日本語 · 地上 LTE、ネイティブと WebAssembly の共通 API、模擬再生、軌道計算、多言語画面と CLI を追加。
+
+## Rust 0.0.1 · 2026-12-30
+
+- EN · Port cell readers, BLE advertising, 5G sync, SDARS measurements and D2C LTE decoding with sample and negative tests.
+- 中文 · 移植小区消息、蓝牙广播、5G 同步、卫星广播测量及 D2C LTE 解码，增加样本和反例测试。
+- 日本語 · セル情報、BLE、5G 同期、衛星ラジオ測定と D2C LTE の復号を移植し、標本と陰性対照を追加。
+
+## Rust 0.0.0 · 2026-12-30
+
+- EN · Start the Rust workspace at reference a446286. Pin Lean and mathlib4.
+- 中文 · 以 a446286 为对照建立 Rust 工作区，锁定 Lean 和 mathlib4。
+- 日本語 · a446286 を基準に Rust ワークスペースを作成。Lean と mathlib4 を固定。

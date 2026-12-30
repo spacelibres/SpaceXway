@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.bin -text
+*.wasm -text
+assets/ui/three.min.js -whitespace
+listen/site/** -text -whitespace

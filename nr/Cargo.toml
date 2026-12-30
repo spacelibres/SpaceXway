@@ -1,0 +1,11 @@
+[package]
+name = "obs-nr"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+obs-core = { path = "../core" }
+num-complex.workspace = true
+rustfft.workspace = true
+serde_json.workspace = true
