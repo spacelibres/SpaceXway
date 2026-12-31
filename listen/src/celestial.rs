@@ -10,6 +10,36 @@ pub fn faint_catalogue() -> Vec<u8> {
 }
 
 const GAIA: &[u8] = include_bytes!("../sky/dr4.bin");
+pub const GALAXY: &[u8] = include_bytes!("../sky/gaia-dr4.jpg");
+const RGB: &[u8] = include_bytes!("../sky/dr4-rgb.bin");
+const FAINT_RGB: &[u8] = include_bytes!("../sky/dr4-faint-rgb.bin");
+
+// Keep the raw nine-byte catalogue API. WebGL receives the same astrometry
+// and G magnitude with an RGB triple in place of the old one-byte colour.
+fn lit(stars: &[u8], colours: &[u8]) -> Vec<u8> {
+    assert_eq!(stars.len() % 9, 0);
+    assert_eq!(stars.len() / 3, colours.len());
+    let mut out = Vec::with_capacity(stars.len() / 9 * 11);
+    for (s, c) in stars
+        .as_chunks::<9>()
+        .0
+        .iter()
+        .zip(colours.as_chunks::<3>().0)
+    {
+        out.extend_from_slice(&s[..8]);
+        out.extend_from_slice(c);
+    }
+    out
+}
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
+pub fn light_catalogue() -> Vec<u8> {
+    lit(FAINT, FAINT_RGB)
+}
+#[cfg_attr(target_arch = "wasm32", wasm_bindgen::prelude::wasm_bindgen)]
+pub fn galaxy_texture() -> Vec<u8> {
+    GALAXY.to_vec()
+}
+
 const FIGURES: &str = include_str!("../sky/constellations.lines.json");
 const LABELS: &str = include_str!("../sky/constellations.json");
 
@@ -133,13 +163,17 @@ pub fn globe_script() -> String {
     let from = src.find("const STAR_V = `").unwrap() + "const STAR_V = `".len();
     let to = from + src[from..].find('`').unwrap();
     src.replace_range(from..to, include_str!("../sky/star.vert"));
+    let from = src.find("const STAR_F = `").unwrap() + "const STAR_F = `".len();
+    let to = from + src[from..].find('`').unwrap();
+    src.replace_range(from..to, include_str!("../sky/star.frag"));
     let first = src.find("/* the 9,096 stars").unwrap();
     let end = src.find("/* the dome:").unwrap();
     let layer = include_str!("../sky/render.js")
         .replace("__SKY_JSON__", &figures().to_string())
         .replace("__FAINT_COUNT__", &(FAINT.len() / 9).to_string())
         .replace("__ORDER__", &STANDARD.encode(sky_order()))
-        .replace("__GAIA__", &STANDARD.encode(GAIA));
+        .replace("__GALAXY_SHADER__", include_str!("../sky/galaxy.frag"))
+        .replace("__GAIA__", &STANDARD.encode(lit(GAIA, RGB)));
     let rest = src[end..].replace("P.star.set(F, { uSpin: -spin });", "figures.draw(spin,m);");
     // In portrait leave enough sky above and below the globe. Keep the
     // ordinary zoom range when the user deliberately moves closer.
@@ -163,6 +197,27 @@ pub fn globe_script() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn photometry_keeps_positions_and_magnitudes() {
+        for (stars, c) in [(GAIA, RGB), (FAINT, FAINT_RGB)] {
+            let buffer = lit(stars, c);
+            let mut red = 0;
+            let mut blue = 0;
+            for (a, b) in stars
+                .as_chunks::<9>()
+                .0
+                .iter()
+                .zip(buffer.as_chunks::<11>().0)
+            {
+                assert_eq!(&a[..8], &b[..8]);
+                assert_eq!(b[8..].iter().max(), Some(&255));
+                red += usize::from(b[8] > b[10]);
+                blue += usize::from(b[8] < b[10]);
+            }
+            assert!(red > 1000 && blue > 1000);
+        }
+        assert!(GALAXY.starts_with(&[255, 216]) && GALAXY.ends_with(&[255, 217]));
+    }
     #[test]
     fn density_ranks_are_local_and_ordered() {
         let ranks = sky_order();

@@ -191,3 +191,5 @@ sx_install=Installeer Rust, pak het archief uit en voer deze opdracht uit in de 
 sx_changes=Wijzigingen
 sx_move=Venster verplaatsen
 sx_faint=Zwakke sterren
+sx_galaxy=Melkweg
+sx_starlight=Sterhelderheid

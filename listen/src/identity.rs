@@ -108,7 +108,7 @@ pub fn worker() -> String {
     include_str!("../site/sw.js")
         .replace(
             "\"/192.png\", \"/512.png\"",
-            "\"/icon.svg\", \"/language.js\", \"/dr4-faint.bin\"",
+            "\"/icon.svg\", \"/language.js\", \"/dr4-light.bin\", \"/gaia-dr4.jpg\"",
         )
         .replace(
             "lts-20261228-v17r3-referrer-domains",

@@ -191,3 +191,5 @@ sx_install=Installera Rust, packa upp arkivet och kör kommandot i projektmappen
 sx_changes=Ändringslogg
 sx_move=Flytta fönster
 sx_faint=Ljussvaga stjärnor
+sx_galaxy=Vintergatan
+sx_starlight=Stjärnljus

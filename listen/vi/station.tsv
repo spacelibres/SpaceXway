@@ -236,6 +236,6 @@ const marks = new Map()	const sxPlaces = «@places», sxCity = new Map(SEED.plac
 const b = el('button', name); b.onclick = () => { const c = L.cellOf(g);	const b = el('button', sxExample(g, name)); b.onclick = () => { const c = L.cellOf(g);
 set($('s-name'), s.name ||	set($('s-name'), (s.how === 'example' ? sxExample(s.grid, s.name) : s.name) ||
 name.title = q.label;	name.title = '«station» ' + q.id;
-spin: true, units:	spin: true, figures: .4, figNames: true, faintStars: true, units:
-'spin', 'mask'	'spin', 'figures', 'figNames', 'faintStars', 'mask'
-head('Earth');	head('«constellations» · Gaia DR4'); slide('«lines»', 'figures', 0, 1); flip('«labels»', 'figNames'); flip('«faint»', 'faintStars'); head('Earth');
+spin: true, units:	spin: true, figures: .4, figNames: true, faintStars: true, galaxy: 1, starlight: 1, units:
+'spin', 'mask'	'spin', 'figures', 'figNames', 'faintStars', 'galaxy', 'starlight', 'mask'
+head('Earth');	head('«constellations» · Gaia DR4'); slide('«galaxy»', 'galaxy', 0, 2); slide('«starlight»', 'starlight', 0, 2); slide('«lines»', 'figures', 0, 1); flip('«labels»', 'figNames'); flip('«faint»', 'faintStars'); head('Earth');

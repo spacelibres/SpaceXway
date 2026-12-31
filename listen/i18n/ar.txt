@@ -191,3 +191,5 @@ sx_install=ثبّت Rust وفك ضغط الملف ثم نفّذ هذا الأم�
 sx_changes=سجل التغييرات
 sx_move=تحريك النافذة
 sx_faint=النجوم الخافتة
+sx_galaxy=درب التبانة
+sx_starlight=سطوع النجوم

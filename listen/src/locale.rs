@@ -215,7 +215,7 @@ mod tests {
             let fields: Vec<_> = line.split('\t').collect();
             assert!(fields.len() <= LANGUAGES.len() && !fields[1].is_empty());
         }
-        assert_eq!(keys.len(), 193);
+        assert_eq!(keys.len(), 195);
         let mut names = std::collections::HashSet::new();
         for &(tag, _) in LANGUAGES {
             assert!(names.insert(label(tag, "Autonym")));

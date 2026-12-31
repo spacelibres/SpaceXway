@@ -5,6 +5,8 @@ sha256sum --quiet --strict -c SHA256SUMS
 cargo fmt --all -- --check
 cargo clippy --workspace --locked --offline --all-targets -- -D warnings
 cargo test --workspace --locked --offline --release
+rustc --edition 2024 --test listen/tools/stellar_light.rs -o target/test-stellar-light
+./target/test-stellar-light
 cargo build --locked --offline --release -p observatory -p obs-listen
 cargo build --locked --offline --release -p observatory -p obs-listen --lib --target wasm32-unknown-unknown
 for platform in nodejs web; do

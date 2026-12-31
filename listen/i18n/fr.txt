@@ -191,3 +191,5 @@ sx_install=Installez Rust, décompressez l’archive et exécutez cette commande
 sx_changes=Historique des versions
 sx_move=Déplacer la fenêtre
 sx_faint=Étoiles peu lumineuses
+sx_galaxy=Voie lactée
+sx_starlight=Éclat des étoiles

@@ -191,3 +191,5 @@ sx_install=Cài Rust, giải nén tệp rồi chạy lệnh này trong thư mụ
 sx_changes=Lịch sử thay đổi
 sx_move=Di chuyển cửa sổ
 sx_faint=Sao mờ
+sx_galaxy=Dải Ngân Hà
+sx_starlight=Độ sáng của sao

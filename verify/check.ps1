@@ -7,7 +7,8 @@ $ErrorActionPreference='Stop'
 $previous=$env:LEAN_PATH
 function Invoke-CheckedTool {
  $Tool=$args[0]
- $Arguments=$args[1..($args.Length-1)]
+ $Arguments=@()
+ if($args.Length -gt 1){$Arguments=$args[1..($args.Length-1)]}
  & $Tool @Arguments
  if($LASTEXITCODE -ne 0){throw "$Tool failed with exit $LASTEXITCODE"}
 }
@@ -21,6 +22,8 @@ try{
  Invoke-CheckedTool cargo fmt --all '--' --check
  Invoke-CheckedTool cargo clippy --workspace --locked --offline --all-targets '--' -D warnings
  Invoke-CheckedTool cargo test --workspace --locked --offline --release
+ Invoke-CheckedTool rustc --edition 2024 --test listen/tools/stellar_light.rs -o target/test-stellar-light.exe
+ Invoke-CheckedTool ./target/test-stellar-light.exe
  Invoke-CheckedTool cargo build --locked --offline --release -p observatory -p obs-listen
  Invoke-CheckedTool cargo build --locked --offline --release -p observatory -p obs-listen --lib --target wasm32-unknown-unknown
  foreach($platform in 'nodejs','web'){

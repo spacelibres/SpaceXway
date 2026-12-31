@@ -191,3 +191,5 @@ sx_install=安装 Rust 并解压源码包，在项目根目录运行以下命令
 sx_changes=更新日志
 sx_move=移动窗口
 sx_faint=暗星
+sx_galaxy=银河背景
+sx_starlight=恒星亮度

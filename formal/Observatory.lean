@@ -89,7 +89,13 @@ theorem gaia_record_bounds (i n : ℕ) (valid : i < n) :
 theorem gaia_u24 (lo mid hi : ℕ) (a : lo < 256) (b : mid < 256) (c : hi < 256) :
     lo + 256 * mid + 65536 * hi ≤ 16777215 := by omega
 
+-- The viewer retains eight bytes and expands the colour to three channels.
+theorem gaia_colour_bounds (i n channel : ℕ) (valid : i < n) (rgb : channel < 3) :
+    3 * i + channel < 3 * n ∧
+    11 * i + 8 + channel < 11 * n ∧ (11 * i + 8 + channel) / 11 = i := by omega
+
 end Observatory
+#print axioms Observatory.gaia_colour_bounds
 #print axioms Observatory.gaia_record_bounds
 #print axioms Observatory.gaia_u24
 #print axioms Observatory.even_after_wrap

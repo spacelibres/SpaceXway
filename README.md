@@ -29,7 +29,7 @@ cargo run --release --locked -p observatory -- --demo --lang zh-CN
 | [nr](nr/src/lib.rs) | 5G NR 的 PBCH、Type0 PDCCH、PDSCH 和 SIB1 |
 | [listen](listen/README.md) | 独立的 SpaceXway.com 地球仪。运行 `cargo run --release --locked -p obs-listen` 后打开 [8081](http://127.0.0.1:8081/)，默认读取官网公开数据，可加 `--offline` |
 | [app](app/src/lib.rs) | 命令行、串口传输、本机 HTTP、演示、轨道、报表、图片与浏览器 WASM 接口 |
-| [formal](formal/Observatory.lean) | Lean 4 和 Mathlib4 的 15 条算术性质 |
+| [formal](formal/Observatory.lean) | Lean 4 和 Mathlib4 的 19 条算术性质 |
 | [assets](assets/) · [samples](samples/) · [verify](verify/) | 自带网页、字体、参数表、测试数据和验证脚本 |
 
 ### 使用录制文件

@@ -191,3 +191,5 @@ sx_install=Rust इंस्टॉल करें, फ़ाइल अनज़
 sx_changes=बदलावों का इतिहास
 sx_move=विंडो खिसकाएँ
 sx_faint=मंद तारे
+sx_galaxy=आकाशगंगा
+sx_starlight=तारों की चमक

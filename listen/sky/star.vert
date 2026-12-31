@@ -3,7 +3,9 @@ layout(location=0) in vec3 p;
 layout(location=1) in vec4 s;
 layout(location=2) in float aOrder;
 uniform float uSpin;
+uniform float uLight;
 out vec3 vC;
+out float vRadius;
 void main(){
     float c=cos(uSpin), k=sin(uSpin);
     vec3 d=vec3(p.x*c+p.z*k, p.y, p.z*c-p.x*k);
@@ -14,10 +16,14 @@ void main(){
     float mu=clamp(gl_Position.w/60.,0.,1.);
     float budget=clamp(24./max(.34,mu*mu*mu),24.,70.);
     float weight=1.-smoothstep(.76,1.24,(aOrder+.5)/budget);
-    float b=s.w;
-    float bright=smoothstep(.086,.12,b);
+    // s.w is observed G in magnitudes. Compress the flux range for display.
+    float flux=exp2(-1.328771238*(s.w-6.));
+    float light=pow(flux,.40);
+    float bright=smoothstep(.50,1.8,light);
     weight=mix(weight,1.,bright);
-    gl_PointSize=(2.3+3.2*smoothstep(.10,1.,b))*max(uPx,1.3);
-    float glow=(.071+b*1.05+b*b*2.2)*(.92+.08*sin(uT*(1.+2.*fract(b*91.))+p.x*90.));
-    vC=s.rgb*glow*weight*(1.-uMap);
+    float halo=smoothstep(.28,3.,light);
+    vRadius=mix(1.6,5.2,halo)+min(.8,.035*light);
+    gl_PointSize=2.*vRadius*max(uPx,1.25);
+    float peak=7.*(1.-exp(-.072*light));
+    vC=s.rgb*(peak*weight*uLight*(1.-uMap));
 }

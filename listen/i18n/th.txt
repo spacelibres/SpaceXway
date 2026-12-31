@@ -191,3 +191,5 @@ sx_install=ติดตั้ง Rust แตกไฟล์ แล้วเร�
 sx_changes=ประวัติการเปลี่ยนแปลง
 sx_move=ย้ายหน้าต่าง
 sx_faint=ดาวจาง
+sx_galaxy=ทางช้างเผือก
+sx_starlight=ความสว่างของดาว

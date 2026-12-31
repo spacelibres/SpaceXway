@@ -1,5 +1,11 @@
 # Changelog
 
+## Rust 0.0.13 · 2026-12-31
+
+- EN · Align the ESA DR4 Galactic sky with point sources and derive stellar colours from photometry and atmospheric data. Add two independent brightness controls in all 23 languages.
+- 中文 · 加入 ESA Gaia DR4 全天彩色银河背景，按逐星测光和大气参数计算星色及光晕，23 种语言可独立调节银河与恒星亮度。
+- 日本語 · ESA Gaia DR4 の全天カラー画像を星と重ね、測光と大気パラメータから星色を計算。23 言語で天の川と星の明るさを個別に調整可能。
+
 ## Rust 0.0.12 · 2026-12-31
 
 - EN · Balance star density by solid angle and perspective. Reduce constellation contrast, scale and overlap with line segments.

@@ -191,3 +191,5 @@ sx_install=Install Rust, unzip the archive and run this command in the project f
 sx_changes=Changelog
 sx_move=Move window
 sx_faint=Faint stars
+sx_galaxy=Milky Way
+sx_starlight=Starlight

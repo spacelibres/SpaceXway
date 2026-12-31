@@ -191,3 +191,5 @@ sx_install=Pasang Rust, ekstrak arsip dan jalankan perintah ini di folder proyek
 sx_changes=Riwayat perubahan
 sx_move=Pindahkan jendela
 sx_faint=Bintang redup
+sx_galaxy=Bima Sakti
+sx_starlight=Kecerahan bintang

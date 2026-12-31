@@ -191,3 +191,5 @@ sx_install=Rust kurulumunu tamamlayın, arşivi çıkarın ve proje klasöründe
 sx_changes=Değişiklik geçmişi
 sx_move=Pencereyi taşı
 sx_faint=Sönük yıldızlar
+sx_galaxy=Samanyolu
+sx_starlight=Yıldız parlaklığı

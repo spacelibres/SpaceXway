@@ -191,3 +191,5 @@ sx_install=Встановіть Rust, розпакуйте архів і вик�
 sx_changes=Історія змін
 sx_move=Перемістити вікно
 sx_faint=Тьмяні зорі
+sx_galaxy=Чумацький Шлях
+sx_starlight=Яскравість зір

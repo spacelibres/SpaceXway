@@ -191,3 +191,5 @@ sx_install=Instala Rust, descomprime el archivo y ejecuta este comando en la car
 sx_changes=Historial de cambios
 sx_move=Mover ventana
 sx_faint=Estrellas tenues
+sx_galaxy=Vía Láctea
+sx_starlight=Brillo estelar

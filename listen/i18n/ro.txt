@@ -191,3 +191,5 @@ sx_install=Instalează Rust, dezarhivează fișierul și execută comanda în do
 sx_changes=Istoricul modificărilor
 sx_move=Mută fereastra
 sx_faint=Stele slab luminoase
+sx_galaxy=Calea Lactee
+sx_starlight=Luminozitatea stelelor

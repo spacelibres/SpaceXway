@@ -1,5 +1,6 @@
 use listen_globe::{identity, locale, page, public_feed, station};
 use std::sync::LazyLock;
+static LIGHT: LazyLock<Vec<u8>> = LazyLock::new(listen_globe::celestial::light_catalogue);
 static GLOBE: LazyLock<String> = LazyLock::new(listen_globe::celestial::globe_script);
 static ICON: LazyLock<String> = LazyLock::new(identity::default_icon);
 static WORKER: LazyLock<String> = LazyLock::new(identity::worker);
@@ -24,6 +25,8 @@ macro_rules! files {
                 $(concat!("/",$name)=>Some(($mime,include_bytes!(concat!("../site/",$name)))),)*
                 "/icon.svg"|"/favicon.ico"=>Some(("image/svg+xml",ICON.as_bytes())),
                 "/sky-credits.txt"=>Some(("text/plain; charset=utf-8",concat!(include_str!("../sky/credits.txt"),"\n",include_str!("../../LICENSES/BSD-3-Clause-d3-celestial.txt")).as_bytes())),
+                "/gaia-dr4.jpg"=>Some(("image/jpeg",listen_globe::celestial::GALAXY)),
+                "/dr4-light.bin"=>Some(("application/octet-stream",LIGHT.as_slice())),
                 "/dr4-faint.bin"=>Some(("application/octet-stream",listen_globe::celestial::FAINT)),
                 "/app.js"=>Some((JS,GLOBE.as_bytes())),
                 "/language.js"=>Some((JS,include_bytes!("../vi/language.js"))),

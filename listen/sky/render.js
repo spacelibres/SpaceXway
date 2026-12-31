@@ -5,27 +5,23 @@ const skyOrder=atob('__ORDER__');
 const stars = (() => {
   const bytes = atob('__GAIA__'), byte = i => bytes.charCodeAt(i);
   const u24 = i => (byte(i) + 256 * byte(i+1) + 65536 * byte(i+2)) / 16777215;
-  const a = new Float32Array((bytes.length / 9 + 9096) * 8);
+  const a = new Float32Array((bytes.length / 11 + 9096) * 8);
+  // Bright Star Catalogue supplement only. Gaia colours were calibrated in Rust.
   const hues = [[-.55,.58,.69,1],[0,.76,.86,1],[.65,.98,.98,1],[1,1,.92,.8],[1.65,1,.79,.6],[3.5,1,.55,.32]];
   let n = 0;
-  function point(ra, de, mag, bp, rank=0) {
-    let k = 0;
-    while (k < hues.length-2 && bp > hues[k+1][0]) k++;
-    const l = hues[k], h = hues[k+1], f = clamp((bp-l[0])/(h[0]-l[0]),0,1);
-    const b = clamp(0.68 * 10 ** (-.157 * (mag-1)), .016, 1.15);
-    const o = n++ * 8;
+  function point(ra,de,mag,r,g,b,rank=0){
+    const o=n++*8;
     a.set(dir(de,ra),o);
-    for(let c=1;c<4;c++) a[o+2+c] = lerp(l[c],h[c],f);
-    a[o+6] = b;
-    a[o+7] = rank;
+    a[o+3]=r;a[o+4]=g;a[o+5]=b;
+    a[o+6]=mag;a[o+7]=rank;
   }
   // Very bright stars can saturate Gaia. Include the bright catalogue
   // only where there is no DR4 match within 0.08 degrees.
   const bright = [];
-  for(let i=0;i<bytes.length;i+=9) {
+  for(let i=0;i<bytes.length;i+=11) {
     const ra=u24(i)*TAU, de=(u24(i+3)-.5)*PI;
     const mag=((byte(i+6) | byte(i+7)<<8)<<16>>16)/1000;
-    point(ra,de,mag,byte(i+8)===255 ? .65 : byte(i+8)/50-.6, skyOrder.charCodeAt(i/9));
+    point(ra,de,mag,byte(i+8)/255,byte(i+9)/255,byte(i+10)/255,skyOrder.charCodeAt(i/11));
     if(mag<5) bright.push(dir(de,ra));
   }
   const S=SEED.chart.stars, q=i=>CODE[S[i]], limit=cos(.08*D);
@@ -34,7 +30,12 @@ const stars = (() => {
     if(mag>3.5) continue;
     const ra=(q(i)*64+q(i+1))/4096*TAU, de=(q(i+2)*64+q(i+3))/4096*PI-PI/2;
     const p=dir(de,ra);
-    if(!bright.some(b=>dot(p,b)>limit)) point(ra,de,mag,(q(i+5)/25-.4)*1.3);
+    if(bright.some(b=>dot(p,b)>limit))continue;
+    const bp=(q(i+5)/25-.4)*1.3;
+    let k=0;
+    while(k<hues.length-2 && bp>hues[k+1][0])k++;
+    const l=hues[k], h=hues[k+1], f=clamp((bp-l[0])/(h[0]-l[0]),0,1);
+    point(ra,de,mag,...[1,2,3].map(j=>lerp(l[j],h[j],f)));
   }
   return Object.assign(mesh(a.subarray(0,n*8),8,[[0,3,0],[1,4,3],[2,1,7]]),{n});
 })();
@@ -45,11 +46,11 @@ const faintField = (() => {
   let field=null, ready=0;
   const status=document.getElementById('space');
   status.dataset.gaia='104343';
-  fetch('dr4-faint.bin').then(response=>{
+  fetch('dr4-light.bin').then(response=>{
     if(!response.ok)throw Error(String(response.status));
     return response.arrayBuffer();
   }).then(bytes=>{
-    if(bytes.byteLength!==count*9)throw Error('Gaia DR4 size');
+    if(bytes.byteLength!==count*11)throw Error('Gaia DR4 size');
     const src=new DataView(bytes);
     const fraction=i=>(src.getUint16(i,true)+65536*src.getUint8(i+2))/16777215;
     const chunk=new Float32Array(12288*8);
@@ -57,19 +58,15 @@ const faintField = (() => {
     function upload(){
       const size=Math.min(chunk.length/8,count-ready);
       for(let i=0;i<size;i++){
-        const offset=9*(ready+i), p=i*8;
+        const offset=11*(ready+i), p=i*8;
         const ra=fraction(offset)*TAU, de=(fraction(offset+3)-.5)*PI;
-        const color=src.getUint8(offset+8);
-        const bp=color===255 ? .65 : color/50-.6;
         const g=src.getInt16(offset+6,true)/1000;
         const cd=cos(de);
         chunk[p]=cos(ra)*cd;
         chunk[p+1]=sin(de);
         chunk[p+2]=-sin(ra)*cd;
-        chunk[p+3]=clamp(.80+.28*bp,.60,1);
-        chunk[p+4]=clamp(.98-.14*abs(bp-.65),.61,.98);
-        chunk[p+5]=clamp(1.22-.36*bp,.37,1);
-        chunk[p+6]=.68*10**(-.157*(g-1));
+        for(let j=0;j<3;j++)chunk[p+3+j]=src.getUint8(offset+8+j)/255;
+        chunk[p+6]=g;
         chunk[p+7]=skyOrder.charCodeAt(skyOrder.length-count+ready+i);
       }
       field.put(chunk,ready*32,size*8);
@@ -83,6 +80,45 @@ const faintField = (() => {
     if(!ready)return;
     gl.bindVertexArray(field.vao);
     gl.drawArrays(gl.POINTS,0,ready);
+  };
+})();
+// Invert the same camera as the star layer. Keep a dim night sky on slow
+// links and fade in the aligned diffuse survey when the texture is ready.
+const galaxy = (() => {
+  const shader=program(LIMB_V,`__GALAXY_SHADER__`);
+  const tex=gl.createTexture(), status=document.getElementById('space');
+  let readyAt=null;
+  bind('galaxy',tex);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
+  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
+  const map=new Image();
+  map.decoding='async';
+  map.src='gaia-dr4.jpg';
+  map.decode().then(()=>{
+    if(map.naturalWidth!==4096 || map.naturalHeight!==2048)throw Error('DR4 map size');
+    let source=map;
+    if(gl.getParameter(gl.MAX_TEXTURE_SIZE)<4096 || W<700){
+      source=document.createElement('canvas');
+      source.width=2048;source.height=1024;
+      source.getContext('2d').drawImage(map,0,0,2048,1024);
+    }
+    bind('galaxy',tex);
+    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+    status.dataset.galaxy=String(source.width);
+    readyAt=performance.now();
+  }).catch(()=>{status.dataset.galaxy='fallback';});
+  return (spin,scale)=>{
+    const exposure=clamp(look.galaxy ?? 1,0,2);
+    if(exposure===0)return;
+    const ray=new Float32Array([...mul(view.right,view.tx/scale),...mul(view.up,view.ty/scale),...view.fwd]);
+    shader.set(F,{uGalaxy:bind('galaxy',tex),uRay:ray,uShift:[view.sx*scale,view.sy*scale],
+      uRotation:[cos(spin),sin(spin)],uExposure:exposure*(readyAt===null ? .45 : lerp(.45,1,ease(0,850,performance.now()-readyAt)))});
+    gl.bindVertexArray(bare);
+    gl.drawArrays(gl.TRIANGLES,0,3);
   };
 })();
 const figures = (() => {
@@ -120,13 +156,14 @@ const figures = (() => {
     vp.set(view.vp);
     for(let i=0;i<16;i+=4){vp[i]*=scale;vp[i+1]*=scale;}
     forward=norm([vp[3],vp[7],vp[11]]);
+    if(m<1)galaxy(spin,scale);
     const strength=clamp(look.figures ?? .4,0,1) * .115 * (1-m);
     if(strength>0){
       figure.set(F,{uVP:vp,uSpin:-spin,uHue:LINE.map(c=>.55+.45*c),uStrength:strength});
       gl.bindVertexArray(paths.vao);
       gl.drawArrays(gl.LINES,0,sxSky.edges.length/3);
     }
-    P.star.set(F,{uVP:vp,uSpin:-spin});
+    P.star.set(F,{uVP:vp,uSpin:-spin,uLight:clamp(look.starlight ?? 1,0,2)});
     if(m<1 && look.faintStars!==false)faintField();
     box.hidden=m>.02 || look.figNames===false;
     c=cos(spin); s=sin(spin);

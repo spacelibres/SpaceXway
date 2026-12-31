@@ -191,3 +191,5 @@ sx_install=Installiere Rust, entpacke das Archiv und führe diesen Befehl im Pro
 sx_changes=Änderungsprotokoll
 sx_move=Fenster verschieben
 sx_faint=Lichtschwache Sterne
+sx_galaxy=Milchstraße
+sx_starlight=Sternhelligkeit

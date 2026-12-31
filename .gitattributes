@@ -1,5 +1,6 @@
 * text=auto eol=lf
-*.bin -text
+*.bin -text -diff
+*.jpg -text
 *.wasm -text
 assets/ui/three.min.js -whitespace
 listen/site/** -text -whitespace

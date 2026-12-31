@@ -191,3 +191,5 @@ sx_install=Rust를 설치하고 압축을 푼 프로젝트 폴더에서 다음 �
 sx_changes=변경 기록
 sx_move=창 이동
 sx_faint=어두운 별
+sx_galaxy=은하수 배경
+sx_starlight=별 밝기

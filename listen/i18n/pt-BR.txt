@@ -191,3 +191,5 @@ sx_install=Instale o Rust, extraia o arquivo e execute este comando na pasta do 
 sx_changes=Histórico de alterações
 sx_move=Mover janela
 sx_faint=Estrelas tênues
+sx_galaxy=Via Láctea
+sx_starlight=Brilho estelar

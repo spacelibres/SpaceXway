@@ -19,7 +19,44 @@ rustc --edition 2024 -O listen/tools/pack_gaia.rs -o target/pack_gaia
 ./target/pack_gaia target/dr4.csv target/sky11.csv
 ```
 
-The raw response SHA-256 was `02db327f5514ae20c528c3169a01752c5e1659f42f3d2a3a4f4caf9a0253fcac`. The second response SHA-256 was `8e48334013ef8ba2674d2a31b60e32971b48f25a043d28cdb4e00132131fa045`. The second response had 466,945 rows including 102,627 matches, omitting 1,716 original bright sources. TAP row order and coverage can vary. This sample is the union of those snapshots. The importer rejects conflicting records and sorts by unique source ID. The first 104,343 bright sources (G < 8.5) load with the viewer. The other 364,318 are loaded from dr4-faint.bin in the background. Each nine-byte record holds two little-endian unsigned 24-bit fractions for RA/360 and (Dec+90)/180, G in signed millimagnitudes and an offset BP−RP colour index. 602 records lack colour and use a neutral value. Check the packed file against SHA256SUMS.
+The raw response SHA-256 was `02db327f5514ae20c528c3169a01752c5e1659f42f3d2a3a4f4caf9a0253fcac`. The second response SHA-256 was `8e48334013ef8ba2674d2a31b60e32971b48f25a043d28cdb4e00132131fa045`. The second response had 466,945 rows including 102,627 matches, omitting 1,716 original bright sources. TAP row order and coverage can vary. This sample is the union of those snapshots. The importer rejects conflicting records and sorts by unique source ID. The first 104,343 bright sources (G < 8.5) load with the viewer. The other 364,318 use the extended layer loaded in the background. Each nine-byte record holds two little-endian unsigned 24-bit fractions for RA/360 and (Dec+90)/180, G in signed millimagnitudes and an offset BP−RP colour index. 602 records in these original snapshots lack BP−RP. Check the packed file against SHA256SUMS.
+
+## Stellar light and diffuse sky
+
+The viewer uses the original G magnitude and coordinates, plus three display colour bytes in eleven-byte records. The extended viewer layer is served as `dr4-light.bin`. The raw nine-byte catalogues remain unchanged. The display brightness is proportional to a compressed power of G-band flux with a soft highlight limit. Halo radius increases with flux. The Settings sliders for the Milky Way and individual stars work independently.
+
+Rebuild the colour tables using the two original snapshots above and the following ESA TAP results (CSV, MAXREC 900000). The importer matches 64-bit source IDs and verifies both coordinates and magnitude against every packed row.
+
+```sql
+SELECT source_id,phot_bp_mean_mag,phot_rp_mean_mag,teff,logg,mh
+FROM gaiadr4.gaia_source
+WHERE phot_g_mean_mag < 10 AND ra IS NOT NULL AND dec IS NOT NULL
+
+SELECT a.source_id,c.mgfe_gspspec,c.cafe_gspspec,c.tife_gspspec
+FROM gaiadr4.gaia_source AS a JOIN gaiadr4.ap_chem AS c ON a.source_id=c.source_id
+WHERE a.phot_g_mean_mag < 10
+```
+
+The respective CSV checksums were `1bc721c38867ec0607e291a1bab31379c47b5f458ff59ea420cc32d2aedf14dd` and `b5ed9efcd4eb3e8d52e46d9be39b9f3af796e4dd888ba109662a1fc8dabd2a8d`. Re-running the archive queries can change coverage and order.
+
+```sh
+rustc --edition 2024 -O listen/tools/stellar_light.rs -o target/light
+./target/light target/dr4.csv target/sky11.csv target/properties13.csv target/chem13.csv
+```
+
+- 461,890 sources use both measured passband differences BP−G and G−RP. Another 6,169 use the older BP−RP alone. Five use similar stars and 597 remain neutral.
+- The [atmospheric model](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_gaia_source.html) groups stars by temperature (100 K), surface gravity (0.5 dex) and metallicity (0.25 dex). 438,109 have comparison groups of at least 16 stars. For 285,079 of these, [Mg/Fe, Ca/Fe or Ti/Fe](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_chem.html) contribute median colour residuals in 0.1 dex bins with at least 50 entries. The adjustment to measured colours is capped at 0.036 mag per channel. A correlation in these observations does not identify an element as the cause of a visible hue.
+- The display uses a chosen white point, enhanced colour contrast and a broad-band green estimate bounded by the red and blue channels. These colours illustrate stellar diversity. They cannot be used as calibrated spectra.
+
+The diffuse layer uses [ESA/Gaia/DPAC's Cartesian DR4 sky](https://www.esa.int/media/about-us/directorates/science/gaia/the-milky-way-in-full-colour-from-gaia-s-data-release-4) with acknowledgements to Sandro Moreira, Andre Moitinho and GAVS. The [source PNG](https://media.esa.int/global/public/common/image/2026/11/gaia-dr4-rgb-cartesian-8000x4000.png) has SHA-256 `ce8d584576694d3e5413988c77ad31f2e589d97f772e45571445e5641df319b0`. The map, including resizing, JPEG encoding and display adjustments by SpaceXway.com, is distributed under [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/). See [credits](credits.txt). The shader transforms each camera ray from the rotating frame through ICRS to Galactic longitude and latitude. The survey includes light from the resolved stars too, so the additive layers are for visualisation only.
+
+```sh
+cargo run --locked --manifest-path listen/tools/texture/Cargo.toml --target-dir target/texture --release -- target/esa13.png
+```
+
+在设置中分别调节银河背景和恒星亮度。星色以实测光度为主，部分恒星结合温度、表面重力、金属丰度及镁、钙、钛相对铁丰度的统计关系进行微调。星图仅供可视化。
+
+設定で天の川と星の明るさを個別に調整できます。測光に基づく星色には、一部の星で温度、表面重力、金属量、マグネシウム、カルシウム、チタンの鉄に対する存在量に応じた統計的な補正を施しています。観賞用の表示です。
 
 ## Display density
 

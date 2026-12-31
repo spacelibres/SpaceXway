@@ -191,3 +191,5 @@ sx_install=Nainstalujte Rust, rozbalte archiv a ve složce projektu spusťte ten
 sx_changes=Přehled změn
 sx_move=Přesunout okno
 sx_faint=Slabé hvězdy
+sx_galaxy=Mléčná dráha
+sx_starlight=Jas hvězd
