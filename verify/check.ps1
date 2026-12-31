@@ -20,6 +20,9 @@ try{
    if((Get-FileHash -Algorithm SHA256 -LiteralPath $path).Hash -ne $Matches[1]){throw "checksum $path"}
  }
  Invoke-CheckedTool cargo fmt --all '--' --check
+ Invoke-CheckedTool cargo fmt --manifest-path hardware/xiao-s3/Cargo.toml '--' --check
+ Invoke-CheckedTool cargo test --offline --locked --manifest-path hardware/xiao-s3/Cargo.toml --lib --target-dir target/board-tests
+ Invoke-CheckedTool cargo build --offline --locked --manifest-path hardware/xiao-s3/Cargo.toml --lib --target-dir target/board-tests --target wasm32-unknown-unknown
  Invoke-CheckedTool cargo clippy --workspace --locked --offline --all-targets '--' -D warnings
  Invoke-CheckedTool cargo test --workspace --locked --offline --release
  Invoke-CheckedTool rustc --edition 2024 --test listen/tools/stellar_light.rs -o target/test-stellar-light.exe

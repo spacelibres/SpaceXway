@@ -38,7 +38,11 @@ impl<T: Read + Write> Link<T> {
         self.line()
     }
     fn capture(&mut self, lo: u16, n: usize, timing: [u32; 4]) -> R<Vec<u8>> {
-        let b = Board::identify(&self.query("FSID")?, lo)?;
+        let id = self.query("FSID")?;
+        if id.split_ascii_whitespace().any(|x| x == "rx_iq=0") {
+            return Err("Board reports no RF IQ support. Use board-check for diagnostics.".into());
+        }
+        let b = Board::identify(&id, lo)?;
         let burst = b.burst(n, timing)?;
         let boot = board::audit(&self.query("TXAUDIT")?, None)?;
         let temp = self
@@ -82,10 +86,8 @@ impl<T: Read + Write> Link<T> {
         Ok(data)
     }
 }
-pub fn record(path: &str, file: &str, lo: u16, n: usize) -> R<()> {
-    if std::path::Path::new(file).exists() {
-        return Err("output already exists".into());
-    }
+pub mod check;
+fn connect(path: &str) -> R<Link<Box<dyn serialport::SerialPort>>> {
     let mut port = serialport::new(path, 921600)
         .timeout(Duration::from_millis(1500))
         .dtr_on_open(false)
@@ -121,7 +123,19 @@ pub fn record(path: &str, file: &str, lo: u16, n: usize) -> R<()> {
     p.0.get_mut()
         .set_timeout(Duration::from_secs(6))
         .map_err(|e| e.to_string())?;
+    Ok(p)
+}
+pub fn record(path: &str, file: &str, lo: u16, n: usize) -> R<()> {
+    if std::path::Path::new(file).exists() {
+        return Err("output already exists".into());
+    }
+    let mut p = connect(path)?;
     let data = p.capture(lo, n, [800000, 0, 0, 197920])?;
+    write_new(file, &data)?;
+    println!("{}", observatory_engine::analyze("inspect", &data)?);
+    Ok(())
+}
+fn write_new(file: &str, data: &[u8]) -> R<()> {
     let mut options = OpenOptions::new();
     options.write(true).create_new(true);
     #[cfg(unix)]
@@ -130,16 +144,23 @@ pub fn record(path: &str, file: &str, lo: u16, n: usize) -> R<()> {
         options.mode(0o600);
     }
     let mut f = options.open(file).map_err(|e| e.to_string())?;
-    f.write_all(&data).map_err(|e| e.to_string())?;
-    println!("{}", observatory_engine::analyze("inspect", &data)?);
+    f.write_all(data).map_err(|e| e.to_string())?;
     Ok(())
 }
 #[cfg(test)]
 mod tests {
     use super::*;
-    struct Fake {
+    pub(super) struct Fake {
         input: std::io::Cursor<Vec<u8>>,
         out: Vec<u8>,
+    }
+    impl Fake {
+        pub(super) fn new(bytes: &[u8]) -> Self {
+            Self {
+                input: std::io::Cursor::new(bytes.to_vec()),
+                out: vec![],
+            }
+        }
     }
     impl Read for Fake {
         fn read(&mut self, b: &mut [u8]) -> std::io::Result<usize> {

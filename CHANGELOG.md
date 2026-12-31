@@ -1,5 +1,11 @@
 # Changelog
 
+## Rust 0.0.16 · 2026-12-31
+
+- EN · Add XIAO ESP32-S3 RAM diagnostics and native board-check and board-wave commands. Reject IQ capture on boards reporting no radio capture capability.
+- 中文 · 新增 XIAO ESP32-S3 RAM 诊断固件和原生 board-check 和 board-wave 命令。对于声明不支持射频 IQ 的设备，拒绝采集。
+- 日本語 · XIAO ESP32-S3 用 RAM 診断と board-check、board-wave を追加。無線 IQ 取得に非対応の機器では記録を拒否。
+
 ## Rust 0.0.15 · 2026-12-31
 
 - EN · Prevent blank frames during adaptive resizing and prewarm. Fade in the Gaia sky with six palette tints and individual stellar scintillation.

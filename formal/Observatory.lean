@@ -101,7 +101,14 @@ theorem gaia_tile_bounds (w h x y base : ℕ) (hx : x < w) (hy : y < h) :
   rw [Nat.succ_mul] at step
   omega
 
+-- The ADC accepts at most 4096 12-bit samples. One more valid sample
+-- preserves the running sum bound and cannot overflow a u32.
+theorem xiao_adc_step (n s x : ℕ) (hn : n < 4096)
+    (hs : s ≤ n * 4095) (hx : x ≤ 4095) :
+    s + x ≤ (n + 1) * 4095 ∧ s + x < 2 ^ 32 := by omega
+
 end Observatory
+#print axioms Observatory.xiao_adc_step
 #print axioms Observatory.gaia_tile_bounds
 #print axioms Observatory.gaia_colour_bounds
 #print axioms Observatory.gaia_record_bounds

@@ -1,5 +1,5 @@
 name = "observatory"
-version = "0.0.15"
+version = "0.0.16"
 defaultTargets = ["Observatory"]
 
 [[require]]

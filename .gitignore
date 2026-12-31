@@ -1,4 +1,5 @@
 /target/
+/hardware/xiao-s3/target/
 /dist/
 /formal/.lake/
 /formal/lake-manifest.json

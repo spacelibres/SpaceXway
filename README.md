@@ -51,7 +51,7 @@ cargo build --release --locked -p observatory
 ./target/release/observatory lte-sib1 40400403000101092078203010828000000000000000
 ```
 
-Windows 可将可执行文件写为 `target\release\observatory.exe`。原生 `capture PORT NEW_FILE LO COUNT` 仅供已装兼容固件的板卡单次定时接收，使用 921600 波特率、手动增益 75 和外置天线选项，写入前验证温度、启动计数、发射计数、结束标记和 CRC。输出必须是新文件。当前只做了模拟串口测试。浏览器接口处理文件，不控制物理串口。
+Windows 可将可执行文件写为 `target\release\observatory.exe`。原生 `capture PORT NEW_FILE LO COUNT` 仅供已装兼容固件的板卡单次定时接收，使用 921600 波特率、手动增益 75 和外置天线选项，写入前验证温度、启动计数、发射计数、结束标记和 CRC。输出必须是新文件。射频采集链路只做了模拟串口测试。[XIAO ESP32-S3 纯 Rust 板级诊断](hardware/xiao-s3/README.md) 已在实板验证，可用 `board-check COM5` 和 `board-wave COM5 new-samples.json` 检查硬件和读取 ADC 波形。浏览器接口处理文件，不控制物理串口。
 
 ### WASM 和复验
 
@@ -87,6 +87,8 @@ cd ..
 
 ## English
 
+[Seeed XIAO ESP32-S3 RAM diagnostics](hardware/xiao-s3/README.md) · Native USB, ADC, temperature and peripheral loopback. RF IQ is unavailable in this image.
+
 [SpaceXway.com](listen/README.md) runs separately on port 8081. Use `cargo run --release --locked -p obs-listen` or add `-- --offline` for embedded orbits only.
 
 This directory is a standalone Cargo workspace. Run `cargo run --release --locked -p observatory -- --demo --lang en` and open [the local dashboard](http://127.0.0.1:8080/). The demo uses synthetic records and invented satellites. The native capture command needs compatible firmware and has only been exercised with simulated serial input.
@@ -97,6 +99,6 @@ The commands above cover native recording analysis, browser builds and verificat
 
 [SpaceXway.com](listen/README.md) はポート 8081 で独立して実行します。`cargo run --release --locked -p obs-listen` に `-- --offline` を追加すると内蔵データだけを使います。
 
-このディレクトリだけでビルドできます。`cargo run --release --locked -p observatory -- --demo --lang ja` を実行し、[観測画面](http://127.0.0.1:8080/) を開きます。デモは合成信号と架空の衛星を使用します。実機収録には対応ファームウェアが必要です。シリアル通信は模擬入力で検証しました。
+このディレクトリだけでビルドできます。`cargo run --release --locked -p observatory -- --demo --lang ja` を実行し、[観測画面](http://127.0.0.1:8080/) を開きます。デモは合成信号と架空の衛星を使用します。実機収録には対応ファームウェアが必要です。無線収録は模擬入力で検証しました。[XIAO ESP32-S3 の診断](hardware/xiao-s3/README.md) は実機で確認済みです。
 
 上記のコマンドで録音データの解析、WASM ビルド、検証ができます。依存関係を準備した後、`bash verify/check.sh ja` または `./verify/check.ps1 -Language ja` を実行してください。`dist/web/` を HTTP で配信するとブラウザー単体で動作します。復号処理は共通の Rust 実装です。既存のブラウザー画面を再利用し、一部の文言は英語です。ファームウェア、実機の連続運転、測位、共有サービスなどは移植途中です。形式証明の対象は整数演算です。[変更履歴](CHANGELOG.md)

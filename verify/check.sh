@@ -3,6 +3,9 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 sha256sum --quiet --strict -c SHA256SUMS
 cargo fmt --all -- --check
+cargo fmt --manifest-path hardware/xiao-s3/Cargo.toml -- --check
+cargo test --offline --locked --manifest-path hardware/xiao-s3/Cargo.toml --lib --target-dir target/board-tests
+cargo build --offline --locked --manifest-path hardware/xiao-s3/Cargo.toml --lib --target-dir target/board-tests --target wasm32-unknown-unknown
 cargo clippy --workspace --locked --offline --all-targets -- -D warnings
 cargo test --workspace --locked --offline --release
 rustc --edition 2024 --test listen/tools/stellar_light.rs -o target/test-stellar-light
