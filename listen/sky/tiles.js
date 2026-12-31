@@ -102,7 +102,7 @@ const galaxy = (() => {
   function update(now,c,s,scale){
     if(now-last>=130){
       last=now;
-      const desired=PI*gl.drawingBufferHeight*scale/view.ty;
+      const desired=PI*targets.h*scale/view.ty;
       let z=clamp(Math.round(Math.log2(desired/500)+.28),0,5);
       if(level>=0 && abs(Math.log2(desired/500)+.28-level)<.58)z=level;
       let seen=selectTiles(c,s,scale,z);
@@ -123,7 +123,7 @@ const galaxy = (() => {
     bind('page',table);
     gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,64,63,gl.RGBA,gl.UNSIGNED_BYTE,pages);
   }
-  return (spin,scale)=>{
+  return (spin,scale,reveal,primary,aux)=>{
     const exposure=clamp(look.galaxy ?? 1,0,2);
     if(exposure===0){wanted.clear();return;}
     const c=cos(spin),s=sin(spin),now=performance.now();
@@ -131,7 +131,8 @@ const galaxy = (() => {
     const rays=new Float32Array([...mul(view.right,view.tx/scale),...mul(view.up,view.ty/scale),...view.fwd]);
     shader.set(F,{uGalaxy:bind('day',overview),uTiles:bind('galaxy',atlas,array),uPages:bind('page',table),
       uLevel:level,uRay:rays,uShift:[view.sx*scale,view.sy*scale],uRotation:[c,s],
-      uExposure:exposure*(readyAt===null ? .65 : lerp(.45,1,ease(0,650,now-readyAt)))});
+      uSkyPrimary:primary,uSkyAux:aux,uExposure:exposure*reveal,
+      uOverview:readyAt===null ? 0 : ease(0,850,now-readyAt)});
     gl.bindVertexArray(bare);
     gl.drawArrays(gl.TRIANGLES,0,3);
   };

@@ -19,7 +19,7 @@ for (const {key, label, colors:c} of profiles) {
     starlink: lift(c.primary, .40), geo: lift(c.accent, .28), stations: c.card,
     weather: lift(c.secondary, .54), cubesat: lift(c.secondary, .28),
     ground: lift(c.primary, .55), line: lift(c.primary, .38),
-    dome: lift(c.primary, .60)
+    dome: lift(c.primary, .60), skyPrimary: c.primaryOnDark, skyAux: c.planetOnDark
   };
   HEAT[key] = [c.deep, mix(c.ink, c.primary, .24), c.primary, lift(c.primary, .44)];
   for (const panel of [settings, menu.querySelector('.paints')]) {

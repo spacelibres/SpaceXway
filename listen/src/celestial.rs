@@ -175,7 +175,18 @@ pub fn globe_script() -> String {
         .replace("__TILES__", include_str!("../sky/tiles.js"))
         .replace("__GALAXY_SHADER__", include_str!("../sky/galaxy.frag"))
         .replace("__GAIA__", &STANDARD.encode(lit(GAIA, RGB)));
-    let rest = src[end..].replace("P.star.set(F, { uSpin: -spin });", "figures.draw(spin,m);");
+    // A canvas size assignment clears the default buffer. The upstream adaptive
+    // quality trial runs *after* drawing, so resizing there loses two frames.
+    // Allocate offscreen targets as usual, then resize only at presentation.
+    // The two zero-dt prewarm poses must never present or request sky tiles.
+    let rest = src[end..]
+        .replace("cv.width = w; cv.height = h;", "")
+        .replace("pass(null, P.last,", r#"if (cv.width !== targets.w) cv.width = targets.w;
+  if (cv.height !== targets.h) cv.height = targets.h;
+  pass(null, P.last,"#)
+        .replace("  finish();\n}", "  if (dt > 0) finish();\n}")
+        .replace("P.star.set(F, { uSpin: -spin }); gl.bindVertexArray(stars.vao); gl.drawArrays(gl.POINTS, 0, stars.n);",
+                 "if (dt > 0) figures.draw(spin,m,dt);");
     // In portrait leave enough sky above and below the globe. Keep the
     // ordinary zoom range when the user deliberately moves closer.
     let rest = rest
@@ -198,6 +209,17 @@ pub fn globe_script() -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn prewarm_and_quality_trials_cannot_clear_a_presented_frame() {
+        let js = globe_script();
+        assert!(!js.contains("cv.width = w;"));
+        assert_eq!(js.matches("cv.width = ").count(), 1);
+        assert_eq!(js.matches("cv.height = ").count(), 1);
+        assert!(js.contains("cv.height = targets.h;\n  pass(null, P.last,"));
+        assert!(js.contains("if (dt > 0) finish();"));
+        assert!(js.contains("if (dt > 0) figures.draw(spin,m,dt);"));
+    }
+
     #[test]
     fn photometry_keeps_positions_and_magnitudes() {
         for (stars, c) in [(GAIA, RGB), (FAINT, FAINT_RGB)] {

@@ -4,7 +4,7 @@ layout(location=1) in vec4 s;
 layout(location=2) in float aOrder;
 uniform float uSpin;
 uniform float uLight;
-uniform float uDensity;
+uniform float uDensity,uTwinkle;
 out vec3 vC;
 out float vRadius;
 void main(){
@@ -27,5 +27,14 @@ void main(){
     vRadius=mix(1.6,5.2,halo)+min(.8,.035*light);
     gl_PointSize=2.*vRadius*max(uPx,1.25);
     float peak=7.*(1.-exp(-.072*light));
-    vC=s.rgb*(peak*weight*uLight*(1.-uMap));
+    // Fixed sky coordinates seed two independent smooth waves per star.
+    // Integer cycles per minute meet continuously at the engine's hour wrap.
+    uint seed=floatBitsToUint(p.x) ^ (floatBitsToUint(p.z)*1664525u);
+    seed=(seed^(seed>>16u))*2246822519u;
+    seed^=seed>>13u;
+    vec2 phase=vec2(seed&255u,(seed>>8u)&255u)/256.;
+    vec2 cycles=vec2(12u+((seed>>16u)&31u),49u+((seed>>21u)&63u));
+    vec2 wave=sin(6.2831853*(phase+cycles*(mod(uT,60.)/60.)));
+    float pulse=1.+uTwinkle*mix(.24,.13,bright)*dot(wave,vec2(.68,.32));
+    vC=s.rgb*(peak*weight*uLight*pulse*(1.-uMap));
 }

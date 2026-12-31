@@ -77,8 +77,12 @@ const faintField = (() => {
     }
     requestAnimationFrame(upload);
   }).catch(()=>{status.dataset.skyFallback='true';});
-  return ()=>{
-    if(!ready)return;
+  // Do not reveal stripes in catalogue order while the buffer is filling.
+  let fade=0;
+  return (dt,light)=>{
+    if(ready!==count)return;
+    fade=min(1,fade+dt/1.15);
+    P.star.set({uLight:light*ease(0,1,fade)});
     gl.bindVertexArray(field.vao);
     gl.drawArrays(gl.POINTS,0,ready);
   };
@@ -113,7 +117,23 @@ const figures = (() => {
   document.fonts.ready.then(()=>{measure=true;});
   addEventListener('resize',()=>{measure=true;});
   const vp=new Float32Array(16);
-  function draw(spin,m){
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  let age=0,paint,primary,aux,goalPrimary,goalAux;
+  function draw(spin,m,dt){
+    // Use displayed time, not the network or simulation clock, for dawn.
+    const reduced=motion.matches;
+    if(document.body.classList.contains('ready'))age=min(3,age+dt);
+    const reveal=reduced ? 1 : ease(0,2.8,age);
+    const starlight=clamp(look.starlight ?? 1,0,2)*(reduced ? 1 : ease(.1,2.2,age));
+    const palette=PAINT[look.paint];
+    if(paint!==palette){
+      paint=palette;
+      goalPrimary=ink(paint.skyPrimary || paint.line);
+      goalAux=ink(paint.skyAux || paint.ground);
+    }
+    const mix=reduced ? 1 : 1-exp(-dt*4);
+    primary=primary ? blend(primary,goalPrimary,mix) : goalPrimary;
+    aux=aux ? blend(aux,goalAux,mix) : goalAux;
     // Earth moves with camera range. The distant sky changes focal length
     // more slowly. Cancel Earth's automatic FOV compensation for all sky layers.
     const home=max(4.3,W<700 ? 4.2*H/W-1 : 4.3);
@@ -128,15 +148,20 @@ const figures = (() => {
     vp.set(view.vp);
     for(let i=0;i<16;i+=4){vp[i]*=scale;vp[i+1]*=scale;}
     forward=norm([vp[3],vp[7],vp[11]]);
-    if(m<1)galaxy(spin,scale);
-    const strength=clamp(look.figures ?? .4,0,1) * .115 * (1-m);
+    if(m<1)galaxy(spin,scale,reveal,primary,aux);
+    const strength=clamp(look.figures ?? .4,0,1) * .115 * (1-m)*reveal;
     if(strength>0){
       figure.set(F,{uVP:vp,uSpin:-spin,uHue:LINE.map(c=>.55+.45*c),uStrength:strength});
       gl.bindVertexArray(paths.vao);
       gl.drawArrays(gl.LINES,0,sxSky.edges.length/3);
     }
-    P.star.set(F,{uVP:vp,uSpin:-spin,uDensity:clamp(zoom*(W<700?.66:1),.45,2),uLight:clamp(look.starlight ?? 1,0,2)});
-    if(m<1 && look.faintStars!==false)faintField();
+    P.star.set(F,{uVP:vp,uSpin:-spin,uDensity:clamp(zoom*(W<700 ? .66 : 1),.45,2),
+      uLight:starlight,uTwinkle:reduced ? 0 : 1});
+    gl.bindVertexArray(stars.vao);
+    gl.drawArrays(gl.POINTS,0,stars.n);
+    if(m<1 && look.faintStars!==false)faintField(dt,starlight);
+    const opacity=reduced ? '1' : ease(.7,2.6,age).toFixed(3);
+    if(box.style.opacity!==opacity)box.style.opacity=opacity;
     box.hidden=m>.02 || look.figNames===false;
     c=cos(spin); s=sin(spin);
   }

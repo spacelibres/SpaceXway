@@ -1,5 +1,11 @@
 # Changelog
 
+## Rust 0.0.15 · 2026-12-31
+
+- EN · Prevent blank frames during adaptive resizing and prewarm. Fade in the Gaia sky with six palette tints and individual stellar scintillation.
+- 中文 · 修复自适应分辨率调整和预热时的闪屏。银河从黑色渐亮，天空跟随六套主题平滑变色，恒星独立闪烁。
+- 日本語 · 解像度調整と描画準備中のちらつきを修正。夜空が暗闇から徐々に明るくなり、6 色のテーマと星ごとの瞬きに対応。
+
 ## Rust 0.0.14 · 2026-12-31
 
 - EN · Stream 2,730 Gaia DR4 tiles up to 16K. Add differential sky zoom, smaller depth-scaled names and floating windows. Fix the GPU upload offset for faint stars.

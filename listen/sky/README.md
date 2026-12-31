@@ -62,6 +62,16 @@ Static WASM hosts can use `gaia_tile_index(z,x,y)` to read two consecutive littl
 
 設定で星空のズーム、天の川と星の明るさを個別に調整できます。測光に基づく星色には、一部の星で温度、表面重力、金属量、マグネシウム、カルシウム、チタンの鉄に対する存在量に応じた統計的な補正を施しています。観賞用の表示です。
 
+## Presentation and star light
+
+The two prewarm camera poses render offscreen. During a resolution change the renderer keeps the last visible frame until it can resize and composite the new frame in the same callback. The Gaia layer brightens from black over 2.8 seconds of animation time. A late overview texture fades independently, without lowering the brightness of resident tiles. Faint-star batches fade in as a single field once uploaded.
+
+The primary and auxiliary theme colours tint the diffuse sky in Galactic coordinates. Individual star colours retain their catalogue ratios. Each visible star uses its original direction to select phases and rates for two smooth brightness oscillations. They use elapsed display time and are independent of simulation speed. The maximum modulation ranges from ±13% on bright stars to ±24% on faint stars. These variations are a display effect, not Gaia variability measurements. The system reduced-motion setting disables twinkling and skips the sky brightness ramp.
+
+星空从黑色渐亮，底色随主题变化。恒星闪烁是显示效果，不代表 Gaia 实测变光。系统开启“减少动态效果”后停止闪烁。
+
+星空は暗闇から徐々に明るくなり、背景色はテーマに合わせて変わります。星の瞬きは演出であり、Gaia の変光観測ではありません。端末の視差効果を減らす設定で瞬きを無効にできます。
+
 ## Display density
 
 Rust orders the sample by G magnitude within 96 × 48 equal-solid-angle bins in right ascension and sin(declination). The shader gradually fades the dimmer ranks in crowded fields. Its target of 24–70 per cell at desktop home zoom compensates for perspective near the edges of the screen. The rank budget then scales by 0.45–2 depending on magnification and screen width. Bright stars are exempt. This is a visual density adjustment, so displayed counts and brightness should not be used for photometry. Original coordinates and both catalogue files are unchanged.

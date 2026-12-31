@@ -46,11 +46,13 @@ assert.ok(skyScript.includes('textureLod(uGalaxy') && skyScript.includes('textur
 assert.ok(skyScript.includes('texelFetch(uPages') && skyScript.includes('/gaia/dr4-v1/'));
 assert.ok(!skyScript.includes('__GALAXY_SHADER__') && !skyScript.includes('__TILES__'));
 assert.ok(skyScript.includes('field.put(chunk,ready*8,size*8)'));
+assert.ok(skyScript.includes('if (dt > 0) finish();') && skyScript.includes('uSkyPrimary'));
+assert.ok(skyScript.includes('uTwinkle') && skyScript.includes('floatBitsToUint(p.x)'));
 const orders = Buffer.from(skyScript.match(/const skyOrder=atob\('([^']+)'\)/)[1],'base64');
 assert.equal(orders.length,468661);
 assert.equal(orders.filter(n=>n<24).length,96*48*24);
 assert.ok(skyScript.includes('in float aOrder;') && skyScript.includes('nearLine('));
-assert.ok(skyScript.includes('figures.draw(spin,m)') && skyScript.includes('猎户座'));
+assert.ok(skyScript.includes('figures.draw(spin,m,dt)') && skyScript.includes('猎户座'));
 assert.ok(!skyScript.includes('const rnd = () => (r = r * 16807'));
 assert.equal(readFileSync('listen/sky/dr4.bin').length, 104343 * 9);
 const tags = require('node:fs').readdirSync('listen/i18n').filter(f=>f.endsWith('.txt'));

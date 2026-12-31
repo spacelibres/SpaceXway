@@ -25,6 +25,9 @@ html[data-paint] {
 }
 body { background: var(--base); }
 #space { background: #000; }
+body:not(.ready) { background: #000; }
+body:not(.ready) :is(#space,#sx-sky,#marks) { opacity: 0; }
+#boot { background: #000; }
 body::before {
   content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
   background:
