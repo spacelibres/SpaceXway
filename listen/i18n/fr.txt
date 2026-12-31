@@ -193,3 +193,4 @@ sx_move=Déplacer la fenêtre
 sx_faint=Étoiles peu lumineuses
 sx_galaxy=Voie lactée
 sx_starlight=Éclat des étoiles
+sx_skyzoom=Zoom du ciel

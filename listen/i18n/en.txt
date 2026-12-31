@@ -193,3 +193,4 @@ sx_move=Move window
 sx_faint=Faint stars
 sx_galaxy=Milky Way
 sx_starlight=Starlight
+sx_skyzoom=Sky zoom

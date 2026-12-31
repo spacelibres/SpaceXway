@@ -201,7 +201,7 @@ dialog .code pre { text-align: left; direction: ltr; }
 #sx-sky { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
 #sx-sky span {
   position: absolute; inset: 0 auto auto 0; width: max-content; white-space: nowrap;
-  font: 550 clamp(14px,1.08vw,16px)/1.35 var(--sans);
+  font: 500 var(--sky-size,11.75px)/1.35 var(--sans);
   color: color-mix(in srgb, var(--ice) 35%, #d5ddea);
   letter-spacing: .025em;
   text-shadow: 0 0 3px #020711,0 1px 6px #020711,0 0 12px #07111d;
@@ -209,7 +209,9 @@ dialog .code pre { text-align: left; direction: ltr; }
 .sx-grab, button.sx-grip {
   cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
 }
-.sx-dragging .sx-grab { cursor: grabbing; }
+dialog[open] { z-index: 20; animation: none; }
+.sx-dragging, .sx-dragging .sx-grab { cursor: grabbing; user-select: none; -webkit-user-select: none; }
+.sx-dragging { transition: none !important; animation: none !important; }
 button.sx-grip {
   display: grid; place-items: center; position: sticky; top: calc(1px - var(--pad,16px));
   width: 72px; height: 26px; flex: 0 0 26px; align-self: center; z-index: 4;
@@ -229,7 +231,7 @@ dialog > button.sx-grip { margin-top: calc(1px - var(--pad)); }
 #get .code pre { white-space: pre-wrap; overflow-wrap: anywhere; }
 #get .cardlink span, #get .cardlink b, #get small { min-width:0; white-space:normal; overflow-wrap:anywhere; }
 @media(max-width: 700px) {
-  #sx-sky span { font-size: 13.5px; }
+  #sx-sky span { font-size: var(--sky-size,11px); }
   dialog[open] { max-height: min(84dvh, calc(100dvh - 36px)); }
   #get .cards { grid-template-columns: 1fr; }
   #get small { padding-inline-end: 28px; }

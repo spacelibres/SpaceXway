@@ -193,3 +193,4 @@ sx_move=Venster verplaatsen
 sx_faint=Zwakke sterren
 sx_galaxy=Melkweg
 sx_starlight=Sterhelderheid
+sx_skyzoom=Hemelzoom

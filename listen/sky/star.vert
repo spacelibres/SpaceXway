@@ -4,6 +4,7 @@ layout(location=1) in vec4 s;
 layout(location=2) in float aOrder;
 uniform float uSpin;
 uniform float uLight;
+uniform float uDensity;
 out vec3 vC;
 out float vRadius;
 void main(){
@@ -14,13 +15,14 @@ void main(){
     // A perspective lens spreads a solid angle over 1/cos(theta)^3 times
     // as many pixels near the edge. Limit compensation in very wide views.
     float mu=clamp(gl_Position.w/60.,0.,1.);
-    float budget=clamp(24./max(.34,mu*mu*mu),24.,70.);
+    float budget=clamp(24./max(.34,mu*mu*mu),24.,70.)*uDensity;
     float weight=1.-smoothstep(.76,1.24,(aOrder+.5)/budget);
     // s.w is observed G in magnitudes. Compress the flux range for display.
     float flux=exp2(-1.328771238*(s.w-6.));
     float light=pow(flux,.40);
     float bright=smoothstep(.50,1.8,light);
-    weight=mix(weight,1.,bright);
+    // Preserve navigation stars and resolve fainter neighbours with zoom.
+    weight=mix(weight*min(1.,.8*uDensity),1.,bright);
     float halo=smoothstep(.28,3.,light);
     vRadius=mix(1.6,5.2,halo)+min(.8,.035*light);
     gl_PointSize=2.*vRadius*max(uPx,1.25);

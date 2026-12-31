@@ -39,8 +39,13 @@ const skyScript = globe.globe_script();
 new (require('node:vm').Script)(skyScript);
 assert.equal(globe.faint_catalogue().length,364318*9);
 assert.equal(globe.light_catalogue().length,364318*11);
+assert.equal(globe.gaia_tile_index(5,63,31),2729);
+assert.equal(globe.gaia_tile_index(5,64,31),undefined);
 assert.ok(Buffer.from(globe.galaxy_texture()).equals(readFileSync('listen/sky/gaia-dr4.jpg')));
-assert.ok(skyScript.includes('textureGrad(uGalaxy') && !skyScript.includes('__GALAXY_SHADER__'));
+assert.ok(skyScript.includes('textureLod(uGalaxy') && skyScript.includes('textureLod(uTiles'));
+assert.ok(skyScript.includes('texelFetch(uPages') && skyScript.includes('/gaia/dr4-v1/'));
+assert.ok(!skyScript.includes('__GALAXY_SHADER__') && !skyScript.includes('__TILES__'));
+assert.ok(skyScript.includes('field.put(chunk,ready*8,size*8)'));
 const orders = Buffer.from(skyScript.match(/const skyOrder=atob\('([^']+)'\)/)[1],'base64');
 assert.equal(orders.length,468661);
 assert.equal(orders.filter(n=>n<24).length,96*48*24);
@@ -68,10 +73,11 @@ for (const file of tags) {
   assert.ok(globe.page(lang).includes('>' + label + '<'));
   for (const live of [true, false]) {
     const script = globe.station(lang, live);
-    for (const key of ['sx_incl','sx_elements','sx_signal','sx_explain','sx_scan','sx_hit']) {
+    for (const key of ['sx_incl','sx_elements','sx_signal','sx_explain','sx_scan','sx_hit','sx_skyzoom','sx_move']) {
       assert.ok(script.includes(strings[key]), lang + ' ' + key);
     }
     assert.ok(script.includes("sum('detections')"));
+    assert.ok(script.includes('d.show();') && !script.includes('d.showModal();'));
     new (require('node:vm').Script)(script); // Parse without executing browser code.
     assert.ok(script.includes(strings['Color theme']) && script.includes(strings['Orbit trails']));
     assert.equal((script.match(/"planetOnDark":/g) || []).length, 6);

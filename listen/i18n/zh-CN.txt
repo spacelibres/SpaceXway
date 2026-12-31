@@ -193,3 +193,4 @@ sx_move=移动窗口
 sx_faint=暗星
 sx_galaxy=银河背景
 sx_starlight=恒星亮度
+sx_skyzoom=银河缩放

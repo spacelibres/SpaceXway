@@ -193,3 +193,4 @@ sx_move=विंडो खिसकाएँ
 sx_faint=मंद तारे
 sx_galaxy=आकाशगंगा
 sx_starlight=तारों की चमक
+sx_skyzoom=आकाश का ज़ूम

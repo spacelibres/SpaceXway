@@ -69,7 +69,8 @@ const faintField = (() => {
         chunk[p+6]=g;
         chunk[p+7]=skyOrder.charCodeAt(skyOrder.length-count+ready+i);
       }
-      field.put(chunk,ready*32,size*8);
+      // mesh.put takes a float offset and converts it to bytes internally.
+      field.put(chunk,ready*8,size*8);
       ready+=size;
       if(ready<count)requestAnimationFrame(upload);
       else status.dataset.gaia=String(104343+count);
@@ -82,45 +83,7 @@ const faintField = (() => {
     gl.drawArrays(gl.POINTS,0,ready);
   };
 })();
-// Invert the same camera as the star layer. Keep a dim night sky on slow
-// links and fade in the aligned diffuse survey when the texture is ready.
-const galaxy = (() => {
-  const shader=program(LIMB_V,`__GALAXY_SHADER__`);
-  const tex=gl.createTexture(), status=document.getElementById('space');
-  let readyAt=null;
-  bind('galaxy',tex);
-  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,255]));
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.REPEAT);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);
-  gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR);
-  const map=new Image();
-  map.decoding='async';
-  map.src='gaia-dr4.jpg';
-  map.decode().then(()=>{
-    if(map.naturalWidth!==4096 || map.naturalHeight!==2048)throw Error('DR4 map size');
-    let source=map;
-    if(gl.getParameter(gl.MAX_TEXTURE_SIZE)<4096 || W<700){
-      source=document.createElement('canvas');
-      source.width=2048;source.height=1024;
-      source.getContext('2d').drawImage(map,0,0,2048,1024);
-    }
-    bind('galaxy',tex);
-    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,source);
-    gl.generateMipmap(gl.TEXTURE_2D);
-    gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
-    status.dataset.galaxy=String(source.width);
-    readyAt=performance.now();
-  }).catch(()=>{status.dataset.galaxy='fallback';});
-  return (spin,scale)=>{
-    const exposure=clamp(look.galaxy ?? 1,0,2);
-    if(exposure===0)return;
-    const ray=new Float32Array([...mul(view.right,view.tx/scale),...mul(view.up,view.ty/scale),...view.fwd]);
-    shader.set(F,{uGalaxy:bind('galaxy',tex),uRay:ray,uShift:[view.sx*scale,view.sy*scale],
-      uRotation:[cos(spin),sin(spin)],uExposure:exposure*(readyAt===null ? .45 : lerp(.45,1,ease(0,850,performance.now()-readyAt)))});
-    gl.bindVertexArray(bare);
-    gl.drawArrays(gl.TRIANGLES,0,3);
-  };
-})();
+__TILES__
 const figures = (() => {
   const figure = program(`layout(location=0) in vec3 p;
     uniform float uSpin;
@@ -151,8 +114,17 @@ const figures = (() => {
   addEventListener('resize',()=>{measure=true;});
   const vp=new Float32Array(16);
   function draw(spin,m){
-    // Widen the celestial field only. All three sky layers share that scale.
-    scale=W<640 ? .35 : .48;
+    // Earth moves with camera range. The distant sky changes focal length
+    // more slowly. Cancel Earth's automatic FOV compensation for all sky layers.
+    const home=max(4.3,W<700 ? 4.2*H/W-1 : 4.3);
+    const zoom=clamp((home/exp(cam.z))**.43,.55,5)*clamp(look.skyZoom ?? 1,.5,8);
+    scale=(W<640 ? .35 : .48)*zoom*view.ty/tan(17*D);
+    const size=round(4*clamp((W<700?11:11.75)+1.45*Math.log2(zoom),10,13.25))/4;
+    if(size!==draw.fontSize){
+      draw.fontSize=size;
+      box.style.setProperty('--sky-size',size+'px');
+      measure=true;
+    }
     vp.set(view.vp);
     for(let i=0;i<16;i+=4){vp[i]*=scale;vp[i+1]*=scale;}
     forward=norm([vp[3],vp[7],vp[11]]);
@@ -163,7 +135,7 @@ const figures = (() => {
       gl.bindVertexArray(paths.vao);
       gl.drawArrays(gl.LINES,0,sxSky.edges.length/3);
     }
-    P.star.set(F,{uVP:vp,uSpin:-spin,uLight:clamp(look.starlight ?? 1,0,2)});
+    P.star.set(F,{uVP:vp,uSpin:-spin,uDensity:clamp(zoom*(W<700?.66:1),.45,2),uLight:clamp(look.starlight ?? 1,0,2)});
     if(m<1 && look.faintStars!==false)faintField();
     box.hidden=m>.02 || look.figNames===false;
     c=cos(spin); s=sin(spin);

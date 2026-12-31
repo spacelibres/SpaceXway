@@ -193,3 +193,4 @@ sx_move=Mover janela
 sx_faint=Estrelas tênues
 sx_galaxy=Via Láctea
 sx_starlight=Brilho estelar
+sx_skyzoom=Zoom do céu

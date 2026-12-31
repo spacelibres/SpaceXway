@@ -193,3 +193,4 @@ sx_move=ย้ายหน้าต่าง
 sx_faint=ดาวจาง
 sx_galaxy=ทางช้างเผือก
 sx_starlight=ความสว่างของดาว
+sx_skyzoom=ซูมท้องฟ้า

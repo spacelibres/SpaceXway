@@ -193,3 +193,4 @@ sx_move=Sposta finestra
 sx_faint=Stelle deboli
 sx_galaxy=Via Lattea
 sx_starlight=Luminosità stellare
+sx_skyzoom=Zoom del cielo

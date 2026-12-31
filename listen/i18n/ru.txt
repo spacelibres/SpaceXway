@@ -193,3 +193,4 @@ sx_move=Переместить окно
 sx_faint=Тусклые звёзды
 sx_galaxy=Млечный Путь
 sx_starlight=Яркость звёзд
+sx_skyzoom=Масштаб неба

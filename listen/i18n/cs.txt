@@ -193,3 +193,4 @@ sx_move=Přesunout okno
 sx_faint=Slabé hvězdy
 sx_galaxy=Mléčná dráha
 sx_starlight=Jas hvězd
+sx_skyzoom=Přiblížení oblohy

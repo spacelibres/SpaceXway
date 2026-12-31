@@ -193,3 +193,4 @@ sx_move=Перемістити вікно
 sx_faint=Тьмяні зорі
 sx_galaxy=Чумацький Шлях
 sx_starlight=Яскравість зір
+sx_skyzoom=Масштаб неба

@@ -193,3 +193,4 @@ sx_move=تحريك النافذة
 sx_faint=النجوم الخافتة
 sx_galaxy=درب التبانة
 sx_starlight=سطوع النجوم
+sx_skyzoom=تكبير السماء

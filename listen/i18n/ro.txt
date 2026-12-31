@@ -193,3 +193,4 @@ sx_move=Mută fereastra
 sx_faint=Stele slab luminoase
 sx_galaxy=Calea Lactee
 sx_starlight=Luminozitatea stelelor
+sx_skyzoom=Zoom pe cer

@@ -1,5 +1,11 @@
 # Changelog
 
+## Rust 0.0.14 · 2026-12-31
+
+- EN · Stream 2,730 Gaia DR4 tiles up to 16K. Add differential sky zoom, smaller depth-scaled names and floating windows. Fix the GPU upload offset for faint stars.
+- 中文 · 新增 2730 张 Gaia DR4 分级瓦片，最高 16K。地球与银河差速缩放，缩小星座名并随景深变化，支持浮窗拖动与位置记忆。修正暗星分批上传时的显存偏移。
+- 日本語 · Gaia DR4 の 16K 画像を 2,730 枚のタイルで配信。地球と星空のズームに奥行きを加え、星座名の縮小と浮動ウィンドウの位置保存に対応。暗い星の転送時のオフセットも修正。
+
 ## Rust 0.0.13 · 2026-12-31
 
 - EN · Align the ESA DR4 Galactic sky with point sources and derive stellar colours from photometry and atmospheric data. Add two independent brightness controls in all 23 languages.

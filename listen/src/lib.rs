@@ -3,6 +3,7 @@
 pub mod celestial;
 pub mod identity;
 pub mod locale;
+pub mod tiles;
 
 const INDEX: &str = include_str!("../site/index.html");
 const STATION: &str = include_str!("../site/station.js");
@@ -18,6 +19,7 @@ pub fn station(lang: &str, online: bool) -> String {
     // Upstream disables public feeds and the PWA on port 8081. Decouple that
     // choice from receiver pairing, which must always use the same origin.
     let mut script = STATION
+        .replace("d.showModal();", "d.show();")
         .replace(
             "companion = location.origin === 'http://127.0.0.1:8081'",
             if online {

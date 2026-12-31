@@ -193,3 +193,4 @@ sx_move=ウィンドウを移動
 sx_faint=暗い星
 sx_galaxy=天の川の背景
 sx_starlight=星の明るさ
+sx_skyzoom=星空のズーム

@@ -94,7 +94,15 @@ theorem gaia_colour_bounds (i n channel : ℕ) (valid : i < n) (rgb : channel < 
     3 * i + channel < 3 * n ∧
     11 * i + 8 + channel < 11 * n ∧ (11 * i + 8 + channel) / 11 = i := by omega
 
+-- Row-major addressing leaves the next offset within the same level's sentinel.
+theorem gaia_tile_bounds (w h x y base : ℕ) (hx : x < w) (hy : y < h) :
+    base + y * w + x + 1 ≤ base + h * w := by
+  have step := Nat.mul_le_mul_right w (show y + 1 ≤ h from hy)
+  rw [Nat.succ_mul] at step
+  omega
+
 end Observatory
+#print axioms Observatory.gaia_tile_bounds
 #print axioms Observatory.gaia_colour_bounds
 #print axioms Observatory.gaia_record_bounds
 #print axioms Observatory.gaia_u24

@@ -193,3 +193,4 @@ sx_move=Flytta fönster
 sx_faint=Ljussvaga stjärnor
 sx_galaxy=Vintergatan
 sx_starlight=Stjärnljus
+sx_skyzoom=Himmelszoom

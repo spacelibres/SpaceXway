@@ -193,3 +193,4 @@ sx_move=Pencereyi taşı
 sx_faint=Sönük yıldızlar
 sx_galaxy=Samanyolu
 sx_starlight=Yıldız parlaklığı
+sx_skyzoom=Gökyüzü yakınlaştırma

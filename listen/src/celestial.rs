@@ -172,6 +172,7 @@ pub fn globe_script() -> String {
         .replace("__SKY_JSON__", &figures().to_string())
         .replace("__FAINT_COUNT__", &(FAINT.len() / 9).to_string())
         .replace("__ORDER__", &STANDARD.encode(sky_order()))
+        .replace("__TILES__", include_str!("../sky/tiles.js"))
         .replace("__GALAXY_SHADER__", include_str!("../sky/galaxy.frag"))
         .replace("__GAIA__", &STANDARD.encode(lit(GAIA, RGB)));
     let rest = src[end..].replace("P.star.set(F, { uSpin: -spin });", "figures.draw(spin,m);");

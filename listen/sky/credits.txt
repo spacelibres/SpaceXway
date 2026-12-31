@@ -9,6 +9,6 @@ Credit: ESA/Gaia/DPAC — CC BY-SA 3.0 IGO
 Acknowledgements: Sandro Moreira, Andre Moitinho (Faculty of Sciences of the University of Lisbon), Gaia Archive Visualisation Service (GAVS).
 https://www.esa.int/media/about-us/directorates/science/gaia/the-milky-way-in-full-colour-from-gaia-s-data-release-4
 https://creativecommons.org/licenses/by-sa/3.0/igo/
-Adapted by SpaceXway.com. Resized, encoded as JPEG, projected in the globe viewer and tone-mapped. The adapted map retains CC BY-SA 3.0 IGO.
+Adapted by SpaceXway.com. Tiled from the 16000 x 8000 source, resized, encoded as JPEG, projected in the globe viewer and tone-mapped. The adapted map retains CC BY-SA 3.0 IGO.
 Individual stars use Gaia G, BP and RP with a statistical colour adjustment from atmospheric parameters and available Mg/Fe, Ca/Fe and Ti/Fe estimates. These are display colours, not spectra.
 Constellation paths and labels adapted from D3-Celestial by Olaf Frohn. See https://github.com/ofrohn/d3-celestial

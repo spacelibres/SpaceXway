@@ -193,3 +193,4 @@ sx_move=Pindahkan jendela
 sx_faint=Bintang redup
 sx_galaxy=Bima Sakti
 sx_starlight=Kecerahan bintang
+sx_skyzoom=Zum langit

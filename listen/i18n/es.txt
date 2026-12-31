@@ -193,3 +193,4 @@ sx_move=Mover ventana
 sx_faint=Estrellas tenues
 sx_galaxy=Vía Láctea
 sx_starlight=Brillo estelar
+sx_skyzoom=Zoom del cielo

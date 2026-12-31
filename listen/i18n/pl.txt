@@ -193,3 +193,4 @@ sx_move=Przenieś okno
 sx_faint=Słabe gwiazdy
 sx_galaxy=Droga Mleczna
 sx_starlight=Jasność gwiazd
+sx_skyzoom=Powiększenie nieba

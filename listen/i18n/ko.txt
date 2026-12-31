@@ -193,3 +193,4 @@ sx_move=창 이동
 sx_faint=어두운 별
 sx_galaxy=은하수 배경
 sx_starlight=별 밝기
+sx_skyzoom=별하늘 확대

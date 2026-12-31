@@ -193,3 +193,4 @@ sx_move=Fenster verschieben
 sx_faint=Lichtschwache Sterne
 sx_galaxy=Milchstraße
 sx_starlight=Sternhelligkeit
+sx_skyzoom=Himmelszoom

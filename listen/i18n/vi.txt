@@ -193,3 +193,4 @@ sx_move=Di chuyển cửa sổ
 sx_faint=Sao mờ
 sx_galaxy=Dải Ngân Hà
 sx_starlight=Độ sáng của sao
+sx_skyzoom=Thu phóng bầu trời

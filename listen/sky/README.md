@@ -48,19 +48,23 @@ rustc --edition 2024 -O listen/tools/stellar_light.rs -o target/light
 - The [atmospheric model](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_main_source_catalogue/ssec_dm_gaia_source.html) groups stars by temperature (100 K), surface gravity (0.5 dex) and metallicity (0.25 dex). 438,109 have comparison groups of at least 16 stars. For 285,079 of these, [Mg/Fe, Ca/Fe or Ti/Fe](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/sec_dm_astrophysical_parameters/ssec_dm_ap_chem.html) contribute median colour residuals in 0.1 dex bins with at least 50 entries. The adjustment to measured colours is capped at 0.036 mag per channel. A correlation in these observations does not identify an element as the cause of a visible hue.
 - The display uses a chosen white point, enhanced colour contrast and a broad-band green estimate bounded by the red and blue channels. These colours illustrate stellar diversity. They cannot be used as calibrated spectra.
 
-The diffuse layer uses [ESA/Gaia/DPAC's Cartesian DR4 sky](https://www.esa.int/media/about-us/directorates/science/gaia/the-milky-way-in-full-colour-from-gaia-s-data-release-4) with acknowledgements to Sandro Moreira, Andre Moitinho and GAVS. The [source PNG](https://media.esa.int/global/public/common/image/2026/11/gaia-dr4-rgb-cartesian-8000x4000.png) has SHA-256 `ce8d584576694d3e5413988c77ad31f2e589d97f772e45571445e5641df319b0`. The map, including resizing, JPEG encoding and display adjustments by SpaceXway.com, is distributed under [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/). See [credits](credits.txt). The shader transforms each camera ray from the rotating frame through ICRS to Galactic longitude and latitude. The survey includes light from the resolved stars too, so the additive layers are for visualisation only.
+The diffuse layer uses [ESA/Gaia/DPAC's Cartesian DR4 sky](https://www.esa.int/media/about-us/directorates/science/gaia/the-milky-way-in-full-colour-from-gaia-s-data-release-4) with acknowledgements to Sandro Moreira, Andre Moitinho and GAVS. The [source PNG](https://media.esa.int/global/public/common/image/2026/11/gaia-dr4-rgb-cartesian-16000x8000.png) has SHA-256 `4fda12e280f5a547aeaef352da0512539ee6c32cf89e1b687effb18077d85a4c`. The map, including resizing, JPEG encoding and display adjustments by SpaceXway.com, is distributed under [CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/). See [credits](credits.txt). The shader transforms each camera ray from the rotating frame through ICRS to Galactic longitude and latitude. The survey includes light from the resolved stars too, so the additive layers are for visualisation only.
 
 ```sh
-cargo run --locked --manifest-path listen/tools/texture/Cargo.toml --target-dir target/texture --release -- target/esa13.png
+cargo run --locked --manifest-path listen/tools/texture/Cargo.toml --target-dir target/texture --release -- target/esa14.png
 ```
 
-在设置中分别调节银河背景和恒星亮度。星色以实测光度为主，部分恒星结合温度、表面重力、金属丰度及镁、钙、钛相对铁丰度的统计关系进行微调。星图仅供可视化。
+The Rust tool produces a 1000 × 500 overview and 2,730 JPEG tiles in `dr4-tiles.bin`. Each level doubles both axes from 2 × 1 through 64 × 32 tiles. The 250 × 250 interior preserves the source pixel grid at level 5. The three-pixel apron wraps longitude and clamps latitude for bilinear sampling. Each 256 × 256 tile is served at `/gaia/dr4-v1/{z}/{x}/{y}.jpg` with immutable HTTP caching. Change the URL version if tile bytes change.
 
-設定で天の川と星の明るさを個別に調整できます。測光に基づく星色には、一部の星で温度、表面重力、金属量、マグネシウム、カルシウム、チタンの鉄に対する存在量に応じた統計的な補正を施しています。観賞用の表示です。
+Static WASM hosts can use `gaia_tile_index(z,x,y)` to read two consecutive little-endian u32 offsets from byte 4 × index in the pack. Serve the JPEG between the offsets (end exclusive) at the same URL. The overview remains usable offline. A WebGL array holds up to 72 pages on coarse pointers and 128 on desktop, with four requests in flight. The sky magnification changes with inverse camera range to the power 0.43, then applies the independent sky zoom control. This is a visual depth cue, not a physical simulation of stellar parallax.
+
+在设置中分别调节银河缩放、银河背景和恒星亮度。星色以实测光度为主，部分恒星结合温度、表面重力、金属丰度及镁、钙、钛相对铁丰度的统计关系进行微调。星图仅供可视化。
+
+設定で星空のズーム、天の川と星の明るさを個別に調整できます。測光に基づく星色には、一部の星で温度、表面重力、金属量、マグネシウム、カルシウム、チタンの鉄に対する存在量に応じた統計的な補正を施しています。観賞用の表示です。
 
 ## Display density
 
-Rust orders the sample by G magnitude within 96 × 48 equal-solid-angle bins in right ascension and sin(declination). The shader gradually fades the dimmer ranks in crowded fields. Its target of 24–70 per cell compensates for perspective near the edges of the screen. Bright stars are exempt. This is a visual density adjustment, so displayed counts and brightness should not be used for photometry. Original coordinates and both catalogue files are unchanged.
+Rust orders the sample by G magnitude within 96 × 48 equal-solid-angle bins in right ascension and sin(declination). The shader gradually fades the dimmer ranks in crowded fields. Its target of 24–70 per cell at desktop home zoom compensates for perspective near the edges of the screen. The rank budget then scales by 0.45–2 depending on magnification and screen width. Bright stars are exempt. This is a visual density adjustment, so displayed counts and brightness should not be used for photometry. Original coordinates and both catalogue files are unchanged.
 
 ## Constellations and names
 

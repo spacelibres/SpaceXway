@@ -64,7 +64,14 @@ fn send(req: Request, code: u16, kind: &str, data: &[u8]) {
     );
     for (name, value) in [
         ("Content-Type", kind),
-        ("Cache-Control", "no-store"),
+        (
+            "Cache-Control",
+            if code == 200 && req.url().starts_with("/gaia/dr4-v1/") {
+                "public, max-age=31536000, immutable"
+            } else {
+                "no-store"
+            },
+        ),
         ("X-Content-Type-Options", "nosniff"),
         ("Referrer-Policy", "no-referrer"),
         (
@@ -135,6 +142,12 @@ impl Site {
             "/station.js" => return send(req, 200, JS, station(lang, self.online).as_bytes()),
 
             _ => {}
+        }
+        if route.starts_with("/gaia/") {
+            return match listen_globe::tiles::tile(route) {
+                Some(jpeg) => send(req, 200, "image/jpeg", jpeg),
+                None => send(req, 404, JSON, b"{}"),
+            };
         }
         if let Some((kind, data)) = asset(route) {
             return send(req, 200, kind, data);
