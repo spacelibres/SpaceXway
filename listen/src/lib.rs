@@ -67,6 +67,7 @@ for(const node of document.querySelectorAll('.sx-web'))node.hidden=loopback;
         );
     script.push('\n');
     script.push_str(include_str!("../vi/move.js"));
+    script.push_str(include_str!("../vi/direct.js"));
     format!(
         "/* SpaceXway.com adaptation 2026-12-31: loopback pairing, feed mode and language. GPL-3.0-only. */\n{}",
         locale::translate(&identity::station(script, lang), lang, true)

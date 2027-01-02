@@ -4,6 +4,20 @@
 
 [SpaceXway](https://github.com/spacelibres/SpaceXway) · [3D globe / 三维地球 / 地球儀](listen/README.md) · [GPL-3.0-only](LICENSE)
 
+## C6 直连 · Direct Wi-Fi · 無線 LAN 直接接続
+
+SpaceXway 0.0.18 与 [SLOS 0.0.80](https://github.com/spacelibres/SLOS/blob/main/boards/esp-wifi/DIRECT.md) 配套。C6 直接接入 2.4 GHz WPA2 网络，电脑和 C6 必须能在同一 IPv4 子网相互通信。S3 无需参与。请使用受信任的开发板、USB 和本地电脑。
+
+- 编译 `cargo build --release --locked -p observatory -p obs-listen`。运行 `obs-listen --lang zh-CN`，打开 [本机接收站](http://127.0.0.1:8081/?lang=zh-CN#pair)。
+- 在受控板上加载 SLOS direct 镜像后，用私有标准输入管道向 `observatory direct C6_PORT` 依次提供两行网络名和 WPA2 密码。不要把值写入命令行、日志、脚本或源码。USB 只用于引导、会话配置、地址和诊断。主机主动发起加密 UDP 轮询。仅在专用测试时选择 `direct-test` 固件和 `--trial` 参数。测试在第 64 块暂停主机轮询 6 秒，第 128 块延迟读取回包，第 256 块由 C6 断开并重新接入。
+- 用本机用户目录下 .spacexway/station-salt-v1 的随机盐和板上地址生成稳定的设备别名。Windows 优先在 LOCALAPPDATA 下保存。换电脑、换用户、删除此文件或改变板级地址都会改变别名。别名用于本机区分设备，身份信任仍需可信 USB 配对。每次启动重新生成会话密钥。
+- 原生 8080 接口提供单设备状态和最新 32 点。本机 8081 只转交状态计数，未收到有效响应超过 3 秒显示离线。网页不转发原始样本、网络名、地址或设备标识。公网模式和 Caddy 模板拦截 /api/slos。采样会话结束后 8080 关闭，8081 保留离线视图。未实现公网设备托管。
+- 续传以进程和板卡均未重启为前提。缓存是有上限的 RAM，断电会丢失。仅在重连且数据补齐后接受成功结果。
+
+**English** · The direct receiver pairs over trusted USB and reads live C6 ADC data through authenticated LAN polls. Open the local viewer on port 8081. The public site has no access to the local station.
+
+**日本語** · 信頼できる USB で設定し、同じ LAN 内で C6 の ADC データを受信します。進捗はポート 8081 のローカル画面にのみ表示されます。
+
 ## SLOS 实机接收站 · Local receiver · 実機受信局
 
 0.0.17 支持 [SLOS 0.0.79 的双板接收链路](https://github.com/spacelibres/SLOS/blob/main/boards/esp-wifi/STATION.md)。在本仓库运行 `cargo build --release --locked -p observatory`。从 SLOS 运行 `slos-pair station OBSERVATORY_EXE S3_PORT C6_PORT 8082`，用实际可执行文件路径和端口替换参数。启动器会把相同的随机凭据通过私有标准输入送给两端。它不写入开发板。无线镜像需按 SLOS 板级说明另行安装和恢复。

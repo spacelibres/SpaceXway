@@ -12,6 +12,9 @@ www.spacexway.com {
         }
         reverse_proxy 127.0.0.1:18091
     }
+    handle /api/slos* {
+        respond 404
+    }
     handle /api/state* {
         respond 404
     }

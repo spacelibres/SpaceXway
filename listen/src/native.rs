@@ -84,6 +84,44 @@ fn send(req: Request, code: u16, kind: &str, data: &[u8]) {
     let _ = req.respond(res);
 }
 
+// Explicit projection prevents samples, identifiers or future receiver fields
+// from crossing into the browser. This route is unavailable on public builds.
+fn local_status(data: &[u8]) -> Option<Vec<u8>> {
+    let stations: serde_json::Value = serde_json::from_slice(data).ok()?;
+    let [s] = stations.as_array()?.as_slice() else {
+        return None;
+    };
+    if s["transport"] != "wifi-direct" || s["rf_iq"] != false || s["source"] != "D0 ADC12" {
+        return None;
+    }
+    let mut out = serde_json::json!({});
+    for key in [
+        "age_ms",
+        "samples",
+        "blocks",
+        "heartbeats",
+        "registrations",
+        "backlog",
+        "peak_backlog",
+    ] {
+        out[key] = s[key].as_u64()?.into();
+    }
+    let count = s["blocks"].as_u64()?;
+    let done = s["complete"].as_bool()?;
+    if count > 2048
+        || s["samples"] != 32 * count
+        || s["heartbeats"] == 0
+        || s["peak_backlog"].as_u64()? > 33
+        || s["backlog"].as_u64()? > s["peak_backlog"].as_u64()?
+        || (done && count != 2048)
+    {
+        return None;
+    }
+    out["complete"] = done.into();
+    out["online"] = (s["online"].as_bool()? && !done && s["age_ms"].as_u64()? < 3000).into();
+    serde_json::to_vec(&out).ok()
+}
+
 impl Site {
     fn read_json(&self, url: &str) -> Result<Vec<u8>, Box<dyn std::error::Error>> {
         // Construct a fresh GET. Never forward browser headers, credentials or redirects.
@@ -151,6 +189,16 @@ impl Site {
         }
         if let Some((kind, data)) = asset(route) {
             return send(req, 200, kind, data);
+        }
+        if path == "/api/slos" {
+            if std::env::var_os("SPACEXWAY_PUBLIC").is_some() {
+                return send(req, 404, JSON, br#"{"error":"local only"}"#);
+            }
+            let status = self
+                .read_json("http://127.0.0.1:8080/api/stations")
+                .ok()
+                .and_then(|data| local_status(&data));
+            return send(req, 200, JSON, status.as_deref().unwrap_or(b"null"));
         }
         let url = if path == "/api/state" {
             if std::env::var_os("SPACEXWAY_PUBLIC").is_some() {
@@ -227,6 +275,26 @@ pub fn run() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn local_summary_hides_identifiers_and_expires() {
+        use serde_json::json;
+        let mut r = json!([{"transport":"wifi-direct","source":"D0 ADC12","rf_iq":false,
+        "age_ms":3,"samples":64,"blocks":2,"heartbeats":4,"registrations":1,"backlog":0,"peak_backlog":1,
+        "online":true,"complete":false,"id":"private","values":[23,41]}]);
+        let summary = |r: &serde_json::Value| {
+            local_status(r.to_string().as_bytes())
+                .map(|bytes| serde_json::from_slice::<serde_json::Value>(&bytes).unwrap())
+        };
+        let x = summary(&r).unwrap();
+        assert!(x.get("id").is_none() && x.get("values").is_none());
+        assert_eq!(x["online"], true);
+        r[0]["age_ms"] = json!(3000);
+        assert_eq!(summary(&r).unwrap()["online"], false);
+        r[0]["samples"] = json!(65);
+        assert_eq!(summary(&r), None);
+        assert_eq!(summary(&json!([])), None);
+    }
+
     #[test]
     fn worker_cache_and_lazy_assets_exist() {
         let sw = std::str::from_utf8(asset("/sw.js").unwrap().1).unwrap();

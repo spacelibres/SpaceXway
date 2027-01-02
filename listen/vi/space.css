@@ -255,3 +255,28 @@ dialog > button.sx-grip { margin-top: calc(1px - var(--pad)); }
   #layers .pill { padding-inline:11px; }
   #marks :is(.badge,.named,.spot,.big) { max-width:calc(100vw - 20px); }
 }
+
+/* Live station on the local globe, using the active VI roles. */
+#sx-direct {
+  border:1px solid var(--line2); border-radius:16px; padding:18px 20px;
+  background:radial-gradient(ellipse at 97% -40%, var(--glow), transparent 78%), var(--glass2);
+  font-variant-numeric:tabular-nums; overflow-wrap:anywhere;
+}
+.sx-lan-top,.sx-lan-scale { display:flex; align-items:center; flex-wrap:wrap; gap:8px; justify-content:space-between }
+.sx-lan-top b,.sx-lan-scale { font:12px var(--mono); color:var(--dim); letter-spacing:.04em }
+#sx-health { display:inline-flex; align-items:center; gap:7px; color:var(--late); font-size:13px; font-weight:600 }
+#sx-health::before { content:""; width:7px; height:7px; border-radius:50%; background:currentColor }
+#sx-direct[data-state=up] #sx-health { color:var(--ok) }
+#sx-direct[data-state=done] #sx-health { color:var(--ice) }
+#sx-direct #sx-start { margin:14px 0 0; color:var(--dim) }
+.sx-total { margin:20px 0 8px; display:flex; align-items:baseline; gap:10px; color:var(--dim); flex-wrap:wrap }
+#sx-count { font:600 36px/1.1 var(--mono); color:var(--ink); letter-spacing:-.04em }
+#sx-progress { display:block; appearance:none; height:6px; width:100%; margin:12px 0; border:none; border-radius:8px; overflow:hidden; background:var(--line2) }
+#sx-progress::-webkit-progress-bar { background:transparent }
+#sx-progress::-webkit-progress-value { background:linear-gradient(90deg,var(--main),var(--ice)) }
+#sx-progress::-moz-progress-bar { background:var(--main) }
+#sx-direct dl { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px 18px; margin:18px 0 0; padding-top:16px; border-top:1px solid var(--line2) }
+#sx-direct dt { color:var(--mute); font-size:12px; line-height:1.4 }
+#sx-direct dd { color:var(--ink); margin:4px 0 0; font:16px var(--mono); direction:ltr; text-align:match-parent }
+#pair .sx-demo summary { cursor:pointer; color:var(--ice); padding:6px 0 }
+@media(max-width:480px){ #sx-direct { padding:14px } #sx-count { font-size:30px } }

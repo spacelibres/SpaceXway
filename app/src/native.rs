@@ -154,7 +154,7 @@ pub fn run() -> Result<(), String> {
     match cmd {
         "--version" | "version" => println!("{VERSION}"),
         "--help" | "-h" => println!(
-            "{title} {VERSION}\nobservatory --demo [--port 8080] [--lang en|zh-CN|ja]\nweb [--lang en|zh-CN|ja]\nstation S3_PORT --port HTTP_PORT\nboard-check PORT\nboard-wave PORT NEW_JSON\ncapture PORT NEW_FILE LO COUNT\ninspect FILE | lte FILE LO PPM | tower FILE LO PPM | ble FILE LO CH | nr FILE LO PPM SCS | nr-decode FILE MHz SCS PPM PCI... | sdars FILE PPM [--control] | d2c FILE PPM [MHz] | plan FILE PPM MHz\nlte-mib HEX PORTS | lte-sib1 HEX | nr-sib1 HEX | plmn CODE"
+            "{title} {VERSION}\nobservatory --demo [--port 8080] [--lang en|zh-CN|ja]\nweb [--lang en|zh-CN|ja]\ndirect C6_PORT [--trial]\nstation S3_PORT --port HTTP_PORT\nboard-check PORT\nboard-wave PORT NEW_JSON\ncapture PORT NEW_FILE LO COUNT\ninspect FILE | lte FILE LO PPM | tower FILE LO PPM | ble FILE LO CH | nr FILE LO PPM SCS | nr-decode FILE MHz SCS PPM PCI... | sdars FILE PPM [--control] | d2c FILE PPM [MHz] | plan FILE PPM MHz\nlte-mib HEX PORTS | lte-sib1 HEX | nr-sib1 HEX | plmn CODE"
         ),
         "--demo" => {
             let port = match &args[1..] {
@@ -166,6 +166,11 @@ pub fn run() -> Result<(), String> {
             };
             serve(&lang, port)?
         }
+        "direct" => match &args[1..] {
+            [dev] => station::direct::run(dev, false)?,
+            [dev, mode] if mode == "--trial" => station::direct::run(dev, true)?,
+            _ => return Err("direct C6_PORT [--trial]".into()),
+        },
         "station" => {
             let [_, device, flag, port] = &args[..] else {
                 return Err("station S3_PORT --port HTTP_PORT".into());

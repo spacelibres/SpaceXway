@@ -1,6 +1,6 @@
 # SpaceXway.com deployment
 
-Public address [www.spacexway.com](https://www.spacexway.com). Caddy serves HTTPS and redirects the apex domain to www. The app binds only to loopback. Public mode and Caddy both block the local receiver endpoint. A desktop receiver still works with the local viewer.
+Public address [www.spacexway.com](https://www.spacexway.com). Caddy serves HTTPS and redirects the apex domain to www. The app binds only to loopback. Public mode and the Caddy template block both /api/state and /api/slos. A local SLOS direct session publishes only counters to the local globe. Do not proxy the native receiver on port 8080. A desktop receiver still works with the local viewer.
 
 ## GitHub push
 

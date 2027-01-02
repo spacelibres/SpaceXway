@@ -65,12 +65,27 @@
   <button class="x" data-close="pair" aria-label="Close"></button>
   <small dir="ltr">SpaceXway.com · Rust · v«@version»</small>
   <h2 id="pair-t" tabindex="-1" autofocus>Connect your own receiver</h2>
-  <p>«local»</p>
   <div class="sx-web"><p>«pair_note»</p><a class="cardlink more" href="http://127.0.0.1:8081/?lang=«@lang»#pair" target="_blank" rel="noopener"><svg><use href="#i-link"/></svg><span><b>«Connect your own receiver»</b><em dir="ltr">127.0.0.1:8081</em></span><svg class="go"><use href="#i-out"/></svg></a></div>
   <div class="sx-loop" hidden>
-    <p class="fine" dir="ltr">obs-listen · 8081 → observatory · 8080</p>
+    <section id="sx-direct" data-state="off" data-up="«lan_up»" data-off="«lan_off»" data-done="«lan_done»">
+      <div class="sx-lan-top"><b dir="ltr">SLOS · XIAO ESP32-C6</b><span role="status" id="sx-health">«lan_off»</span></div>
+      <p class="fine" id="sx-start">«lan_start»</p>
+      <div id="sx-values" hidden>
+        <div class="sx-total"><strong id="sx-count" dir="ltr">0</strong><span>«lan_samples»</span></div>
+        <progress id="sx-progress" max="65536" value="0" aria-label="«lan_samples»"></progress>
+        <div class="sx-lan-scale" dir="ltr"><span>D0 · ADC12</span><span id="sx-percent"></span></div>
+        <dl>
+          <div><dt>«lan_ping»</dt><dd id="sx-age"></dd></div>
+          <div><dt>«lan_pending»</dt><dd id="sx-pending"></dd></div>
+          <div><dt>«lan_peak»</dt><dd id="sx-peak"></dd></div>
+          <div><dt>«lan_links»</dt><dd id="sx-links"></dd></div>
+        </dl>
+      </div>
+    </section>
+    <details class="sx-demo"><summary>Station demo</summary><p class="fine">«local»</p>
     <div class="row"><button class="solid" id="probe">Connect to 127.0.0.1:8080</button><span id="pair-state" role="status" class="tag">Not connected</span></div>
     <div id="pair-live" hidden><label class="field">Band<select id="p-band"></select></label><p id="p-info" class="fine"></p></div>
+    </details>
   </div>
   <p><a href="#join">Join</a> · <a href="#get">«source»</a> · <a href="#privacy">«share»</a></p>
 </dialog>

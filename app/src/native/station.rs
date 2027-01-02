@@ -8,13 +8,15 @@ use std::{
 };
 use tiny_http::Server;
 
+pub(super) mod direct;
 type Checked<T> = Result<T, &'static str>;
 const LIMIT: u32 = 1024;
 const PERIOD_NS: u32 = 10_000_000;
 const BYTES: usize = 188;
 
-#[derive(Default)]
+#[derive(Default, Clone)]
 struct Station {
+    lan: Option<direct::Heartbeat>,
     session: Option<u32>,
     registrations: u32,
     blocks: u32,
@@ -39,13 +41,20 @@ fn decode<const N: usize>(s: &str) -> Checked<[u8; N]> {
     Ok(out)
 }
 impl Station {
+    fn limit(&self) -> u32 {
+        if self.lan.is_some() {
+            direct::BLOCKS
+        } else {
+            LIMIT
+        }
+    }
     fn register(&mut self, b: [u8; 12]) -> Checked<()> {
         let id = word(&b, 4);
         let cursor = word(&b, 8);
         if &b[..4] != b"SX79"
             || id == 0
             || self.session.is_some_and(|s| s != id)
-            || cursor >= LIMIT
+            || cursor >= self.limit()
             || (cursor != self.blocks && cursor + 1 != self.blocks)
             || self.registrations >= 5
         {
@@ -59,7 +68,7 @@ impl Station {
     fn upload(&mut self, b: [u8; BYTES]) -> Checked<()> {
         let block = &b[16..184];
         let us = wide(block, 16);
-        if self.blocks >= LIMIT
+        if self.blocks >= self.limit()
             || &b[..4] != b"SLW1"
             || Some(word(&b, 4)) != self.session
             || word(&b, 8) != self.blocks
@@ -92,6 +101,7 @@ impl Station {
     fn snapshot(&self, path: &str) -> Option<Value> {
         match path {
             "/api/stations" if self.session.is_none() => Some(json!([])),
+            "/api/stations" if self.lan.is_some() => self.lan.as_ref().map(|h| h.status(self)),
             "/api/stations" => Some(
                 json!([{"id":"slos-c6","name":"SpaceXway SLOS","hardware":["esp32-c6","esp32-s3"],
        "last_seen":self.last_seen,"source":"D0 ADC12","rf_iq":false,"blocks":self.blocks,
@@ -258,13 +268,13 @@ mod tests {
         data[8..].copy_from_slice(&next.to_le_bytes());
         data
     }
-    fn seal(b: &mut [u8; BYTES]) {
+    pub(super) fn seal(b: &mut [u8; BYTES]) {
         let inner = crc32fast::hash(&b[16..180]);
         b[180..184].copy_from_slice(&inner.to_le_bytes());
         let outer = crc32fast::hash(&b[..184]);
         b[184..].copy_from_slice(&outer.to_le_bytes());
     }
-    fn packet(seq: u32) -> [u8; BYTES] {
+    pub(super) fn packet(seq: u32) -> [u8; BYTES] {
         let mut data = [0; BYTES];
         data[..4].copy_from_slice(b"SLW1");
         data[16..20].copy_from_slice(b"SLB2");

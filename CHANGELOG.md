@@ -1,5 +1,11 @@
 # Changelog
 
+## Rust 0.0.18 · 2027-01-02
+
+- 中文 · 新增 SLOS 0.0.80 的 C6 家庭局域网直连接收模式。接收端在本机注册设备并复核心跳与断点续传。地球页面支持 23 种语言的采样、待传块和连接状态，公网模式关闭设备接口。
+- EN · Added a local C6 Wi-Fi receiver, heartbeat expiry, registration continuity and a 23-language status panel. The local globe receives a restricted summary only. The public service rejects this route.
+- 日本語 · C6 の無線 LAN 直接接続、登録の継続、応答監視を追加しました。ローカル地球画面では 23 言語で進捗を確認できます。公開モードでは端末 API を無効にします。
+
 ## Rust 0.0.17 · 2027-01-02
 
 - 中文 · 原生 station 命令通过 S3 接入 SLOS 0.0.79 的 C6 实机。注册、重连和 ADC12 上传使用独立的本机接口。演示站点和公网服务保持原样。

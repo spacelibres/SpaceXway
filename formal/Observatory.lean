@@ -107,7 +107,17 @@ theorem xiao_adc_step (n s x : ℕ) (hn : n < 4096)
     (hs : s ≤ n * 4095) (hx : x ≤ 4095) :
     s + x ≤ (n + 1) * 4095 ∧ s + x < 2 ^ 32 := by omega
 
+-- A station may expose a live interval only before the three-second timeout.
+theorem heartbeat_expired (seen now : ℕ) (stale : seen + 3000 ≤ now) :
+    ¬ (now - seen < 3000) := by omega
+
+theorem direct_commit (old made : ℕ) (nonempty : old < made)
+    (cache : made - old ≤ 33) (limit : made ≤ 2048) :
+    made - (old+1) ≤ 32 ∧ (old+1)*32 ≤ 65536 ∧ old*32 < (old+1)*32 := by omega
+
 end Observatory
+#print axioms Observatory.heartbeat_expired
+#print axioms Observatory.direct_commit
 #print axioms Observatory.xiao_adc_step
 #print axioms Observatory.gaia_tile_bounds
 #print axioms Observatory.gaia_colour_bounds
