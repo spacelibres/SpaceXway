@@ -4,6 +4,19 @@
 
 [SpaceXway](https://github.com/spacelibres/SpaceXway) · [3D globe / 三维地球 / 地球儀](listen/README.md) · [GPL-3.0-only](LICENSE)
 
+## SLOS 实机接收站 · Local receiver · 実機受信局
+
+0.0.17 支持 [SLOS 0.0.79 的双板接收链路](https://github.com/spacelibres/SLOS/blob/main/boards/esp-wifi/STATION.md)。在本仓库运行 `cargo build --release --locked -p observatory`。从 SLOS 运行 `slos-pair station OBSERVATORY_EXE S3_PORT C6_PORT 8082`，用实际可执行文件路径和端口替换参数。启动器会把相同的随机凭据通过私有标准输入送给两端。它不写入开发板。无线镜像需按 SLOS 板级说明另行安装和恢复。
+
+原生 `observatory station S3_PORT --port 8082` 只接收受信任的 S3 USB 网关。每次启动接受一个临时会话，核对序号、时间递增、双层 CRC、无缺口标记与 ADC12 范围后才确认入账。只保留最新块和累计计数。注册不含地理位置，别名 slos-c6 仅在当前进程内有效。
+
+- `GET http://127.0.0.1:8082/api/stations` 在注册前返回空数组，注册后提供当前块数、样本数和注册次数。
+- `GET http://127.0.0.1:8082/api/stations/slos-c6/latest` 返回最近 32 点，时间使用 C6 的启动时钟。数据可由本机进程读取，勿接入敏感信号。会话完成或进程退出后接口关闭。
+
+**English** · The native station receives real D0 ADC blocks via a trusted S3 USB gateway. The live read-only API runs on loopback for one session. It is separate from the public site and the synthetic demo.
+
+**日本語** · ネイティブ受信局は S3 の USB 経由で実測した D0 データを取得します。API は実行中のみローカルで利用できます。公開サイトやデモとは別の機能です。
+
 ```sh
 cargo run --release --locked -p obs-listen -- --lang zh-CN
 # http://127.0.0.1:8081/

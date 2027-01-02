@@ -1,5 +1,11 @@
 # Changelog
 
+## Rust 0.0.17 · 2027-01-02
+
+- 中文 · 原生 station 命令通过 S3 接入 SLOS 0.0.79 的 C6 实机。注册、重连和 ADC12 上传使用独立的本机接口。演示站点和公网服务保持原样。
+- EN · Added a local SLOS station with session resumption, ordered ADC12 commits and read-only loopback endpoints. Demo stations stay separate.
+- 日本語 · SLOS 実機用のローカル受信局を追加しました。再接続と ADC12 データの順序を検証し、デモ表示と分離しています。
+
 ## Rust 0.0.16 · 2026-12-31
 
 - EN · Add XIAO ESP32-S3 RAM diagnostics and native board-check and board-wave commands. Reject IQ capture on boards reporting no radio capture capability.
